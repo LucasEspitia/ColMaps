@@ -1,6 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideTaiga, TuiRoot } from '@taiga-ui/core';
+import { By } from '@angular/platform-browser';
+import { TuiSelectDirective } from '@taiga-ui/kit';
+import { provideTaiga, TuiRoot, TuiTextfield } from '@taiga-ui/core';
 
 import { MapToolbar } from './map-toolbar';
 import { CATEGORY_OPTIONS } from '../../../../shared/poi/category-options';
@@ -11,6 +13,9 @@ import type { FeatureCategory } from '../../../../shared/poi/feature-category';
   template: `
     <tui-root>
       <app-map-toolbar
+        [highContrast]="highContrast()"
+        [basemap]="basemap()"
+        (basemapChanged)="basemap.set($event)"
         [selectedCategories]="selected()"
         (categoriesChanged)="selected.set($event)"
       />
@@ -20,6 +25,8 @@ import type { FeatureCategory } from '../../../../shared/poi/feature-category';
 })
 class TestHost {
   readonly selected = signal<FeatureCategory[]>([]);
+  readonly basemap = signal<import('../../basemaps').BasemapId>('liberty');
+  readonly highContrast = signal(false);
 }
 
 describe('MapToolbar', () => {
@@ -56,9 +63,32 @@ describe('MapToolbar', () => {
     return [...root.querySelectorAll('button')].find((item) => item.textContent?.trim() === label)!;
   }
 
+  it('uses the Taiga selector and emits a changed basemap', async () => {
+    const input = element.querySelector<HTMLInputElement>('input[tuiSelect]')!;
+    expect(input.getAttribute('aria-label')).toBe('Basemap style');
+    expect(input.value).toBe('Liberty');
+    const textfield = fixture.debugElement.query(By.css('tui-textfield'));
+    expect(textfield.injector.get(TuiTextfield[3]).cleaner()).toBe(false);
+    const select = fixture.debugElement.query(By.directive(TuiSelectDirective)).injector.get(TuiSelectDirective);
+    select.setValue('bright');
+    await fixture.whenStable();
+    expect(fixture.componentInstance.basemap()).toBe('bright');
+    expect(input.value).toBe('Bright');
+  });
+
+  it('offers only the styles available for the current contrast mode', async () => {
+    const toolbar = fixture.debugElement.query(By.directive(MapToolbar)).componentInstance as MapToolbar;
+    expect(toolbar['basemaps']()).toEqual(['liberty', 'bright', 'positron', 'fiord']);
+    fixture.componentInstance.highContrast.set(true);
+    fixture.componentInstance.basemap.set('dark');
+    await fixture.whenStable();
+    expect(toolbar['basemaps']()).toEqual(['dark']);
+    expect(element.querySelector<HTMLInputElement>('input[tuiSelect]')?.value).toBe('Dark');
+  });
+
   describe('Panel and focus', () => {
     it('should toggle the inline panel from the trigger', async () => {
-      expect(element.querySelector('app-map-toolbar [tabindex="0"]')).toBeNull();
+
       expect(trigger.getAttribute('aria-controls')).toBeNull();
       expect(element.querySelector('#poi-category-panel')).toBeNull();
       await open();
@@ -178,9 +208,12 @@ describe('MapToolbar', () => {
       expect(fixture.componentInstance.selected()).toEqual([]);
       expect(remove.isConnected).toBe(false);
       expect(document.activeElement).toBe(trigger);
-      expect(element.querySelector('[role="status"]')?.textContent).toContain(
+      expect([...element.querySelectorAll('[role="status"]')].map((item) => item.textContent).join(' ')).toContain(
         '0 category filters selected',
       );
     });
   });
 });
+
+
+

@@ -9,16 +9,20 @@ import {
   viewChild,
 } from '@angular/core';
 
+import { FormsModule } from '@angular/forms';
+
 import { TuiActiveZone } from '@taiga-ui/cdk';
-import { TuiButton, TuiIcon, TuiScrollbar } from '@taiga-ui/core';
-import { TuiChip } from '@taiga-ui/kit';
+import { TuiButton, TuiIcon, TuiScrollbar, TuiTextfield } from '@taiga-ui/core';
+import { TuiChip, TuiChevron, TuiDataListWrapper, TuiSelect } from '@taiga-ui/kit';
+
+import { BASEMAPS, DEFAULT_BASEMAP, type BasemapId } from '../../basemaps';
 
 import { CATEGORY_OPTIONS } from '../../../../shared/poi/category-options';
 import type { FeatureCategory } from '../../../../shared/poi/feature-category';
 
 @Component({
   selector: 'app-map-toolbar',
-  imports: [TuiButton, TuiIcon, TuiChip, TuiActiveZone, TuiScrollbar],
+  imports: [FormsModule, TuiButton, TuiIcon, TuiChip, TuiActiveZone, TuiScrollbar, TuiTextfield, TuiChevron, TuiDataListWrapper, TuiSelect],
   templateUrl: './map-toolbar.html',
   styleUrl: './map-toolbar.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,6 +32,20 @@ import type { FeatureCategory } from '../../../../shared/poi/feature-category';
   },
 })
 export class MapToolbar {
+  readonly highContrast = input(false);
+  readonly basemap = input<BasemapId>(DEFAULT_BASEMAP);
+  readonly basemapLoading = input(false);
+  readonly basemapError = input(false);
+  readonly basemapChanged = output<BasemapId>();
+  protected readonly basemaps = computed(() =>
+    BASEMAPS.filter((style) => (style.id === 'dark') === this.highContrast()).map((style) => style.id),
+  );
+  protected readonly stringifyBasemap = (id: BasemapId): string =>
+    BASEMAPS.find((style) => style.id === id)?.label ?? '';
+
+  protected selectBasemap(id: BasemapId | null): void {
+    if (id && this.basemaps().includes(id) && id !== this.basemap()) this.basemapChanged.emit(id);
+  }
   readonly selectedCategories = input.required<readonly FeatureCategory[]>();
   readonly categoriesChanged = output<FeatureCategory[]>();
 
@@ -102,3 +120,5 @@ export class MapToolbar {
     this.categoriesChanged.emit(this.selectedCategories().filter((item) => item !== category));
   }
 }
+
+

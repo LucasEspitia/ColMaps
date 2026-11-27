@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { Subject } from 'rxjs';
 import { PoiService } from './data-access/poi.service';
 import type { PoiDetail } from './data-access/poi.types';
@@ -13,16 +13,25 @@ import { PoiPreview } from './components/poi-preview/poi-preview';
 import { MapComponent } from './map';
 import { MapToolbar } from './components/map-toolbar/map-toolbar';
 import type { FeatureCategory } from '../../shared/poi/feature-category';
+import { Accessibility } from '../../core/accessibility/accessibility.service';
+import { DEFAULT_BASEMAP, type BasemapId } from './basemaps';
 import type { PoiSelection } from './models/poi-selection';
 
 @Component({ selector: 'app-map-canvas', template: '' })
 class MapCanvasStub {
+  readonly basemap = input<BasemapId>(DEFAULT_BASEMAP);
+  readonly basemapSettled = output<{ id: BasemapId; success: boolean }>();
   readonly categories = input<readonly FeatureCategory[]>([]);
   readonly poiSelected = output<PoiSelection>();
 }
 
 @Component({ selector: 'app-map-toolbar', template: '' })
 class MapToolbarStub {
+  readonly highContrast = input(false);
+  readonly basemap = input<BasemapId>(DEFAULT_BASEMAP);
+  readonly basemapLoading = input(false);
+  readonly basemapError = input(false);
+  readonly basemapChanged = output<BasemapId>();
   readonly selectedCategories = input.required<readonly FeatureCategory[]>();
   readonly categoriesChanged = output<FeatureCategory[]>();
 }
@@ -36,13 +45,16 @@ class PoiPreviewStub {
 
 describe('MapComponent', () => {
   const getById = vi.fn<PoiService['getById']>();
+  const preferences = signal({ highContrast: false });
 
   beforeEach(() => {
+    preferences.set({ highContrast: false });
     getById.mockReset();
     getById.mockReturnValue(new Subject<PoiDetail>());
     TestBed.configureTestingModule({
       imports: [MapComponent],
       providers: [
+        { provide: Accessibility, useValue: { preferences } },
         provideRouter([{ path: 'map', component: MapComponent }]),
         { provide: PoiService, useValue: { getById } },
       ],
@@ -51,6 +63,81 @@ describe('MapComponent', () => {
       remove: { imports: [MapCanvas, PoiPreview, MapToolbar] },
       add: { imports: [MapCanvasStub, PoiPreviewStub, MapToolbarStub] },
     });
+  });
+
+  it('starts with dark when high contrast is already enabled and rejects dark otherwise', () => {
+    preferences.set({ highContrast: true });
+    const fixture = TestBed.createComponent(MapComponent);
+    fixture.detectChanges();
+    const toolbar = fixture.debugElement.query(By.directive(MapToolbarStub)).componentInstance as MapToolbarStub;
+    const canvas = fixture.debugElement.query(By.directive(MapCanvasStub)).componentInstance as MapCanvasStub;
+    expect(canvas.basemap()).toBe('dark');
+    canvas.basemapSettled.emit({ id: 'dark', success: true });
+    fixture.detectChanges();
+    preferences.set({ highContrast: false });
+    fixture.detectChanges();
+    canvas.basemapSettled.emit({ id: 'liberty', success: true });
+    fixture.detectChanges();
+    toolbar.basemapChanged.emit('dark');
+    fixture.detectChanges();
+    expect(canvas.basemap()).toBe('liberty');
+  });
+
+  it('switches to dark in high contrast and restores the last normal basemap', () => {
+    const fixture = TestBed.createComponent(MapComponent);
+    fixture.detectChanges();
+    const toolbar = fixture.debugElement.query(By.directive(MapToolbarStub)).componentInstance as MapToolbarStub;
+    const canvas = fixture.debugElement.query(By.directive(MapCanvasStub)).componentInstance as MapCanvasStub;
+    toolbar.basemapChanged.emit('bright');
+    fixture.detectChanges();
+    canvas.basemapSettled.emit({ id: 'bright', success: true });
+    fixture.detectChanges();
+    preferences.set({ highContrast: true });
+    fixture.detectChanges();
+    expect(toolbar.highContrast()).toBe(true);
+    expect(canvas.basemap()).toBe('dark');
+    canvas.basemapSettled.emit({ id: 'dark', success: true });
+    fixture.detectChanges();
+    toolbar.basemapChanged.emit('positron');
+    fixture.detectChanges();
+    expect(canvas.basemap()).toBe('dark');
+    preferences.set({ highContrast: false });
+    fixture.detectChanges();
+    expect(canvas.basemap()).toBe('bright');
+  });
+
+  it('applies a contrast change made while a style is loading', () => {
+    const fixture = TestBed.createComponent(MapComponent);
+    fixture.detectChanges();
+    const toolbar = fixture.debugElement.query(By.directive(MapToolbarStub)).componentInstance as MapToolbarStub;
+    const canvas = fixture.debugElement.query(By.directive(MapCanvasStub)).componentInstance as MapCanvasStub;
+    toolbar.basemapChanged.emit('bright');
+    fixture.detectChanges();
+    preferences.set({ highContrast: true });
+    fixture.detectChanges();
+    expect(canvas.basemap()).toBe('bright');
+    canvas.basemapSettled.emit({ id: 'bright', success: true });
+    fixture.detectChanges();
+    expect(canvas.basemap()).toBe('dark');
+    preferences.set({ highContrast: false });
+    fixture.detectChanges();
+    canvas.basemapSettled.emit({ id: 'dark', success: true });
+    fixture.detectChanges();
+    expect(canvas.basemap()).toBe('bright');
+  });
+
+  it('does not retry a failed high contrast style indefinitely', () => {
+    const fixture = TestBed.createComponent(MapComponent);
+    fixture.detectChanges();
+    const toolbar = fixture.debugElement.query(By.directive(MapToolbarStub)).componentInstance as MapToolbarStub;
+    const canvas = fixture.debugElement.query(By.directive(MapCanvasStub)).componentInstance as MapCanvasStub;
+    preferences.set({ highContrast: true });
+    fixture.detectChanges();
+    canvas.basemapSettled.emit({ id: 'liberty', success: false });
+    fixture.detectChanges();
+    expect(toolbar.basemapError()).toBe(true);
+    expect(toolbar.basemapLoading()).toBe(false);
+    expect(canvas.basemap()).toBe('liberty');
   });
 
   it('should synchronize category selection and clearing between the toolbar and canvas', async () => {
@@ -180,3 +267,4 @@ describe('MapComponent', () => {
     expect(preview.detailState()).toEqual({ status: 'success', data: latest });
   });
 });
+

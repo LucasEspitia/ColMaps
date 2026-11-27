@@ -28,6 +28,10 @@ describe('MapCanvas', () => {
     addSource: vi.fn(),
     addLayer: vi.fn(),
     getSource: vi.fn(),
+    getLayer: vi.fn(),
+    getStyle: vi.fn(() => ({ version: 8, sources: {}, layers: [] })),
+    setStyle: vi.fn(),
+    off: vi.fn(),
     getBounds: vi.fn(() => ({
       getWest: () => -74.2,
       getSouth: () => 4.5,
@@ -52,7 +56,9 @@ describe('MapCanvas', () => {
       },
     );
     map.getSource.mockReturnValue(undefined);
-    map.addSource.mockImplementation(() => map.getSource.mockReturnValue(source));
+    map.addSource.mockImplementation((id: string) => {
+      if (id === 'pois') map.getSource.mockImplementation((name: string) => name === 'pois' ? source : undefined);
+    });
     vi.mocked(Map).mockImplementation(function () {
       return map as unknown as Map;
     });
@@ -78,7 +84,11 @@ describe('MapCanvas', () => {
     events['load']();
 
     expect(setWorkerUrl).toHaveBeenCalledWith('/maplibre/maplibre-gl-worker.mjs');
-    expect(map.addSource).toHaveBeenCalledExactlyOnceWith('pois', {
+    expect(Map).toHaveBeenCalledWith(expect.objectContaining({
+      maxBounds: [[-83, -5.5], [-65.5, 14.5]],
+      renderWorldCopies: false,
+    }));
+    expect(map.addSource).toHaveBeenCalledWith('pois', {
       type: 'geojson',
       data: { type: 'FeatureCollection', features: [] },
     });
@@ -234,6 +244,39 @@ describe('MapCanvas', () => {
     expect(map.remove).toHaveBeenCalledOnce();
   });
 
+  it('switches styles on the existing map and restores the POI layer', async () => {
+    const style = { version: 8, sources: {}, layers: [] };
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => style }));
+    render();
+    events['load']();
+    const settled = vi.fn();
+    fixture.componentInstance.basemapSettled.subscribe(settled);
+    fixture.componentRef.setInput('basemap', 'bright');
+    fixture.detectChanges();
+    await vi.waitFor(() => expect(map.setStyle).toHaveBeenCalledWith(style));
+    map.getSource.mockReturnValue(undefined);
+    events['style.load']();
+    await vi.waitFor(() => expect(settled).toHaveBeenCalledWith({ id: 'bright', success: true }));
+    expect(Map).toHaveBeenCalledOnce();
+    expect(getWithin).toHaveBeenCalledOnce();
+    expect(map.on.mock.calls.filter(([event]) => event === 'click')).toHaveLength(1);
+    vi.unstubAllGlobals();
+  });
+
+  it('reports a failed style request without replacing the working style', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 500 }));
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    render();
+    events['load']();
+    const settled = vi.fn();
+    fixture.componentInstance.basemapSettled.subscribe(settled);
+    fixture.componentRef.setInput('basemap', 'dark');
+    fixture.detectChanges();
+    await vi.waitFor(() => expect(settled).toHaveBeenCalledWith({ id: 'liberty', success: false }));
+    expect(map.setStyle).not.toHaveBeenCalled();
+    error.mockRestore();
+    vi.unstubAllGlobals();
+  });
   it('should defer map initialization until after rendering', () => {
     fixture = TestBed.createComponent(MapCanvas);
 
@@ -247,3 +290,9 @@ describe('MapCanvas', () => {
     expect(setWorkerUrl).toHaveBeenCalledWith('/maplibre/maplibre-gl-worker.mjs');
   });
 });
+
+
+
+
+
+

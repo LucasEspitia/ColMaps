@@ -26,6 +26,14 @@
         ({{ selectedCategories().length }})
       }
     </button>
+    <div class="ml-2 flex min-w-0 items-center gap-1 text-cm-on-surface">
+      <tui-icon icon="@tui.layers" aria-hidden="true" />
+      <tui-textfield class="w-36 max-w-full" tuiChevron tuiTextfieldSize="m" [tuiTextfieldCleaner]="false" [stringify]="stringifyBasemap">
+        <input tuiSelect aria-label="Basemap style" [ngModel]="basemap()"
+          [disabled]="basemapLoading()" (ngModelChange)="selectBasemap($event)" />
+        <tui-data-list-wrapper *tuiDropdown [items]="basemaps()" />
+      </tui-textfield>
+    </div>
   </div>
 
   <!-- Inline disclosure panel -->
@@ -110,6 +118,12 @@
     </section>
   }
 
+  <span role="status" class="sr-only">{{ basemapLoading() ? 'Loading basemap' : basemapError() ? 'Basemap could not be loaded; previous style restored' : 'Basemap: ' + basemap() }}</span>
+
+  @if (basemapError()) {
+    <p class="rounded-cm-sm bg-cm-surface px-2 py-1 text-sm text-cm-on-surface shadow-cm-sm">Basemap could not be loaded. Previous style restored.</p>
+  }
+
   <!-- Screen reader announcement -->
   <span class="sr-only" role="status">
     {{ selectedCategories().length }} category filters selected
@@ -159,3 +173,6 @@
     </div>
   }
 </div>
+
+
+

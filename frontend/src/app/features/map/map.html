@@ -5,6 +5,11 @@
   <!-- Floating exploration controls -->
   <app-map-toolbar
     class="absolute left-3 right-3 top-3 z-20 sm:left-5 sm:right-auto sm:top-5 sm:max-w-[calc(100%-2.5rem)]"
+    [highContrast]="highContrast()"
+    [basemap]="basemap()"
+    [basemapLoading]="basemapLoading()"
+    [basemapError]="basemapError()"
+    (basemapChanged)="onBasemapChanged($event)"
     [selectedCategories]="selectedCategories()"
     (categoriesChanged)="onCategoriesChanged($event)"
   />
@@ -12,6 +17,8 @@
   <!-- Map -->
   <app-map-canvas
     class="block h-full w-full"
+    [basemap]="basemap()"
+    (basemapSettled)="onBasemapSettled($event)"
     [categories]="selectedCategories()"
     (poiSelected)="onPoiSelected($event)"
   />
@@ -26,3 +33,4 @@
     />
   }
 </section>
+
