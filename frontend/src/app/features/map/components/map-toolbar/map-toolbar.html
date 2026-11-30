@@ -4,7 +4,7 @@
 >
   <!-- Floating control dock -->
   <div
-    class="inline-flex max-w-full items-center rounded-cm-lg border border-cm-border bg-cm-surface p-1.5 shadow-cm-md"
+    class="inline-flex max-w-full flex-wrap items-center gap-y-1 rounded-cm-lg border border-cm-border bg-cm-surface p-1.5 shadow-cm-md"
   >
     <button
       #categoriesTrigger
@@ -34,6 +34,8 @@
         <tui-data-list-wrapper *tuiDropdown [items]="basemaps()" />
       </tui-textfield>
     </div>
+    <button tuiButton type="button" appearance="secondary" size="m" iconStart="@tui.map-pin"
+      class="ml-2" (click)="explorationAreaChanged.emit()">{{ islandsActive() ? 'Back to Colombia' : 'Explore the islands' }}</button>
   </div>
 
   <!-- Inline disclosure panel -->

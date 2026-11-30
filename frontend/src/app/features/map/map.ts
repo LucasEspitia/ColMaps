@@ -13,7 +13,7 @@ import type { PoiDetailState } from './models/poi-detail-state';
 import { PoiSelection } from './models/poi-selection';
 
 import { PoiService } from './data-access/poi.service';
-import { DEFAULT_BASEMAP, type BasemapId } from './basemaps';
+import { DEFAULT_BASEMAP, type BasemapId } from './config/basemaps';
 import { Accessibility } from '../../core/accessibility/accessibility.service';
 
 @Component({

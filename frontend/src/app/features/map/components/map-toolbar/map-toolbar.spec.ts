@@ -13,6 +13,7 @@ import type { FeatureCategory } from '../../../../shared/poi/feature-category';
   template: `
     <tui-root>
       <app-map-toolbar
+        [islandsActive]="islandsActive()"
         [highContrast]="highContrast()"
         [basemap]="basemap()"
         (basemapChanged)="basemap.set($event)"
@@ -25,8 +26,9 @@ import type { FeatureCategory } from '../../../../shared/poi/feature-category';
 })
 class TestHost {
   readonly selected = signal<FeatureCategory[]>([]);
-  readonly basemap = signal<import('../../basemaps').BasemapId>('liberty');
+  readonly basemap = signal<import('../../config/basemaps').BasemapId>('liberty');
   readonly highContrast = signal(false);
+  readonly islandsActive = signal(false);
 }
 
 describe('MapToolbar', () => {
@@ -62,6 +64,19 @@ describe('MapToolbar', () => {
   function button(root: HTMLElement, label: string): HTMLButtonElement {
     return [...root.querySelectorAll('button')].find((item) => item.textContent?.trim() === label)!;
   }
+
+  it('updates the real toolbar when the active area changes', async () => {
+    const toolbar = fixture.debugElement.query(By.directive(MapToolbar)).componentInstance as MapToolbar;
+    const handler = vi.fn();
+    toolbar.explorationAreaChanged.subscribe(handler);
+    const action = [...element.querySelectorAll('button')].find((button) => button.textContent?.includes('Explore the islands'))!;
+    expect(action.type).toBe('button');
+    action.click();
+    expect(handler).toHaveBeenCalledOnce();
+    fixture.componentInstance.islandsActive.set(true);
+    await fixture.whenStable();
+    expect(action.textContent).toContain('Back to Colombia');
+  });
 
   it('uses the Taiga selector and emits a changed basemap', async () => {
     const input = element.querySelector<HTMLInputElement>('input[tuiSelect]')!;

@@ -9,21 +9,35 @@ import {
   output,
   input,
   effect,
+  signal,
 } from '@angular/core';
 
 import { GeoJSONSource, Map, setWorkerUrl, type StyleSpecification } from 'maplibre-gl';
 import { Subscription } from 'rxjs';
+import { TuiLoader } from '@taiga-ui/core';
+import { convertFilter } from '@maplibre/maplibre-gl-style-spec';
 
 import { PoiService } from '../../data-access/poi.service';
-import { BASEMAPS, DEFAULT_BASEMAP, type BasemapId } from '../../basemaps';
-import { COLOMBIA_MAX_BOUNDS } from '../../map-config';
-import type { FeatureCollection } from 'geojson';
+import { BASEMAPS, DEFAULT_BASEMAP, type BasemapId } from '../../config/basemaps';
+import { COLOMBIA_LABEL_AREA } from '../../config/colombia-label-area';
+import {
+  COLOMBIA_MAINLAND_BOUNDS,
+  COLOMBIA_MAX_BOUNDS,
+  ISLANDS_MAX_BOUNDS,
+  ISLANDS_VIEW_BOUNDS,
+  ISLANDS_CENTER,
+  TRANSITION_BOUNDS,
+  islandsMinimumZoom,
+} from '../../config/map-config';
+import type { FeatureCollection, MultiPolygon } from 'geojson';
 import type { Bbox } from '../../data-access/poi.types';
 import { PoiSelection } from '../../models/poi-selection';
 import { FeatureCategory } from '../../../../shared/poi/feature-category';
+import { Accessibility } from '../../../../core/accessibility/accessibility.service';
 
 @Component({
   selector: 'app-map-canvas',
+  imports: [TuiLoader],
   templateUrl: './map-canvas.html',
   host: {
     class: 'block h-full w-full',
@@ -33,6 +47,7 @@ export class MapCanvas {
   private readonly destroyRef = inject(DestroyRef);
   private readonly zone = inject(NgZone);
   private readonly poiService = inject(PoiService);
+  private readonly accessibility = inject(Accessibility);
 
   private readonly mapContainer = viewChild.required<ElementRef<HTMLElement>>('mapContainer');
 
@@ -41,12 +56,26 @@ export class MapCanvas {
   private poiData: FeatureCollection = { type: 'FeatureCollection', features: [] };
   private activeBasemap: BasemapId = DEFAULT_BASEMAP;
   private styleReady = false;
+  protected readonly mapVisible = signal(false);
+  protected readonly mapLoadFailed = signal(false);
+  private maskTimeout?: ReturnType<typeof setTimeout>;
+  private maskGeneration = 0;
+  private changingBounds = false;
+  private finishAreaTransition?: () => void;
+  private mainlandCamera?: {
+    center: [number, number];
+    zoom: number;
+    bearing: number;
+    pitch: number;
+  };
+  readonly islandsActive = signal(false);
   private styleTimer?: ReturnType<typeof setTimeout>;
   private styleAbort?: AbortController;
 
   readonly basemap = input<BasemapId>(DEFAULT_BASEMAP);
   readonly basemapSettled = output<{ id: BasemapId; success: boolean }>();
 
+  readonly highContrast = input(false);
   readonly categories = input<readonly FeatureCategory[]>([]);
 
   readonly poiSelected = output<PoiSelection>();
@@ -65,6 +94,22 @@ export class MapCanvas {
       }
     });
 
+    effect(() => {
+      const highContrast = this.highContrast();
+      if (this.map?.getLayer('neighboring-land')) {
+        this.map.setPaintProperty(
+          'neighboring-land',
+          'fill-color',
+          highContrast ? '#303437' : '#deded8',
+        );
+        this.map.setPaintProperty(
+          'colombia-border',
+          'line-color',
+          highContrast ? '#ffffff' : '#60746e',
+        );
+      }
+    });
+
     afterNextRender({
       write: () => {
         setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
@@ -76,8 +121,10 @@ export class MapCanvas {
     });
 
     this.destroyRef.onDestroy(() => {
+      if (this.finishAreaTransition) this.map?.off('moveend', this.finishAreaTransition);
       this.styleAbort?.abort();
       clearTimeout(this.styleTimer);
+      clearTimeout(this.maskTimeout);
       this.poiRequest?.unsubscribe();
       this.map?.remove();
     });
@@ -95,14 +142,21 @@ export class MapCanvas {
     this.map = new Map({
       container: this.mapContainer().nativeElement,
       style: BASEMAPS.find((style) => style.id === DEFAULT_BASEMAP)!.url,
-      center: [-74.0721, 4.711],
-      zoom: 4,
+      bounds: COLOMBIA_MAINLAND_BOUNDS,
+      fitBoundsOptions: { padding: 32 },
       maxBounds: COLOMBIA_MAX_BOUNDS,
       renderWorldCopies: false,
     });
 
+    this.map.on('sourcedata', (event) => {
+      if (event.sourceId === 'country-boundaries' && event.isSourceLoaded)
+        this.revealWhenMaskRendered();
+    });
+    this.startMaskLoading();
+
     this.map.on('load', () => {
       this.styleReady = true;
+      this.initializeGeographicLayers();
       this.initializePoiLayer();
       this.loadPois();
       if (this.basemap() !== this.activeBasemap) void this.changeBasemap(this.basemap());
@@ -123,7 +177,7 @@ export class MapCanvas {
     });
 
     this.map.on('moveend', () => {
-      this.loadPois();
+      if (!this.changingBounds && !this.finishAreaTransition) this.loadPois();
     });
   }
 
@@ -156,6 +210,7 @@ export class MapCanvas {
           reject(new Error('Style loading timed out'));
         }, 15000);
         try {
+          this.startMaskLoading();
           styleApplied = true;
           map.setStyle(style);
         } catch (error) {
@@ -165,6 +220,7 @@ export class MapCanvas {
         }
       });
       if (controller.signal.aborted) return;
+      this.initializeGeographicLayers();
       this.initializePoiLayer();
       this.activeBasemap = id;
       this.zone.run(() => this.basemapSettled.emit({ id, success: true }));
@@ -173,31 +229,175 @@ export class MapCanvas {
       console.error('Failed to change basemap:', error);
       // The snapshot includes the custom source and layer as well as the previous basemap.
       if (styleApplied) {
-        map.once('style.load', () => this.initializePoiLayer());
+        this.startMaskLoading();
+        map.once('style.load', () => {
+          this.initializeGeographicLayers();
+          this.initializePoiLayer();
+        });
         map.setStyle(previousStyle);
       }
       this.zone.run(() => this.basemapSettled.emit({ id: previous, success: false }));
     }
   }
+  toggleExplorationArea(): void {
+    const map = this.map;
+    if (!map) return;
+
+    const showIslands = !this.islandsActive();
+    if (showIslands) {
+      const center = map.getCenter();
+      this.mainlandCamera = {
+        center: [center.lng, center.lat],
+        zoom: map.getZoom(),
+        bearing: map.getBearing(),
+        pitch: map.getPitch(),
+      };
+    }
+
+    // Temporarily allow travel between the two areas; apply the destination bounds
+    // after the camera arrives so setMaxBounds does not snap it across the map.
+    this.changingBounds = true;
+    if (this.finishAreaTransition) map.off('moveend', this.finishAreaTransition);
+    map.stop();
+    map.setMaxBounds(TRANSITION_BOUNDS);
+    this.changingBounds = false;
+    this.islandsActive.set(showIslands);
+
+    const animate = !this.accessibility.preferences().reducedMotion;
+    const targetBounds = showIslands ? ISLANDS_MAX_BOUNDS : COLOMBIA_MAX_BOUNDS;
+    const islandCamera = showIslands
+      ? map.cameraForBounds(ISLANDS_VIEW_BOUNDS, { padding: 24, bearing: 0, pitch: 0 })
+      : undefined;
+    const container = map.getContainer();
+    const target = showIslands
+      ? islandCamera && {
+          ...islandCamera,
+          center: ISLANDS_CENTER,
+          zoom: Math.max(
+            islandCamera.zoom ?? 0,
+            islandsMinimumZoom(container.clientWidth, container.clientHeight),
+          ),
+        }
+      : this.mainlandCamera;
+    const finish = (): void => {
+      map.off('moveend', finish);
+      if (this.finishAreaTransition !== finish) return;
+      this.finishAreaTransition = undefined;
+      this.changingBounds = true;
+      map.setMaxBounds(targetBounds);
+      this.changingBounds = false;
+      this.loadPois();
+    };
+    this.finishAreaTransition = finish;
+    if (target) {
+      if (animate) {
+        map.once('moveend', finish);
+        map.flyTo(target);
+        if (!map.isMoving()) finish();
+      } else {
+        map.jumpTo(target);
+        finish();
+      }
+    } else {
+      finish();
+    }
+  }
+
+  private startMaskLoading(): void {
+    const generation = ++this.maskGeneration;
+    clearTimeout(this.maskTimeout);
+    this.zone.run(() => {
+      this.mapVisible.set(false);
+      this.mapLoadFailed.set(false);
+    });
+    this.maskTimeout = setTimeout(() => {
+      if (generation === this.maskGeneration) this.zone.run(() => this.mapLoadFailed.set(true));
+    }, 30000);
+  }
+
+  private revealWhenMaskRendered(): void {
+    const map = this.map;
+    if (!map || !this.styleReady || !map.getLayer('neighboring-land')) return;
+    const generation = this.maskGeneration;
+    map.once('render', () => {
+      if (generation !== this.maskGeneration) return;
+      clearTimeout(this.maskTimeout);
+      this.zone.run(() => {
+        this.mapLoadFailed.set(false);
+        this.mapVisible.set(true);
+      });
+    });
+    map.triggerRepaint();
+  }
+
+  private filterPlaceLabels(): void {
+    const map = this.map;
+    if (!map) return;
+    for (const layer of map.getStyle().layers) {
+      if (layer.type !== 'symbol' || layer['source-layer'] !== 'place') continue;
+      const area: ['within', MultiPolygon] = ['within', COLOMBIA_LABEL_AREA];
+      map.setFilter(
+        layer.id,
+        layer.filter !== undefined ? ['all', convertFilter(layer.filter), area] : area,
+      );
+    }
+  }
+
+  private initializeGeographicLayers(): void {
+    const map = this.map;
+    if (!map) return;
+    this.filterPlaceLabels();
+    if (!map.getSource('country-boundaries')) {
+      map.addSource('country-boundaries', {
+        type: 'geojson',
+        data: '/map/colombia-region.geojson',
+        attribution:
+          'Land and boundaries: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+      });
+    }
+    if (!map.getLayer('neighboring-land')) {
+      map.addLayer({
+        id: 'neighboring-land',
+        type: 'fill',
+        source: 'country-boundaries',
+        filter: ['==', ['get', 'colombia'], false],
+        paint: { 'fill-color': this.highContrast() ? '#303437' : '#deded8', 'fill-opacity': 1 },
+      });
+    }
+    if (!map.getLayer('colombia-border')) {
+      map.addLayer({
+        id: 'colombia-border',
+        type: 'line',
+        source: 'country-boundaries',
+        filter: ['==', ['get', 'colombia'], true],
+        paint: { 'line-color': this.highContrast() ? '#ffffff' : '#60746e', 'line-width': 1 },
+      });
+    }
+    if (map.getLayer('poi-points')) map.moveLayer('poi-points');
+    if (map.isSourceLoaded('country-boundaries')) this.revealWhenMaskRendered();
+  }
+
   private initializePoiLayer(): void {
     if (!this.map) return;
 
-    if (!this.map.getSource('pois')) this.map.addSource('pois', {
-      type: 'geojson',
-      data: this.poiData,
-    });
+    if (!this.map.getSource('pois'))
+      this.map.addSource('pois', {
+        type: 'geojson',
+        data: this.poiData,
+      });
 
-    if (!this.map.getLayer('poi-points')) this.map.addLayer({
-      id: 'poi-points',
-      type: 'circle',
-      source: 'pois',
-      paint: {
-        'circle-radius': 6,
-        'circle-color': '#167c80',
-        'circle-stroke-color': '#ffffff',
-        'circle-stroke-width': 1.5,
-      },
-    });
+    if (!this.map.getLayer('poi-points'))
+      this.map.addLayer({
+        id: 'poi-points',
+        type: 'circle',
+        source: 'pois',
+        paint: {
+          'circle-radius': 6,
+          'circle-color': '#167c80',
+          'circle-stroke-color': '#ffffff',
+          'circle-stroke-width': 1.5,
+        },
+      });
   }
 
   private loadPois(): void {
@@ -237,9 +437,3 @@ export class MapCanvas {
     });
   }
 }
-
-
-
-
-
-

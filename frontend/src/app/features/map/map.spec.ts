@@ -14,11 +14,14 @@ import { MapComponent } from './map';
 import { MapToolbar } from './components/map-toolbar/map-toolbar';
 import type { FeatureCategory } from '../../shared/poi/feature-category';
 import { Accessibility } from '../../core/accessibility/accessibility.service';
-import { DEFAULT_BASEMAP, type BasemapId } from './basemaps';
+import { DEFAULT_BASEMAP, type BasemapId } from './config/basemaps';
 import type { PoiSelection } from './models/poi-selection';
 
 @Component({ selector: 'app-map-canvas', template: '' })
 class MapCanvasStub {
+  readonly highContrast = input(false);
+  readonly islandsActive = signal(false);
+  toggleExplorationArea = vi.fn();
   readonly basemap = input<BasemapId>(DEFAULT_BASEMAP);
   readonly basemapSettled = output<{ id: BasemapId; success: boolean }>();
   readonly categories = input<readonly FeatureCategory[]>([]);
@@ -27,6 +30,8 @@ class MapCanvasStub {
 
 @Component({ selector: 'app-map-toolbar', template: '' })
 class MapToolbarStub {
+  readonly islandsActive = input(false);
+  readonly explorationAreaChanged = output<void>();
   readonly highContrast = input(false);
   readonly basemap = input<BasemapId>(DEFAULT_BASEMAP);
   readonly basemapLoading = input(false);
@@ -63,6 +68,15 @@ describe('MapComponent', () => {
       remove: { imports: [MapCanvas, PoiPreview, MapToolbar] },
       add: { imports: [MapCanvasStub, PoiPreviewStub, MapToolbarStub] },
     });
+  });
+
+  it('routes the San Andr?s toolbar action to the existing map', () => {
+    const fixture = TestBed.createComponent(MapComponent);
+    fixture.detectChanges();
+    const toolbar = fixture.debugElement.query(By.directive(MapToolbarStub)).componentInstance as MapToolbarStub;
+    const canvas = fixture.debugElement.query(By.directive(MapCanvasStub)).componentInstance as MapCanvasStub;
+    toolbar.explorationAreaChanged.emit();
+    expect(canvas.toggleExplorationArea).toHaveBeenCalledOnce();
   });
 
   it('starts with dark when high contrast is already enabled and rejects dark otherwise', () => {

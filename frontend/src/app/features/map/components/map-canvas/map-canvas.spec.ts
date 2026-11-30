@@ -4,6 +4,7 @@ import { GeoJSONSource, Map, setWorkerUrl } from 'maplibre-gl';
 
 import { MapCanvas } from './map-canvas';
 import { PoiService } from '../../data-access/poi.service';
+import { Accessibility } from '../../../../core/accessibility/accessibility.service';
 import type { FeatureCategory } from '../../../../shared/poi/feature-category';
 import type { PoiFeatureCollection } from '../../data-access/poi.types';
 
@@ -19,17 +20,37 @@ describe('MapCanvas', () => {
   let fixture: ComponentFixture<MapCanvas>;
   interface ClickEvent {
     features?: { properties?: Record<string, unknown> }[];
+    sourceId?: string;
+    isSourceLoaded?: boolean;
   }
   let events: Record<string, (event?: ClickEvent) => void>;
   let source: GeoJSONSource;
+  const preferences = vi.fn(() => ({ reducedMotion: false }));
   const getWithin = vi.fn<PoiService['getWithin']>();
   const map = {
     on: vi.fn(),
+    once: vi.fn(),
     addSource: vi.fn(),
     addLayer: vi.fn(),
     getSource: vi.fn(),
     getLayer: vi.fn(),
-    getStyle: vi.fn(() => ({ version: 8, sources: {}, layers: [] })),
+    moveLayer: vi.fn(),
+    setPaintProperty: vi.fn(),
+    setFilter: vi.fn(),
+    isSourceLoaded: vi.fn(() => false),
+    triggerRepaint: vi.fn(),
+    flyTo: vi.fn(),
+    jumpTo: vi.fn(),
+    cameraForBounds: vi.fn(() => ({ center: [-81.55, 12.95], zoom: 7, bearing: 0, pitch: 0 })),
+    setMaxBounds: vi.fn(),
+    stop: vi.fn(),
+    isMoving: vi.fn(() => false),
+    getContainer: vi.fn(() => ({ clientWidth: 800, clientHeight: 600 })),
+    getCenter: vi.fn(() => ({ lng: -74.07, lat: 4.71 })),
+    getZoom: vi.fn(() => 5),
+    getBearing: vi.fn(() => 0),
+    getPitch: vi.fn(() => 0),
+    getStyle: vi.fn(() => ({ version: 8, sources: {}, layers: [] as { id: string; type: string; 'source-layer'?: string; filter?: unknown[] }[] })),
     setStyle: vi.fn(),
     off: vi.fn(),
     getBounds: vi.fn(() => ({
@@ -43,7 +64,12 @@ describe('MapCanvas', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    map.getStyle.mockReturnValue({ version: 8, sources: {}, layers: [] });
+    map.getLayer.mockReturnValue(undefined);
+    map.isSourceLoaded.mockReturnValue(false);
+    preferences.mockReturnValue({ reducedMotion: false });
     events = {};
+    map.once.mockImplementation((event: string, callback: (event?: ClickEvent) => void) => { events['once:' + event] = callback; });
     source = Object.create(GeoJSONSource.prototype) as GeoJSONSource;
     source.setData = vi.fn().mockResolvedValue(undefined);
     map.on.mockImplementation(
@@ -65,7 +91,7 @@ describe('MapCanvas', () => {
     getWithin.mockReturnValue(new Subject<PoiFeatureCollection>());
     TestBed.configureTestingModule({
       imports: [MapCanvas],
-      providers: [{ provide: PoiService, useValue: { getWithin } }],
+      providers: [{ provide: PoiService, useValue: { getWithin } }, { provide: Accessibility, useValue: { preferences } }],
     });
   });
 
@@ -85,7 +111,9 @@ describe('MapCanvas', () => {
 
     expect(setWorkerUrl).toHaveBeenCalledWith('/maplibre/maplibre-gl-worker.mjs');
     expect(Map).toHaveBeenCalledWith(expect.objectContaining({
-      maxBounds: [[-83, -5.5], [-65.5, 14.5]],
+      bounds: [[-79.2, -4.3], [-66.8, 12.6]],
+      fitBoundsOptions: { padding: 32 },
+      maxBounds: [[-91, -14], [-55, 22]],
       renderWorldCopies: false,
     }));
     expect(map.addSource).toHaveBeenCalledWith('pois', {
@@ -244,6 +272,103 @@ describe('MapCanvas', () => {
     expect(map.remove).toHaveBeenCalledOnce();
   });
 
+  it('filters place labels to Colombia while preserving the original filter', () => {
+    const existing = ['==', ['get', 'class'], 'city'];
+    map.getStyle.mockReturnValue({ version: 8, sources: {}, layers: [
+      { id: 'cities', type: 'symbol', 'source-layer': 'place', filter: existing },
+      { id: 'roads', type: 'symbol', 'source-layer': 'transportation_name' },
+    ] });
+    render();
+    events['load']();
+    expect(map.setFilter).toHaveBeenCalledOnce();
+    expect(map.setFilter).toHaveBeenCalledWith('cities', ['all', existing,
+      ['within', expect.objectContaining({ type: 'MultiPolygon' })]]);
+  });
+
+  it('converts legacy place filters before applying the geographic filter', () => {
+    map.getStyle.mockReturnValue({ version: 8, sources: {}, layers: [
+      { id: 'places', type: 'symbol', 'source-layer': 'place',
+        filter: ['all', ['==', '$type', 'Point'], ['!in', 'class', 'city', 'town']] },
+    ] });
+    render();
+    events['load']();
+    const filter = map.setFilter.mock.calls[0][1];
+    expect(JSON.stringify(filter)).toContain('geometry-type');
+    expect(JSON.stringify(filter)).toContain('within');
+  });
+
+  it('keeps the map hidden until the country mask is loaded and rendered', () => {
+    render();
+    expect(fixture.nativeElement.querySelector('[role="status"]').getAttribute('aria-label')).toBe('Loading map');
+    expect(fixture.nativeElement.querySelector('tui-loader')).not.toBeNull();
+    events['load']();
+    expect(fixture.componentInstance['mapVisible']()).toBe(false);
+    map.getLayer.mockImplementation((id: string) => id === 'neighboring-land' ? {} : undefined);
+    events['sourcedata']({ sourceId: 'country-boundaries', isSourceLoaded: true });
+    expect(map.triggerRepaint).toHaveBeenCalled();
+    expect(fixture.componentInstance['mapVisible']()).toBe(false);
+    events['once:render']();
+    expect(fixture.componentInstance['mapVisible']()).toBe(true);
+  });
+
+  it('adds neighboring land and the Colombian outline above the basemap', () => {
+    render();
+    events['load']();
+    expect(map.addSource).toHaveBeenCalledWith('country-boundaries', expect.objectContaining({
+      data: '/map/colombia-region.geojson',
+    }));
+    expect(map.addLayer).toHaveBeenCalledWith(expect.objectContaining({
+      id: 'neighboring-land', filter: ['==', ['get', 'colombia'], false],
+    }));
+    expect(map.addLayer).toHaveBeenCalledWith(expect.objectContaining({
+      id: 'colombia-border', filter: ['==', ['get', 'colombia'], true],
+    }));
+  });
+
+  it('flies to the islands before applying their bounds and restores the mainland camera', () => {
+    render();
+    map.isMoving.mockReturnValue(true);
+    fixture.componentInstance.toggleExplorationArea();
+    expect(map.setMaxBounds).toHaveBeenLastCalledWith([[-91, -14], [-55, 22]]);
+    expect(map.cameraForBounds).toHaveBeenCalledWith([[-81.85, 12.45], [-81.25, 13.45]],
+      { padding: 24, bearing: 0, pitch: 0 });
+    expect(map.flyTo).toHaveBeenCalledWith({ center: [-81.55, 13], zoom: expect.any(Number), bearing: 0, pitch: 0 });
+    expect(map.flyTo.mock.calls[0][0].zoom).toBeGreaterThan(7);
+    expect(fixture.componentInstance.islandsActive()).toBe(true);
+    events['once:moveend']();
+    expect(map.setMaxBounds).toHaveBeenLastCalledWith([[-83, 11.5], [-80.1, 14.5]]);
+    preferences.mockReturnValue({ reducedMotion: true });
+    fixture.componentInstance.toggleExplorationArea();
+    expect(map.setMaxBounds).toHaveBeenLastCalledWith([[-91, -14], [-55, 22]]);
+    expect(map.jumpTo).toHaveBeenCalledWith({ center: [-74.07, 4.71], zoom: 5, bearing: 0, pitch: 0 });
+    expect(fixture.componentInstance.islandsActive()).toBe(false);
+  });
+
+  it('calculates a bounded island arrival zoom for a wide viewport', () => {
+    map.getContainer.mockReturnValueOnce({ clientWidth: 2400, clientHeight: 600 });
+    map.isMoving.mockReturnValue(true);
+    render();
+    fixture.componentInstance.toggleExplorationArea();
+    const zoom = map.flyTo.mock.calls[0][0].zoom;
+    // At this zoom the viewport fits within the longitude span of the islands box.
+    expect(512 * 2 ** zoom * (2.9 / 360)).toBeGreaterThanOrEqual(2400);
+    events['once:moveend']();
+    expect(map.setMaxBounds).toHaveBeenLastCalledWith([[-83, 11.5], [-80.1, 14.5]]);
+  });
+
+  it('cancels the previous arrival handler on rapid area changes', () => {
+    render();
+    map.isMoving.mockReturnValue(true);
+    fixture.componentInstance.toggleExplorationArea();
+    const previous = events['once:moveend'];
+    fixture.componentInstance.toggleExplorationArea();
+    expect(map.off).toHaveBeenCalledWith('moveend', previous);
+    previous();
+    expect(map.setMaxBounds).toHaveBeenLastCalledWith([[-91, -14], [-55, 22]]);
+    events['once:moveend']();
+    expect(map.setMaxBounds).toHaveBeenLastCalledWith([[-91, -14], [-55, 22]]);
+  });
+
   it('switches styles on the existing map and restores the POI layer', async () => {
     const style = { version: 8, sources: {}, layers: [] };
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => style }));
@@ -257,6 +382,8 @@ describe('MapCanvas', () => {
     map.getSource.mockReturnValue(undefined);
     events['style.load']();
     await vi.waitFor(() => expect(settled).toHaveBeenCalledWith({ id: 'bright', success: true }));
+    expect(map.addLayer.mock.calls.filter(([layer]) => layer.id === 'neighboring-land')).toHaveLength(2);
+    expect(map.addLayer.mock.calls.filter(([layer]) => layer.id === 'colombia-border')).toHaveLength(2);
     expect(Map).toHaveBeenCalledOnce();
     expect(getWithin).toHaveBeenCalledOnce();
     expect(map.on.mock.calls.filter(([event]) => event === 'click')).toHaveLength(1);

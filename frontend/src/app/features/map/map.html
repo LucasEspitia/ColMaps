@@ -10,12 +10,16 @@
     [basemapLoading]="basemapLoading()"
     [basemapError]="basemapError()"
     (basemapChanged)="onBasemapChanged($event)"
+    [islandsActive]="mapCanvas.islandsActive()"
+    (explorationAreaChanged)="mapCanvas.toggleExplorationArea()"
     [selectedCategories]="selectedCategories()"
     (categoriesChanged)="onCategoriesChanged($event)"
   />
 
   <!-- Map -->
   <app-map-canvas
+    #mapCanvas
+    [highContrast]="highContrast()"
     class="block h-full w-full"
     [basemap]="basemap()"
     (basemapSettled)="onBasemapSettled($event)"

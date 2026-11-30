@@ -15,7 +15,7 @@ import { TuiActiveZone } from '@taiga-ui/cdk';
 import { TuiButton, TuiIcon, TuiScrollbar, TuiTextfield } from '@taiga-ui/core';
 import { TuiChip, TuiChevron, TuiDataListWrapper, TuiSelect } from '@taiga-ui/kit';
 
-import { BASEMAPS, DEFAULT_BASEMAP, type BasemapId } from '../../basemaps';
+import { BASEMAPS, DEFAULT_BASEMAP, type BasemapId } from '../../config/basemaps';
 
 import { CATEGORY_OPTIONS } from '../../../../shared/poi/category-options';
 import type { FeatureCategory } from '../../../../shared/poi/feature-category';
@@ -37,6 +37,8 @@ export class MapToolbar {
   readonly basemapLoading = input(false);
   readonly basemapError = input(false);
   readonly basemapChanged = output<BasemapId>();
+  readonly islandsActive = input(false);
+  readonly explorationAreaChanged = output<void>();
   protected readonly basemaps = computed(() =>
     BASEMAPS.filter((style) => (style.id === 'dark') === this.highContrast()).map((style) => style.id),
   );
