@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="rq2-compatibility-fixture">
+  <node id="1" lat="4.70" lon="-74.10"><tag k="tourism" v="museum"/></node>
+  <node id="2" lat="4.71" lon="-74.10"/>
+  <node id="3" lat="4.72" lon="-74.10"/>
+  <node id="4" lat="4.72" lon="-74.11"/>
+  <node id="5" lat="4.71" lon="-74.11"/>
+  <node id="6" lat="4.73" lon="-74.10"/>
+  <node id="7" lat="4.74" lon="-74.10"/>
+  <node id="8" lat="4.74" lon="-74.11"/>
+  <node id="9" lat="4.73" lon="-74.11"/>
+  <way id="10">
+    <nd ref="2"/><nd ref="3"/><nd ref="4"/><nd ref="5"/><nd ref="2"/>
+    <tag k="tourism" v="attraction"/>
+  </way>
+  <way id="11">
+    <nd ref="6"/><nd ref="7"/><nd ref="8"/><nd ref="9"/><nd ref="6"/>
+  </way>
+  <relation id="20">
+    <member type="way" ref="10" role="outer"/>
+    <member type="way" ref="11" role="outer"/>
+    <tag k="type" v="multipolygon"/>
+    <tag k="tourism" v="attraction"/>
+  </relation>
+</osm>

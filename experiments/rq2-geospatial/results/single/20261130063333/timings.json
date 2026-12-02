@@ -1,0 +1,15 @@
+{
+  "osmium_filter_seconds": 49.75719662899792,
+  "datasets": {
+    "raw": {
+      "osm2pgsql_seconds": 622.330486977,
+      "poi_generation_seconds": 37.7753738600004,
+      "measured_total_seconds": 660.1058608370004
+    },
+    "filtered": {
+      "osm2pgsql_seconds": 13.352254919998813,
+      "poi_generation_seconds": 5.064711954000813,
+      "measured_total_seconds": 68.17416350299754
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "images": {
+    "postgis/postgis:18-3.6": "sha256:db8c151a4e1f4686b1a985a3490cf96f9f8c8c2725f58a46ef7a57e52f167cc3",
+    "colmaps-data-import:latest": "sha256:6de9002714408265fb4026798eae62e0810ff7b0f401571d0444b7c342952f7c",
+    "colmaps-data-pipeline:latest": "sha256:19375f3b529b05895a7f1f03f8d9e4c67c264543556e834d7f437f045ab0f197"
+  },
+  "versions": {
+    "postgres": "18.6 (Debian 18.6-1.pgdg13+2)",
+    "postgis": "3.6.4",
+    "osm2pgsql": "1.8.0",
+    "osmium": "osmium version 1.19.1\nlibosmium version 2.23.1\nSupported PBF compression types: none zlib lz4\n\nCopyright (C) 2013-2026  Jochen Topf <jochen@topf.org>\nLicense: GNU GENERAL PUBLIC LICENSE Version 3 <https://gnu.org/licenses/gpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law."
+  },
+  "inputs": {
+    "colombia-260901.osm.pbf": {
+      "bytes": 328498271,
+      "sha256": "94f936ae50a2050cdab53103d7ab63ed6bd4b3e9e9b67ebea0ebbe752f115c58"
+    },
+    "02_validated_feature_scope.csv": {
+      "bytes": 14804,
+      "sha256": "70b9a77fc3ffc4b142f1f6353d95cb70f0666ce0442a238f5bac1f3a00e471d7"
+    },
+    "03_preparation_rules.json": {
+      "bytes": 1061,
+      "sha256": "4b4cb5d31e86b2ffe4f683b9f4ee4480f5f9a3b998b2f3a9c2fafd6468e4ba2e"
+    },
+    "regenerated_filtered": {
+      "bytes": 27066102,
+      "sha256": "5da216f4f94e2d99df1665ced3000315315280f7a523b153c59b3cbb76c9e312"
+    },
+    "existing_filtered": {
+      "bytes": 27066102,
+      "sha256": "8fbd392e2c3d088fcb0ab76c24258c91dd2b8ad45f71e66211ea2d736d5c7557"
+    }
+  }
+}

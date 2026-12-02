@@ -1,0 +1,717 @@
+{
+  "status": "complete",
+  "started_utc": "2026-11-30T09:23:59.727+00:00",
+  "project": "colmaps-rq2-osm231",
+  "execution_order": [
+    [
+      "raw",
+      "filtered"
+    ],
+    [
+      "filtered",
+      "raw"
+    ],
+    [
+      "filtered",
+      "raw"
+    ],
+    [
+      "raw",
+      "filtered"
+    ]
+  ],
+  "inputs": {
+    "raw": {
+      "bytes": 328498271,
+      "sha256": "94f936ae50a2050cdab53103d7ab63ed6bd4b3e9e9b67ebea0ebbe752f115c58"
+    },
+    "filtered": {
+      "bytes": 27066102,
+      "sha256": "5da216f4f94e2d99df1665ced3000315315280f7a523b153c59b3cbb76c9e312"
+    }
+  },
+  "images": {
+    "postgis/postgis:18-3.6": "sha256:db8c151a4e1f4686b1a985a3490cf96f9f8c8c2725f58a46ef7a57e52f167cc3",
+    "colmaps-rq2-importer:2.3.1": "sha256:7dd51eb055905d4a50fbe29b9cbf1c3d13677ebf3a487bd1a5b87ea235385663"
+  },
+  "versions": {
+    "postgres": "18.6 (Debian 18.6-1.pgdg13+2)",
+    "postgis": "3.6.4",
+    "osm2pgsql": "2.3.1",
+    "osmium": "osmium version 1.19.1\nlibosmium version 2.23.1\nSupported PBF compression types: none zlib lz4\n\nCopyright (C) 2013-2026  Jochen Topf <jochen@topf.org>\nLicense: GNU GENERAL PUBLIC LICENSE Version 3 <https://gnu.org/licenses/gpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law."
+  },
+  "importer": {
+    "version": "2.3.1",
+    "path": "/opt/rq2-osm2pgsql/bin/osm2pgsql",
+    "sha256": "3b189ba70943be7f5fad08363ff6ef2aaab5316acaa011c71046ca58514feabd",
+    "version_output": "osm2pgsql version 2.3.1\nBuild: Release\nCompiled using the following library versions:\nLibosmium 2.23.1\nProj 9.9.0\nnlohmann JSON 3.12.0\nLua 5.5.0"
+  },
+  "compatibility": {
+    "database": "rq2_20261130092345_smoke",
+    "fixture": {
+      "bytes": 965,
+      "sha256": "3ed0bc000e391f44a84babdda52c1ae0582db3d5c7060ffb616ab512cc7d2be2"
+    },
+    "pois": 3,
+    "marker_srid": 4326,
+    "feature_geometries": [
+      "POINT",
+      "POLYGON",
+      "MULTIPOLYGON"
+    ]
+  },
+  "postgres_settings": {
+    "jit": "on",
+    "fsync": "on",
+    "work_mem": "4096 kB",
+    "autovacuum": "on",
+    "max_wal_size": "1024 MB",
+    "shared_buffers": "16384 8kB",
+    "server_encoding": "UTF8",
+    "full_page_writes": "on",
+    "temp_tablespaces": "",
+    "checkpoint_timeout": "300 s",
+    "synchronous_commit": "on",
+    "effective_cache_size": "524288 8kB",
+    "maintenance_work_mem": "65536 kB",
+    "max_parallel_workers": "8",
+    "max_parallel_maintenance_workers": "2"
+  },
+  "config_fingerprints": {
+    "experiments\\rq2-geospatial\\compose.yml": {
+      "bytes": 990,
+      "sha256": "4d78043c7ae7a647eb07b0d039b814df63402478b3ceab4d44f272c425e0fb6b"
+    },
+    "experiments\\rq2-geospatial\\Dockerfile.importer": {
+      "bytes": 470,
+      "sha256": "95cb52efe0c8f44149d03a959b4945efa4dc248cb031861cccf20b187940b47a"
+    },
+    "data-pipeline\\filters\\02_validated_feature_scope.csv": {
+      "bytes": 14804,
+      "sha256": "70b9a77fc3ffc4b142f1f6353d95cb70f0666ce0442a238f5bac1f3a00e471d7"
+    },
+    "data-pipeline\\filters\\03_preparation_rules.json": {
+      "bytes": 1061,
+      "sha256": "4b4cb5d31e86b2ffe4f683b9f4ee4480f5f9a3b998b2f3a9c2fafd6468e4ba2e"
+    },
+    "database\\osm2pgsql\\colmaps.lua": {
+      "bytes": 1413,
+      "sha256": "70a93c5ccfb1c3017a4e1aaef84d08bcd25802f2a70cdb89e8745463e9ce6283"
+    },
+    "database\\scripts\\build_pois.py": {
+      "bytes": 13537,
+      "sha256": "91d247b0138bca6eecff81f464ef2a9a42c0e2bde246c711f56392fa5580f00a"
+    },
+    "database\\migrations\\001_create_pois.sql": {
+      "bytes": 1043,
+      "sha256": "56e18f14a461cf7b7db8c84d9b1ef04d3a77d03843ef52438bbe69aab792b03b"
+    },
+    "database\\migrations\\002_pois_marker_4326.sql": {
+      "bytes": 864,
+      "sha256": "42684c735fc75048e91d00f5c5009bed9eedcaa76791d46c1615e2fd22e21364"
+    }
+  },
+  "preflight": {
+    "timestamp_utc": "2026-11-30T09:23:47.892+00:00",
+    "host_disk_free_bytes": 83237523456,
+    "docker_disk_free_bytes": 989878792192,
+    "docker_meminfo": {
+      "MemTotal": "        8134764 kB",
+      "MemFree": "         1171196 kB",
+      "MemAvailable": "    6634808 kB",
+      "Buffers": "          126868 kB"
+    },
+    "running_containers": [
+      "colmaps-rq2-osm231-db-1 Up About a minute (healthy)",
+      "colmaps-rq2-repeat-db-1 Up 2 hours (healthy)",
+      "colmaps-rq2-db-1 Up 3 hours (healthy)",
+      "colmaps-db Up 3 days (healthy)"
+    ]
+  },
+  "docker": {
+    "NCPU": 6,
+    "MemTotal": 8329998336,
+    "ServerVersion": "29.9.2",
+    "Architecture": "x86_64",
+    "OperatingSystem": "Docker Desktop",
+    "KernelVersion": "6.18.58.1-microsoft-standard-WSL2",
+    "Driver": "overlayfs"
+  },
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "logical_cpus": 16
+  },
+  "environment": {
+    "windows_keep_awake": true,
+    "caches_reset": false,
+    "fresh_database_per_import": true,
+    "postgres_server_reused": true,
+    "other_workloads_controlled": false
+  },
+  "prior_osmium_filter_seconds": 49.75719662899792,
+  "runs": [
+    {
+      "round": 1,
+      "position": 1,
+      "dataset": "raw",
+      "database": "rq2_20261130092345_r1_raw",
+      "status": "complete",
+      "before": {
+        "timestamp_utc": "2026-11-30T09:24:01.043+00:00",
+        "host_disk_free_bytes": 83239239680,
+        "docker_disk_free_bytes": 989851480064,
+        "docker_meminfo": {
+          "MemTotal": "        8134764 kB",
+          "MemFree": "         1109344 kB",
+          "MemAvailable": "    6601372 kB",
+          "Buffers": "          127600 kB"
+        },
+        "running_containers": [
+          "colmaps-rq2-osm231-db-1 Up About a minute (healthy)",
+          "colmaps-rq2-repeat-db-1 Up 2 hours (healthy)",
+          "colmaps-rq2-db-1 Up 3 hours (healthy)",
+          "colmaps-db Up 3 days (healthy)"
+        ]
+      },
+      "import_started_utc": "2026-11-30T09:24:03.837+00:00",
+      "osm2pgsql_seconds": 421.5416577950018,
+      "import_finished_utc": "2026-11-30T09:31:09.469+00:00",
+      "poi_started_utc": "2026-11-30T09:31:10.353+00:00",
+      "poi_generation_seconds": 23.602531105003436,
+      "poi_finished_utc": "2026-11-30T09:31:42.642+00:00",
+      "total_seconds": 445.14418890000525,
+      "database_bytes": 2198746815,
+      "tables": [
+        {
+          "indexes": {
+            "osm_features_geom_idx": 250503168
+          },
+          "row_count": 5812685,
+          "table_name": "osm_features",
+          "index_bytes": 250503168,
+          "table_bytes": 1886486528,
+          "total_bytes": 2136989696,
+          "null_geometry_rows": 2
+        },
+        {
+          "indexes": {
+            "pois_pkey": 5947392,
+            "pois_categories_idx": 4489216,
+            "pois_marker_geom_idx": 8028160
+          },
+          "row_count": 187787,
+          "table_name": "pois",
+          "index_bytes": 18489344,
+          "table_bytes": 27049984,
+          "total_bytes": 45539328,
+          "null_geometry_rows": 0
+        }
+      ],
+      "osm2pgsql_version": "2.3.1"
+    },
+    {
+      "round": 1,
+      "position": 2,
+      "dataset": "filtered",
+      "database": "rq2_20261130092345_r1_filtered",
+      "status": "complete",
+      "before": {
+        "timestamp_utc": "2026-11-30T09:31:44.806+00:00",
+        "host_disk_free_bytes": 78649520128,
+        "docker_disk_free_bytes": 986634190848,
+        "docker_meminfo": {
+          "MemTotal": "        8134764 kB",
+          "MemFree": "         1735056 kB",
+          "MemAvailable": "    6632132 kB",
+          "Buffers": "          110888 kB"
+        },
+        "running_containers": [
+          "colmaps-rq2-osm231-db-1 Up 9 minutes (healthy)",
+          "colmaps-rq2-repeat-db-1 Up 3 hours (healthy)",
+          "colmaps-rq2-db-1 Up 3 hours (healthy)",
+          "colmaps-db Up 3 days (healthy)"
+        ]
+      },
+      "import_started_utc": "2026-11-30T09:31:48.383+00:00",
+      "osm2pgsql_seconds": 15.978307687000779,
+      "import_finished_utc": "2026-11-30T09:32:10.897+00:00",
+      "poi_started_utc": "2026-11-30T09:32:11.639+00:00",
+      "poi_generation_seconds": 4.427497308999591,
+      "poi_finished_utc": "2026-11-30T09:32:17.363+00:00",
+      "total_seconds": 20.40580499600037,
+      "database_bytes": 181630655,
+      "tables": [
+        {
+          "indexes": {
+            "osm_features_geom_idx": 8830976
+          },
+          "row_count": 209195,
+          "table_name": "osm_features",
+          "index_bytes": 8830976,
+          "table_bytes": 111222784,
+          "total_bytes": 120053760,
+          "null_geometry_rows": 0
+        },
+        {
+          "indexes": {
+            "pois_pkey": 5947392,
+            "pois_categories_idx": 4489216,
+            "pois_marker_geom_idx": 7897088
+          },
+          "row_count": 187787,
+          "table_name": "pois",
+          "index_bytes": 18358272,
+          "table_bytes": 27049984,
+          "total_bytes": 45408256,
+          "null_geometry_rows": 0
+        }
+      ],
+      "osm2pgsql_version": "2.3.1"
+    },
+    {
+      "round": 2,
+      "position": 1,
+      "dataset": "filtered",
+      "database": "rq2_20261130092345_r2_filtered",
+      "status": "complete",
+      "before": {
+        "timestamp_utc": "2026-11-30T09:33:02.338+00:00",
+        "host_disk_free_bytes": 78647009280,
+        "docker_disk_free_bytes": 986452336640,
+        "docker_meminfo": {
+          "MemTotal": "        8134764 kB",
+          "MemFree": "         1998420 kB",
+          "MemAvailable": "    6663856 kB",
+          "Buffers": "          110384 kB"
+        },
+        "running_containers": [
+          "colmaps-rq2-osm231-db-1 Up 10 minutes (healthy)",
+          "colmaps-rq2-repeat-db-1 Up 3 hours (healthy)",
+          "colmaps-rq2-db-1 Up 3 hours (healthy)",
+          "colmaps-db Up 3 days (healthy)"
+        ]
+      },
+      "import_started_utc": "2026-11-30T09:33:03.988+00:00",
+      "osm2pgsql_seconds": 18.09924540999782,
+      "import_finished_utc": "2026-11-30T09:33:35.200+00:00",
+      "poi_started_utc": "2026-11-30T09:33:36.362+00:00",
+      "poi_generation_seconds": 12.35039057800168,
+      "poi_finished_utc": "2026-11-30T09:33:58.557+00:00",
+      "total_seconds": 30.4496359879995,
+      "database_bytes": 181761727,
+      "tables": [
+        {
+          "indexes": {
+            "osm_features_geom_idx": 8830976
+          },
+          "row_count": 209195,
+          "table_name": "osm_features",
+          "index_bytes": 8830976,
+          "table_bytes": 111222784,
+          "total_bytes": 120053760,
+          "null_geometry_rows": 0
+        },
+        {
+          "indexes": {
+            "pois_pkey": 5947392,
+            "pois_categories_idx": 4489216,
+            "pois_marker_geom_idx": 7979008
+          },
+          "row_count": 187787,
+          "table_name": "pois",
+          "index_bytes": 18440192,
+          "table_bytes": 27049984,
+          "total_bytes": 45490176,
+          "null_geometry_rows": 0
+        }
+      ],
+      "osm2pgsql_version": "2.3.1"
+    },
+    {
+      "round": 2,
+      "position": 2,
+      "dataset": "raw",
+      "database": "rq2_20261130092345_r2_raw_retry",
+      "status": "complete",
+      "before": {
+        "timestamp_utc": "2026-11-30T09:42:35.293+00:00",
+        "host_disk_free_bytes": 75961229312,
+        "docker_disk_free_bytes": 984100409344,
+        "docker_meminfo": {
+          "MemTotal": "        8134764 kB",
+          "MemFree": "         1746740 kB",
+          "MemAvailable": "    6718672 kB",
+          "Buffers": "           92404 kB"
+        },
+        "running_containers": [
+          "colmaps-rq2-osm231-db-1 Up 20 minutes (healthy)",
+          "colmaps-rq2-repeat-db-1 Up 3 hours (healthy)",
+          "colmaps-rq2-db-1 Up 3 hours (healthy)",
+          "colmaps-db Up 3 days (healthy)"
+        ]
+      },
+      "import_started_utc": "2026-11-30T09:42:36.766+00:00",
+      "osm2pgsql_seconds": 380.9274101839983,
+      "import_finished_utc": "2026-11-30T09:49:02.619+00:00",
+      "poi_started_utc": "2026-11-30T09:49:03.486+00:00",
+      "poi_generation_seconds": 25.82655959800468,
+      "poi_finished_utc": "2026-11-30T09:49:35.004+00:00",
+      "total_seconds": 406.75396978200297,
+      "database_bytes": 2198615743,
+      "tables": [
+        {
+          "indexes": {
+            "osm_features_geom_idx": 250503168
+          },
+          "row_count": 5812685,
+          "table_name": "osm_features",
+          "index_bytes": 250503168,
+          "table_bytes": 1886486528,
+          "total_bytes": 2136989696,
+          "null_geometry_rows": 2
+        },
+        {
+          "indexes": {
+            "pois_pkey": 5947392,
+            "pois_categories_idx": 4489216,
+            "pois_marker_geom_idx": 7905280
+          },
+          "row_count": 187787,
+          "table_name": "pois",
+          "index_bytes": 18366464,
+          "table_bytes": 27049984,
+          "total_bytes": 45416448,
+          "null_geometry_rows": 0
+        }
+      ],
+      "osm2pgsql_version": "2.3.1"
+    },
+    {
+      "round": 3,
+      "position": 1,
+      "dataset": "filtered",
+      "database": "rq2_20261130092345_r3_filtered",
+      "status": "complete",
+      "before": {
+        "timestamp_utc": "2026-11-30T09:50:03.050+00:00",
+        "host_disk_free_bytes": 73876926464,
+        "docker_disk_free_bytes": 981901615104,
+        "docker_meminfo": {
+          "MemTotal": "        8134764 kB",
+          "MemFree": "         2028952 kB",
+          "MemAvailable": "    6760200 kB",
+          "Buffers": "           76556 kB"
+        },
+        "running_containers": [
+          "colmaps-rq2-osm231-db-1 Up 27 minutes (healthy)",
+          "colmaps-rq2-repeat-db-1 Up 3 hours (healthy)",
+          "colmaps-rq2-db-1 Up 3 hours (healthy)",
+          "colmaps-db Up 3 days (healthy)"
+        ]
+      },
+      "import_started_utc": "2026-11-30T09:50:04.510+00:00",
+      "osm2pgsql_seconds": 16.253617598995334,
+      "import_finished_utc": "2026-11-30T09:50:35.897+00:00",
+      "poi_started_utc": "2026-11-30T09:50:37.160+00:00",
+      "poi_generation_seconds": 10.667644337998354,
+      "poi_finished_utc": "2026-11-30T09:50:52.060+00:00",
+      "total_seconds": 26.921261936993687,
+      "database_bytes": 181851839,
+      "tables": [
+        {
+          "indexes": {
+            "osm_features_geom_idx": 8830976
+          },
+          "row_count": 209195,
+          "table_name": "osm_features",
+          "index_bytes": 8830976,
+          "table_bytes": 111222784,
+          "total_bytes": 120053760,
+          "null_geometry_rows": 0
+        },
+        {
+          "indexes": {
+            "pois_pkey": 5947392,
+            "pois_categories_idx": 4489216,
+            "pois_marker_geom_idx": 8069120
+          },
+          "row_count": 187787,
+          "table_name": "pois",
+          "index_bytes": 18530304,
+          "table_bytes": 27049984,
+          "total_bytes": 45580288,
+          "null_geometry_rows": 0
+        }
+      ],
+      "osm2pgsql_version": "2.3.1"
+    },
+    {
+      "round": 3,
+      "position": 2,
+      "dataset": "raw",
+      "database": "rq2_20261130092345_r3_raw",
+      "status": "complete",
+      "before": {
+        "timestamp_utc": "2026-11-30T09:50:53.508+00:00",
+        "host_disk_free_bytes": 73872842752,
+        "docker_disk_free_bytes": 981719687168,
+        "docker_meminfo": {
+          "MemTotal": "        8134764 kB",
+          "MemFree": "         1394592 kB",
+          "MemAvailable": "    6770032 kB",
+          "Buffers": "           76324 kB"
+        },
+        "running_containers": [
+          "colmaps-rq2-osm231-db-1 Up 28 minutes (healthy)",
+          "colmaps-rq2-repeat-db-1 Up 3 hours (healthy)",
+          "colmaps-rq2-db-1 Up 3 hours (healthy)",
+          "colmaps-db Up 3 days (healthy)"
+        ]
+      },
+      "import_started_utc": "2026-11-30T09:50:54.639+00:00",
+      "osm2pgsql_seconds": 445.6267097739983,
+      "import_finished_utc": "2026-11-30T09:58:21.689+00:00",
+      "poi_started_utc": "2026-11-30T09:58:22.520+00:00",
+      "poi_generation_seconds": 49.84678810699552,
+      "poi_finished_utc": "2026-11-30T09:59:13.747+00:00",
+      "total_seconds": 495.4734978809938,
+      "database_bytes": 2198755007,
+      "tables": [
+        {
+          "indexes": {
+            "osm_features_geom_idx": 250503168
+          },
+          "row_count": 5812685,
+          "table_name": "osm_features",
+          "index_bytes": 250503168,
+          "table_bytes": 1886494720,
+          "total_bytes": 2136997888,
+          "null_geometry_rows": 2
+        },
+        {
+          "indexes": {
+            "pois_pkey": 5947392,
+            "pois_categories_idx": 4489216,
+            "pois_marker_geom_idx": 8028160
+          },
+          "row_count": 187787,
+          "table_name": "pois",
+          "index_bytes": 18489344,
+          "table_bytes": 27049984,
+          "total_bytes": 45539328,
+          "null_geometry_rows": 0
+        }
+      ],
+      "osm2pgsql_version": "2.3.1"
+    },
+    {
+      "round": 4,
+      "position": 1,
+      "dataset": "raw",
+      "database": "rq2_20261130092345_r4_raw",
+      "status": "complete",
+      "before": {
+        "timestamp_utc": "2026-11-30T09:59:38.698+00:00",
+        "host_disk_free_bytes": 71289135104,
+        "docker_disk_free_bytes": 979537477632,
+        "docker_meminfo": {
+          "MemTotal": "        8134764 kB",
+          "MemFree": "         2007324 kB",
+          "MemAvailable": "    6777360 kB",
+          "Buffers": "           57504 kB"
+        },
+        "running_containers": [
+          "colmaps-rq2-osm231-db-1 Up 37 minutes (healthy)",
+          "colmaps-rq2-repeat-db-1 Up 3 hours (healthy)",
+          "colmaps-rq2-db-1 Up 3 hours (healthy)",
+          "colmaps-db Up 3 days (healthy)"
+        ]
+      },
+      "import_started_utc": "2026-11-30T09:59:40.180+00:00",
+      "osm2pgsql_seconds": 465.0487663899985,
+      "import_finished_utc": "2026-11-30T10:07:26.982+00:00",
+      "poi_started_utc": "2026-11-30T10:07:27.931+00:00",
+      "poi_generation_seconds": 54.18888718599919,
+      "poi_finished_utc": "2026-11-30T10:08:24.065+00:00",
+      "total_seconds": 519.2376535759977,
+      "database_bytes": 2198714047,
+      "tables": [
+        {
+          "indexes": {
+            "osm_features_geom_idx": 250503168
+          },
+          "row_count": 5812685,
+          "table_name": "osm_features",
+          "index_bytes": 250503168,
+          "table_bytes": 1886494720,
+          "total_bytes": 2136997888,
+          "null_geometry_rows": 2
+        },
+        {
+          "indexes": {
+            "pois_pkey": 5947392,
+            "pois_categories_idx": 4489216,
+            "pois_marker_geom_idx": 7995392
+          },
+          "row_count": 187787,
+          "table_name": "pois",
+          "index_bytes": 18456576,
+          "table_bytes": 27049984,
+          "total_bytes": 45506560,
+          "null_geometry_rows": 0
+        }
+      ],
+      "osm2pgsql_version": "2.3.1"
+    },
+    {
+      "round": 4,
+      "position": 2,
+      "dataset": "filtered",
+      "database": "rq2_20261130092345_r4_filtered",
+      "status": "complete",
+      "before": {
+        "timestamp_utc": "2026-11-30T10:08:25.962+00:00",
+        "host_disk_free_bytes": 68214104064,
+        "docker_disk_free_bytes": 977338675200,
+        "docker_meminfo": {
+          "MemTotal": "        8134764 kB",
+          "MemFree": "         1707352 kB",
+          "MemAvailable": "    6874316 kB",
+          "Buffers": "           45876 kB"
+        },
+        "running_containers": [
+          "colmaps-rq2-osm231-db-1 Up 46 minutes (healthy)",
+          "colmaps-rq2-repeat-db-1 Up 3 hours (healthy)",
+          "colmaps-rq2-db-1 Up 4 hours (healthy)",
+          "colmaps-db Up 3 days (healthy)"
+        ]
+      },
+      "import_started_utc": "2026-11-30T10:08:27.438+00:00",
+      "osm2pgsql_seconds": 16.140963003999786,
+      "import_finished_utc": "2026-11-30T10:09:02.089+00:00",
+      "poi_started_utc": "2026-11-30T10:09:03.293+00:00",
+      "poi_generation_seconds": 14.109802132996265,
+      "poi_finished_utc": "2026-11-30T10:09:28.075+00:00",
+      "total_seconds": 30.25076513699605,
+      "database_bytes": 181778111,
+      "tables": [
+        {
+          "indexes": {
+            "osm_features_geom_idx": 8830976
+          },
+          "row_count": 209195,
+          "table_name": "osm_features",
+          "index_bytes": 8830976,
+          "table_bytes": 111222784,
+          "total_bytes": 120053760,
+          "null_geometry_rows": 0
+        },
+        {
+          "indexes": {
+            "pois_pkey": 5947392,
+            "pois_categories_idx": 4489216,
+            "pois_marker_geom_idx": 7995392
+          },
+          "row_count": 187787,
+          "table_name": "pois",
+          "index_bytes": 18456576,
+          "table_bytes": 27049984,
+          "total_bytes": 45506560,
+          "null_geometry_rows": 0
+        }
+      ],
+      "osm2pgsql_version": "2.3.1"
+    }
+  ],
+  "round_verifications": [
+    {
+      "round": 1,
+      "started_utc": "2026-11-30T09:32:18.145+00:00",
+      "finished_utc": "2026-11-30T09:33:01.589+00:00",
+      "equivalent": true,
+      "raw_only": 0,
+      "matched_ids": 187787,
+      "name_changed": 0,
+      "tags_changed": 0,
+      "filtered_only": 0,
+      "marker_changed": 0,
+      "categories_changed": 0,
+      "difference_examples": [],
+      "source_geometry_changed": 0
+    },
+    {
+      "round": 2,
+      "started_utc": "2026-11-30T09:49:36.427+00:00",
+      "finished_utc": "2026-11-30T09:50:02.298+00:00",
+      "equivalent": true,
+      "raw_only": 0,
+      "matched_ids": 187787,
+      "name_changed": 0,
+      "tags_changed": 0,
+      "filtered_only": 0,
+      "marker_changed": 0,
+      "categories_changed": 0,
+      "difference_examples": [],
+      "source_geometry_changed": 0
+    },
+    {
+      "round": 3,
+      "started_utc": "2026-11-30T09:59:14.947+00:00",
+      "finished_utc": "2026-11-30T09:59:37.939+00:00",
+      "equivalent": true,
+      "raw_only": 0,
+      "matched_ids": 187787,
+      "name_changed": 0,
+      "tags_changed": 0,
+      "filtered_only": 0,
+      "marker_changed": 0,
+      "categories_changed": 0,
+      "difference_examples": [],
+      "source_geometry_changed": 0
+    },
+    {
+      "round": 4,
+      "started_utc": "2026-11-30T10:09:29.381+00:00",
+      "finished_utc": "2026-11-30T10:10:22.451+00:00",
+      "equivalent": true,
+      "raw_only": 0,
+      "matched_ids": 187787,
+      "name_changed": 0,
+      "tags_changed": 0,
+      "filtered_only": 0,
+      "marker_changed": 0,
+      "categories_changed": 0,
+      "difference_examples": [],
+      "source_geometry_changed": 0
+    }
+  ],
+  "failures": [
+    {
+      "timestamp_utc": "2026-11-30T09:34:00.515+00:00",
+      "message": "[WinError 5] Access is denied: 'C:\\\\Users\\\\lucas\\\\OneDrive\\\\Documents\\\\A_PERSONAL\\\\ESTUDIOS\\\\Thesis\\\\ColMaps\\\\experiments\\\\rq2-geospatial\\\\repetitions\\\\osm2pgsql-2.3.1-20261130092345\\\\measurements.tmp' -> 'C:\\\\Users\\\\lucas\\\\OneDrive\\\\Documents\\\\A_PERSONAL\\\\ESTUDIOS\\\\Thesis\\\\ColMaps\\\\experiments\\\\rq2-geospatial\\\\repetitions\\\\osm2pgsql-2.3.1-20261130092345\\\\measurements.json'"
+    },
+    {
+      "timestamp_utc": "2026-11-30T09:41:21.522+00:00",
+      "message": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\lucas\\\\OneDrive\\\\Documents\\\\A_PERSONAL\\\\ESTUDIOS\\\\Thesis\\\\ColMaps\\\\experiments\\\\rq2-geospatial\\\\results\\\\experiments\\\\rq2-geospatial\\\\repetitions\\\\osm2pgsql-2.3.1-20261130092345\\\\rq2_20261130092345_r2_raw-import.log'"
+    }
+  ],
+  "resumes": [
+    {
+      "timestamp_utc": "2026-11-30T09:35:20.246+00:00",
+      "checkpoint": "measurements.tmp"
+    },
+    {
+      "timestamp_utc": "2026-11-30T09:42:34.584+00:00",
+      "checkpoint": "measurements.json"
+    }
+  ],
+  "unmeasured_attempts": [
+    {
+      "database": "rq2_20261130092345_r2_raw",
+      "round": 2,
+      "dataset": "raw",
+      "import_started_utc": "2026-11-30T09:35:22.177+00:00"
+    }
+  ],
+  "finished_utc": "2026-11-30T10:10:22.456+00:00"
+}

@@ -1,0 +1,54 @@
+{
+  "raw": [
+    {
+      "indexes": {
+        "osm_features_geom_idx": 250503168
+      },
+      "row_count": 5812685,
+      "table_name": "osm_features",
+      "index_bytes": 250503168,
+      "table_bytes": 1886494720,
+      "total_bytes": 2136997888,
+      "null_geometry_rows": 2
+    },
+    {
+      "indexes": {
+        "pois_pkey": 5947392,
+        "pois_categories_idx": 4489216,
+        "pois_marker_geom_idx": 7962624
+      },
+      "row_count": 187787,
+      "table_name": "pois",
+      "index_bytes": 18423808,
+      "table_bytes": 27049984,
+      "total_bytes": 45473792,
+      "null_geometry_rows": 0
+    }
+  ],
+  "filtered": [
+    {
+      "indexes": {
+        "osm_features_geom_idx": 8830976
+      },
+      "row_count": 209195,
+      "table_name": "osm_features",
+      "index_bytes": 8830976,
+      "table_bytes": 111222784,
+      "total_bytes": 120053760,
+      "null_geometry_rows": 0
+    },
+    {
+      "indexes": {
+        "pois_pkey": 5947392,
+        "pois_categories_idx": 4489216,
+        "pois_marker_geom_idx": 7970816
+      },
+      "row_count": 187787,
+      "table_name": "pois",
+      "index_bytes": 18432000,
+      "table_bytes": 27049984,
+      "total_bytes": 45481984,
+      "null_geometry_rows": 0
+    }
+  ]
+}

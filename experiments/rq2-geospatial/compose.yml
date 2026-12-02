@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgis/postgis:18-3.6
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: rq2
+      POSTGRES_PASSWORD: rq2-local-only
+    volumes:
+      - rq2_postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U rq2 -d postgres"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  importer:
+    image: colmaps-rq2
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: Dockerfile.importer
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGUSER: rq2
+      PGPASSWORD: rq2-local-only
+    volumes:
+      - ../../database:/app/database:ro
+      - ../../data-pipeline/filters:/app/data-pipeline/filters:ro
+      - ../../data-pipeline/raw:/raw:ro
+      - ./results:/results:ro
+
+  osmium:
+    image: colmaps-data-pipeline:latest
+    volumes:
+      - ../../data-pipeline/raw:/raw:ro
+      - ./results:/results
+
+volumes:
+  rq2_postgres:

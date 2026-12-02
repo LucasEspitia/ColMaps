@@ -1,0 +1,8 @@
+﻿{
+    "source":  "Windows System event log, Microsoft-Windows-Kernel-Power",
+    "from_utc":  "2026-11-30T09:23:59.727+00:00",
+    "through_utc":  "2026-11-30T10:10:22.456+00:00",
+    "events":  [
+
+               ]
+}

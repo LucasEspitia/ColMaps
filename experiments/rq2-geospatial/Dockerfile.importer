@@ -1,0 +1,11 @@
+FROM colmaps-data-import:latest
+
+USER root
+RUN micromamba create --yes --prefix /opt/rq2-osm2pgsql --override-channels \
+        --channel conda-forge 'osm2pgsql=2.3.1' \
+    && /opt/rq2-osm2pgsql/bin/osm2pgsql --version 2>&1 | grep -E 'osm2pgsql version 2[.]3[.]1([[:space:]]|$)' \
+    && micromamba clean --all --yes
+
+RUN ln -s /opt/rq2-osm2pgsql/bin/osm2pgsql /usr/local/bin/osm2pgsql
+USER $MAMBA_USER
+CMD ["/opt/rq2-osm2pgsql/bin/osm2pgsql", "--version"]

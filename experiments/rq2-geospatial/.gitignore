@@ -1,0 +1,5 @@
+/scripts/**/__pycache__/
+/results/single/*/*.pbf
+/results/single/*/*.log
+/results/repetitions/*/*.log
+/results/repetitions/*/*.tmp
