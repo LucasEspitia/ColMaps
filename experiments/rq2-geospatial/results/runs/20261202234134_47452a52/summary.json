@@ -1,0 +1,68 @@
+[
+  {
+    "window": "bogota",
+    "workload": "detail_join",
+    "dataset": "filtered",
+    "unit": "ms",
+    "n": 1,
+    "median": 88.939,
+    "mean": 88.939,
+    "sample_sd": null,
+    "p95": 88.939
+  },
+  {
+    "window": "bogota",
+    "workload": "detail_join",
+    "dataset": "raw",
+    "unit": "ms",
+    "n": 1,
+    "median": 991.183,
+    "mean": 991.183,
+    "sample_sd": null,
+    "p95": 991.183
+  },
+  {
+    "window": "bogota",
+    "workload": "viewport_200",
+    "dataset": "filtered",
+    "unit": "ms",
+    "n": 1,
+    "median": 42.653,
+    "mean": 42.653,
+    "sample_sd": null,
+    "p95": 42.653
+  },
+  {
+    "window": "bogota",
+    "workload": "viewport_200",
+    "dataset": "raw",
+    "unit": "ms",
+    "n": 1,
+    "median": 40.798,
+    "mean": 40.798,
+    "sample_sd": null,
+    "p95": 40.798
+  },
+  {
+    "window": "bogota",
+    "workload": "viewport_count",
+    "dataset": "filtered",
+    "unit": "ms",
+    "n": 1,
+    "median": 22.697,
+    "mean": 22.697,
+    "sample_sd": null,
+    "p95": 22.697
+  },
+  {
+    "window": "bogota",
+    "workload": "viewport_count",
+    "dataset": "raw",
+    "unit": "ms",
+    "n": 1,
+    "median": 21.615,
+    "mean": 21.615,
+    "sample_sd": null,
+    "p95": 21.615
+  }
+]

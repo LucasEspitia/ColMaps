@@ -1,0 +1,129 @@
+{
+  "status": "complete",
+  "started_utc": "2026-12-02T03:09:28.147409+00:00",
+  "mode": "http",
+  "smoke": true,
+  "repetitions": 1,
+  "warmups": 1,
+  "databases": {
+    "raw": "rq2_20261130092345_r1_raw",
+    "filtered": "rq2_20261130092345_r1_filtered"
+  },
+  "windows": {
+    "bogota": [
+      -74.15,
+      4.55,
+      -74.02,
+      4.73
+    ],
+    "medellin": [
+      -75.63,
+      6.17,
+      -75.52,
+      6.31
+    ],
+    "cartagena": [
+      -75.57,
+      10.37,
+      -75.47,
+      10.47
+    ],
+    "villa_de_leyva": [
+      -73.54,
+      5.62,
+      -73.5,
+      5.66
+    ],
+    "leticia": [
+      -69.96,
+      -4.24,
+      -69.91,
+      -4.17
+    ]
+  },
+  "host_platform": "Windows-11-10.0.26300-SP0",
+  "repository_sha256": "c60476be7cb0699da78aa301fbd87027150b392f4132505d8bef0d512bcef681",
+  "http_ports": {
+    "raw": 3101,
+    "filtered": 3102
+  },
+  "cases": [
+    {
+      "window": "bogota",
+      "workload": "viewport_200",
+      "input": [
+        -74.15,
+        4.55,
+        -74.02,
+        4.73
+      ]
+    },
+    {
+      "window": "bogota",
+      "workload": "detail_join",
+      "input": "N/261187755"
+    },
+    {
+      "window": "medellin",
+      "workload": "viewport_200",
+      "input": [
+        -75.63,
+        6.17,
+        -75.52,
+        6.31
+      ]
+    },
+    {
+      "window": "medellin",
+      "workload": "detail_join",
+      "input": "N/335679006"
+    },
+    {
+      "window": "cartagena",
+      "workload": "viewport_200",
+      "input": [
+        -75.57,
+        10.37,
+        -75.47,
+        10.47
+      ]
+    },
+    {
+      "window": "cartagena",
+      "workload": "detail_join",
+      "input": "N/277036587"
+    },
+    {
+      "window": "villa_de_leyva",
+      "workload": "viewport_200",
+      "input": [
+        -73.54,
+        5.62,
+        -73.5,
+        5.66
+      ]
+    },
+    {
+      "window": "villa_de_leyva",
+      "workload": "detail_join",
+      "input": "N/334155591"
+    },
+    {
+      "window": "leticia",
+      "workload": "viewport_200",
+      "input": [
+        -69.96,
+        -4.24,
+        -69.91,
+        -4.17
+      ]
+    },
+    {
+      "window": "leticia",
+      "workload": "detail_join",
+      "input": "N/1605493102"
+    }
+  ],
+  "cohort_sha256": "d50a1d081571747b3970aeeb22e50c0673c0df070703024e6d9530edafba300f",
+  "finished_utc": "2026-12-02T03:09:46.382401+00:00"
+}

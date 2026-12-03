@@ -1,0 +1,7 @@
+FROM node:24.22.1-alpine3.24
+WORKDIR /app/backend
+COPY package*.json ./
+RUN --mount=type=cache,target=/root/.npm npm ci
+COPY . .
+RUN npm run build
+CMD ["node", "dist/src/main.js"]

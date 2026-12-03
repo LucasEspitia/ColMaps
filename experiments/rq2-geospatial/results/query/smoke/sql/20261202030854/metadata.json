@@ -1,0 +1,206 @@
+{
+  "status": "complete",
+  "started_utc": "2026-12-02T03:08:54.873296+00:00",
+  "mode": "sql",
+  "smoke": true,
+  "repetitions": 1,
+  "warmups": 1,
+  "databases": {
+    "raw": "rq2_20261130092345_r1_raw",
+    "filtered": "rq2_20261130092345_r1_filtered"
+  },
+  "windows": {
+    "bogota": [
+      -74.15,
+      4.55,
+      -74.02,
+      4.73
+    ],
+    "medellin": [
+      -75.63,
+      6.17,
+      -75.52,
+      6.31
+    ],
+    "cartagena": [
+      -75.57,
+      10.37,
+      -75.47,
+      10.47
+    ],
+    "villa_de_leyva": [
+      -73.54,
+      5.62,
+      -73.5,
+      5.66
+    ],
+    "leticia": [
+      -69.96,
+      -4.24,
+      -69.91,
+      -4.17
+    ]
+  },
+  "host_platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "repository_sha256": "c60476be7cb0699da78aa301fbd87027150b392f4132505d8bef0d512bcef681",
+  "http_ports": null,
+  "cases": [
+    {
+      "window": "bogota",
+      "workload": "viewport_200",
+      "input": [
+        -74.15,
+        4.55,
+        -74.02,
+        4.73
+      ]
+    },
+    {
+      "window": "bogota",
+      "workload": "viewport_count",
+      "input": [
+        -74.15,
+        4.55,
+        -74.02,
+        4.73
+      ]
+    },
+    {
+      "window": "bogota",
+      "workload": "detail_join",
+      "input": [
+        "N",
+        "261187755"
+      ]
+    },
+    {
+      "window": "medellin",
+      "workload": "viewport_200",
+      "input": [
+        -75.63,
+        6.17,
+        -75.52,
+        6.31
+      ]
+    },
+    {
+      "window": "medellin",
+      "workload": "viewport_count",
+      "input": [
+        -75.63,
+        6.17,
+        -75.52,
+        6.31
+      ]
+    },
+    {
+      "window": "medellin",
+      "workload": "detail_join",
+      "input": [
+        "N",
+        "335679006"
+      ]
+    },
+    {
+      "window": "cartagena",
+      "workload": "viewport_200",
+      "input": [
+        -75.57,
+        10.37,
+        -75.47,
+        10.47
+      ]
+    },
+    {
+      "window": "cartagena",
+      "workload": "viewport_count",
+      "input": [
+        -75.57,
+        10.37,
+        -75.47,
+        10.47
+      ]
+    },
+    {
+      "window": "cartagena",
+      "workload": "detail_join",
+      "input": [
+        "N",
+        "277036587"
+      ]
+    },
+    {
+      "window": "villa_de_leyva",
+      "workload": "viewport_200",
+      "input": [
+        -73.54,
+        5.62,
+        -73.5,
+        5.66
+      ]
+    },
+    {
+      "window": "villa_de_leyva",
+      "workload": "viewport_count",
+      "input": [
+        -73.54,
+        5.62,
+        -73.5,
+        5.66
+      ]
+    },
+    {
+      "window": "villa_de_leyva",
+      "workload": "detail_join",
+      "input": [
+        "N",
+        "334155591"
+      ]
+    },
+    {
+      "window": "leticia",
+      "workload": "viewport_200",
+      "input": [
+        -69.96,
+        -4.24,
+        -69.91,
+        -4.17
+      ]
+    },
+    {
+      "window": "leticia",
+      "workload": "viewport_count",
+      "input": [
+        -69.96,
+        -4.24,
+        -69.91,
+        -4.17
+      ]
+    },
+    {
+      "window": "leticia",
+      "workload": "detail_join",
+      "input": [
+        "N",
+        "1605493102"
+      ]
+    }
+  ],
+  "cohort_sha256": "d50a1d081571747b3970aeeb22e50c0673c0df070703024e6d9530edafba300f",
+  "sql": {
+    "viewport_200": "WITH bounds AS (\n          SELECT ST_MakeEnvelope(?, ?, ?, ?, 4326) AS area\n        )\n        SELECT\n          p.osm_type::text AS osm_type,\n          p.osm_id::text AS osm_id,\n          p.name,\n          p.primary_category,\n          p.categories,\n          p.subcategory,\n          ST_AsGeoJSON(p.marker_geom, 6)::jsonb AS geometry\n        FROM public.pois p\n        CROSS JOIN bounds b\n        WHERE p.marker_geom && b.area\n          AND ST_Intersects(p.marker_geom, b.area)\n          \n        ORDER BY p.osm_type, p.osm_id\n        LIMIT 200",
+    "viewport_count": "WITH bounds AS (\n          SELECT ST_MakeEnvelope(?, ?, ?, ?, 4326) AS area\n        )\nSELECT count(*) FROM public.pois p\n        CROSS JOIN bounds b\n        WHERE p.marker_geom && b.area\n          AND ST_Intersects(p.marker_geom, b.area)\n          \n        ",
+    "detail_join": "SELECT\n          p.osm_type::text AS osm_type,\n          p.osm_id::text AS osm_id,\n          p.name,\n          p.primary_category,\n          p.categories,\n          p.subcategory,\n\n          ST_X(p.marker_geom) AS longitude,\n          ST_Y(p.marker_geom) AS latitude,\n\n          f.tags AS tags\n\n        FROM public.pois p\n\n        LEFT JOIN public.osm_features f\n          ON f.osm_type = p.osm_type\n          AND f.osm_id = p.osm_id\n\n        WHERE p.osm_type = ?\n          AND p.osm_id = ?::bigint\n\n        LIMIT 1"
+  },
+  "sql_server": {
+    "raw": {
+      "postgres": "PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+      "postgis": "3.6.4"
+    },
+    "filtered": {
+      "postgres": "PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+      "postgis": "3.6.4"
+    }
+  },
+  "finished_utc": "2026-12-02T03:09:27.366273+00:00"
+}

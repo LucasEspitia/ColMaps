@@ -1,0 +1,52 @@
+{
+  "run_id": "20261202234345_cb2b109c",
+  "experiment": "validation",
+  "started_utc": "2026-12-02T23:43:45.201+00:00",
+  "status": "complete",
+  "smoke": false,
+  "repetitions": 1,
+  "warmups": 0,
+  "databases": {
+    "raw": "rq2_20261130092345_r1_raw",
+    "filtered": "rq2_20261130092345_r1_filtered"
+  },
+  "regions": {},
+  "software": {
+    "python": "3.12.9",
+    "postgres": "18.6 (Debian 18.6-1.pgdg13+2)",
+    "postgis": "3.6.4",
+    "osm2pgsql": "2.3.1"
+  },
+  "git": {
+    "revision": "f6c473b27be93db435d39f2731d834a9b3ea4c33",
+    "dirty": true,
+    "status": [
+      "M experiments/rq2-geospatial/.gitignore",
+      " M experiments/rq2-geospatial/README.md",
+      " M experiments/rq2-geospatial/compose.yml",
+      " M experiments/rq2-geospatial/scripts/repetitions/repeat_imports.py",
+      " M experiments/rq2-geospatial/scripts/single/prepare.py",
+      "?? experiments/rq2-geospatial/Dockerfile.api",
+      "?? experiments/rq2-geospatial/config/",
+      "?? experiments/rq2-geospatial/results/query/",
+      "?? experiments/rq2-geospatial/results/runs/",
+      "?? experiments/rq2-geospatial/rq2/",
+      "?? experiments/rq2-geospatial/scripts/query/",
+      "?? experiments/rq2-geospatial/tests/",
+      "?? experiments/rq2-geospatial/windows.json",
+      "?? rq2-history-check.json"
+    ]
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cache_reset": false,
+    "windows_keep_awake": true
+  },
+  "cases": [],
+  "cohort": {
+    "record": "results/repetitions/20261130092345/measurements.json",
+    "bytes": 24665,
+    "sha256": "d50a1d081571747b3970aeeb22e50c0673c0df070703024e6d9530edafba300f"
+  },
+  "finished_utc": "2026-12-02T23:46:27.703+00:00"
+}

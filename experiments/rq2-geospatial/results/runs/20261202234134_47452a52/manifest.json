@@ -1,0 +1,100 @@
+{
+  "run_id": "20261202234134_47452a52",
+  "experiment": "sql",
+  "started_utc": "2026-12-02T23:41:34.191+00:00",
+  "status": "complete",
+  "smoke": true,
+  "repetitions": 1,
+  "warmups": 1,
+  "databases": {
+    "raw": "rq2_20261130092345_r1_raw",
+    "filtered": "rq2_20261130092345_r1_filtered"
+  },
+  "regions": {
+    "bogota": [
+      -74.15,
+      4.55,
+      -74.02,
+      4.73
+    ]
+  },
+  "software": {
+    "python": "3.14.8",
+    "postgres": "PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "postgis": "3.6.4"
+  },
+  "git": {
+    "revision": "f6c473b27be93db435d39f2731d834a9b3ea4c33",
+    "dirty": true,
+    "status": [
+      "M experiments/rq2-geospatial/README.md",
+      " M experiments/rq2-geospatial/compose.yml",
+      " M experiments/rq2-geospatial/scripts/repetitions/repeat_imports.py",
+      " M experiments/rq2-geospatial/scripts/single/prepare.py",
+      "?? experiments/rq2-geospatial/Dockerfile.api",
+      "?? experiments/rq2-geospatial/config/",
+      "?? experiments/rq2-geospatial/results/query/",
+      "?? experiments/rq2-geospatial/rq2/",
+      "?? experiments/rq2-geospatial/scripts/query/",
+      "?? experiments/rq2-geospatial/windows.json",
+      "?? rq2-history-check.json"
+    ]
+  },
+  "environment": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+    "cache_reset": false,
+    "windows_keep_awake": true
+  },
+  "cases": [
+    {
+      "window": "bogota",
+      "workload": "viewport_200",
+      "input": [
+        -74.15,
+        4.55,
+        -74.02,
+        4.73
+      ]
+    },
+    {
+      "window": "bogota",
+      "workload": "viewport_count",
+      "input": [
+        -74.15,
+        4.55,
+        -74.02,
+        4.73
+      ]
+    },
+    {
+      "window": "bogota",
+      "workload": "detail_join",
+      "input": [
+        "N",
+        "261187755"
+      ]
+    }
+  ],
+  "cohort": {
+    "record": "results/repetitions/20261130092345/measurements.json",
+    "bytes": 24665,
+    "sha256": "d50a1d081571747b3970aeeb22e50c0673c0df070703024e6d9530edafba300f"
+  },
+  "repository_sha256": "c60476be7cb0699da78aa301fbd87027150b392f4132505d8bef0d512bcef681",
+  "sql": {
+    "viewport_200": "WITH bounds AS (\n          SELECT ST_MakeEnvelope(?, ?, ?, ?, 4326) AS area\n        )\n        SELECT\n          p.osm_type::text AS osm_type,\n          p.osm_id::text AS osm_id,\n          p.name,\n          p.primary_category,\n          p.categories,\n          p.subcategory,\n          ST_AsGeoJSON(p.marker_geom, 6)::jsonb AS geometry\n        FROM public.pois p\n        CROSS JOIN bounds b\n        WHERE p.marker_geom && b.area\n          AND ST_Intersects(p.marker_geom, b.area)\n          \n        ORDER BY p.osm_type, p.osm_id\n        LIMIT 200",
+    "viewport_count": "WITH bounds AS (\n          SELECT ST_MakeEnvelope(?, ?, ?, ?, 4326) AS area\n        )\nSELECT count(*) FROM public.pois p\n        CROSS JOIN bounds b\n        WHERE p.marker_geom && b.area\n          AND ST_Intersects(p.marker_geom, b.area)\n          \n        ",
+    "detail_join": "SELECT\n          p.osm_type::text AS osm_type,\n          p.osm_id::text AS osm_id,\n          p.name,\n          p.primary_category,\n          p.categories,\n          p.subcategory,\n\n          ST_X(p.marker_geom) AS longitude,\n          ST_Y(p.marker_geom) AS latitude,\n\n          f.tags AS tags\n\n        FROM public.pois p\n\n        LEFT JOIN public.osm_features f\n          ON f.osm_type = p.osm_type\n          AND f.osm_id = p.osm_id\n\n        WHERE p.osm_type = ?\n          AND p.osm_id = ?::bigint\n\n        LIMIT 1"
+  },
+  "sql_server": {
+    "raw": {
+      "postgres": "PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+      "postgis": "3.6.4"
+    },
+    "filtered": {
+      "postgres": "PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+      "postgis": "3.6.4"
+    }
+  },
+  "finished_utc": "2026-12-02T23:42:18.686+00:00"
+}

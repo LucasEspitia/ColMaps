@@ -1,0 +1,85 @@
+{
+  "run_id": "20261202234332_bb85bb8b",
+  "experiment": "http",
+  "started_utc": "2026-12-02T23:43:32.026+00:00",
+  "status": "complete",
+  "smoke": true,
+  "repetitions": 1,
+  "warmups": 1,
+  "databases": {
+    "raw": "rq2_20261130092345_r1_raw",
+    "filtered": "rq2_20261130092345_r1_filtered"
+  },
+  "regions": {
+    "bogota": [
+      -74.15,
+      4.55,
+      -74.02,
+      4.73
+    ]
+  },
+  "software": {
+    "python": "3.12.9"
+  },
+  "git": {
+    "revision": "f6c473b27be93db435d39f2731d834a9b3ea4c33",
+    "dirty": true,
+    "status": [
+      "M experiments/rq2-geospatial/.gitignore",
+      " M experiments/rq2-geospatial/README.md",
+      " M experiments/rq2-geospatial/compose.yml",
+      " M experiments/rq2-geospatial/scripts/repetitions/repeat_imports.py",
+      " M experiments/rq2-geospatial/scripts/single/prepare.py",
+      "?? experiments/rq2-geospatial/Dockerfile.api",
+      "?? experiments/rq2-geospatial/config/",
+      "?? experiments/rq2-geospatial/results/query/",
+      "?? experiments/rq2-geospatial/results/runs/",
+      "?? experiments/rq2-geospatial/rq2/",
+      "?? experiments/rq2-geospatial/scripts/query/",
+      "?? experiments/rq2-geospatial/tests/",
+      "?? experiments/rq2-geospatial/windows.json",
+      "?? rq2-history-check.json"
+    ]
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cache_reset": false,
+    "windows_keep_awake": true
+  },
+  "cases": [
+    {
+      "window": "bogota",
+      "workload": "viewport_200",
+      "input": [
+        -74.15,
+        4.55,
+        -74.02,
+        4.73
+      ]
+    },
+    {
+      "window": "bogota",
+      "workload": "detail_join",
+      "input": "N/261187755"
+    }
+  ],
+  "cohort": {
+    "record": "results/repetitions/20261130092345/measurements.json",
+    "bytes": 24665,
+    "sha256": "d50a1d081571747b3970aeeb22e50c0673c0df070703024e6d9530edafba300f"
+  },
+  "repository_sha256": "c60476be7cb0699da78aa301fbd87027150b392f4132505d8bef0d512bcef681",
+  "api_instances": {
+    "raw": {
+      "image_id": "sha256:b14c5d80221caff8cc21a567a1ad756b82f5f0cd50fc8765f1f2eee939f3e8e8",
+      "database": "rq2_20261130092345_r1_raw",
+      "port": 3101
+    },
+    "filtered": {
+      "image_id": "sha256:b14c5d80221caff8cc21a567a1ad756b82f5f0cd50fc8765f1f2eee939f3e8e8",
+      "database": "rq2_20261130092345_r1_filtered",
+      "port": 3102
+    }
+  },
+  "finished_utc": "2026-12-02T23:43:40.309+00:00"
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "window": "bogota",
+    "workload": "detail_join",
+    "dataset": "filtered",
+    "unit": "ms",
+    "n": 1,
+    "median": 155.48949991352856,
+    "mean": 155.48949991352856,
+    "sample_sd": null,
+    "p95": 155.48949991352856
+  },
+  {
+    "window": "bogota",
+    "workload": "detail_join",
+    "dataset": "raw",
+    "unit": "ms",
+    "n": 1,
+    "median": 903.310100082308,
+    "mean": 903.310100082308,
+    "sample_sd": null,
+    "p95": 903.310100082308
+  },
+  {
+    "window": "bogota",
+    "workload": "viewport_200",
+    "dataset": "filtered",
+    "unit": "ms",
+    "n": 1,
+    "median": 67.80459999572486,
+    "mean": 67.80459999572486,
+    "sample_sd": null,
+    "p95": 67.80459999572486
+  },
+  {
+    "window": "bogota",
+    "workload": "viewport_200",
+    "dataset": "raw",
+    "unit": "ms",
+    "n": 1,
+    "median": 60.743400012142956,
+    "mean": 60.743400012142956,
+    "sample_sd": null,
+    "p95": 60.743400012142956
+  }
+]

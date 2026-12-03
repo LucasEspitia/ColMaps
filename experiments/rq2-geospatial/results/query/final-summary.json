@@ -1,0 +1,2666 @@
+{
+  "baseline": {
+    "sql": [
+      {
+        "window": "bogota",
+        "workload": "viewport_200",
+        "raw": {
+          "n": 30,
+          "median_ms": 20.594,
+          "mean_ms": 20.529700000000002,
+          "sample_sd_ms": 0.8994565466493336,
+          "p95_ms": 21.975,
+          "record_counts": [
+            200
+          ],
+          "plan": {
+            "nodes": {
+              "Bitmap Heap Scan": 30
+            },
+            "indexes": [
+              "pois_marker_geom_idx"
+            ],
+            "median_rows_examined_estimate": 19581.0,
+            "median_shared_hits": 2213.0,
+            "median_shared_reads": 0.0
+          }
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 19.877,
+          "mean_ms": 20.018366666666665,
+          "sample_sd_ms": 0.7874441187982071,
+          "p95_ms": 21.389,
+          "record_counts": [
+            200
+          ],
+          "plan": {
+            "nodes": {
+              "Bitmap Heap Scan": 30
+            },
+            "indexes": [
+              "pois_marker_geom_idx"
+            ],
+            "median_rows_examined_estimate": 19581.0,
+            "median_shared_hits": 2210.0,
+            "median_shared_reads": 0.0
+          }
+        }
+      },
+      {
+        "window": "bogota",
+        "workload": "viewport_count",
+        "raw": {
+          "n": 30,
+          "median_ms": 11.371500000000001,
+          "mean_ms": 11.509133333333333,
+          "sample_sd_ms": 0.7339030159235,
+          "p95_ms": 12.13,
+          "record_counts": [
+            19581
+          ],
+          "plan": {
+            "nodes": {
+              "Bitmap Heap Scan": 30
+            },
+            "indexes": [
+              "pois_marker_geom_idx"
+            ],
+            "median_rows_examined_estimate": 19581.0,
+            "median_shared_hits": 2213.0,
+            "median_shared_reads": 0.0
+          }
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 11.467500000000001,
+          "mean_ms": 11.5897,
+          "sample_sd_ms": 0.4840500935889263,
+          "p95_ms": 12.631,
+          "record_counts": [
+            19581
+          ],
+          "plan": {
+            "nodes": {
+              "Bitmap Heap Scan": 30
+            },
+            "indexes": [
+              "pois_marker_geom_idx"
+            ],
+            "median_rows_examined_estimate": 19581.0,
+            "median_shared_hits": 2210.0,
+            "median_shared_reads": 0.0
+          }
+        }
+      },
+      {
+        "window": "bogota",
+        "workload": "detail_join",
+        "raw": {
+          "n": 30,
+          "median_ms": 454.35299999999995,
+          "mean_ms": 431.7551,
+          "sample_sd_ms": 105.58975483750697,
+          "p95_ms": 579.443,
+          "record_counts": [
+            1
+          ],
+          "plan": {
+            "nodes": {
+              "Parallel Seq Scan": 30
+            },
+            "indexes": [
+              "pois_pkey"
+            ],
+            "median_rows_examined_estimate": 5812683.99,
+            "median_shared_hits": 5359.5,
+            "median_shared_reads": 196297.5
+          }
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 41.453500000000005,
+          "mean_ms": 43.36796666666667,
+          "sample_sd_ms": 6.947492663486261,
+          "p95_ms": 64.444,
+          "record_counts": [
+            1
+          ],
+          "plan": {
+            "nodes": {
+              "Parallel Seq Scan": 30
+            },
+            "indexes": [
+              "pois_pkey"
+            ],
+            "median_rows_examined_estimate": 209061.99,
+            "median_shared_hits": 5039.5,
+            "median_shared_reads": 5074.5
+          }
+        }
+      },
+      {
+        "window": "medellin",
+        "workload": "viewport_200",
+        "raw": {
+          "n": 30,
+          "median_ms": 8.3505,
+          "mean_ms": 8.419166666666667,
+          "sample_sd_ms": 0.3540507545276655,
+          "p95_ms": 9.188,
+          "record_counts": [
+            200
+          ],
+          "plan": {
+            "nodes": {
+              "Bitmap Heap Scan": 30
+            },
+            "indexes": [
+              "pois_marker_geom_idx"
+            ],
+            "median_rows_examined_estimate": 7242.0,
+            "median_shared_hits": 1378.0,
+            "median_shared_reads": 0.0
+          }
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 8.2605,
+          "mean_ms": 8.3196,
+          "sample_sd_ms": 0.4894840069945577,
+          "p95_ms": 8.693,
+          "record_counts": [
+            200
+          ],
+          "plan": {
+            "nodes": {
+              "Bitmap Heap Scan": 30
+            },
+            "indexes": [
+              "pois_marker_geom_idx"
+            ],
+            "median_rows_examined_estimate": 7242.0,
+            "median_shared_hits": 1376.0,
+            "median_shared_reads": 0.0
+          }
+        }
+      },
+      {
+        "window": "medellin",
+        "workload": "viewport_count",
+        "raw": {
+          "n": 30,
+          "median_ms": 4.9864999999999995,
+          "mean_ms": 5.425033333333333,
+          "sample_sd_ms": 0.9431168971072439,
+          "p95_ms": 7.697,
+          "record_counts": [
+            7242
+          ],
+          "plan": {
+            "nodes": {
+              "Bitmap Heap Scan": 30
+            },
+            "indexes": [
+              "pois_marker_geom_idx"
+            ],
+            "median_rows_examined_estimate": 7242.0,
+            "median_shared_hits": 1378.0,
+            "median_shared_reads": 0.0
+          }
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 5.212,
+          "mean_ms": 5.395833333333333,
+          "sample_sd_ms": 0.8459132621767061,
+          "p95_ms": 7.151,
+          "record_counts": [
+            7242
+          ],
+          "plan": {
+            "nodes": {
+              "Bitmap Heap Scan": 30
+            },
+            "indexes": [
+              "pois_marker_geom_idx"
+            ],
+            "median_rows_examined_estimate": 7242.0,
+            "median_shared_hits": 1376.0,
+            "median_shared_reads": 0.0
+          }
+        }
+      },
+      {
+        "window": "medellin",
+        "workload": "detail_join",
+        "raw": {
+          "n": 30,
+          "median_ms": 341.832,
+          "mean_ms": 344.34163333333333,
+          "sample_sd_ms": 36.48399654216223,
+          "p95_ms": 418.154,
+          "record_counts": [
+            1
+          ],
+          "plan": {
+            "nodes": {
+              "Parallel Seq Scan": 30
+            },
+            "indexes": [
+              "pois_pkey"
+            ],
+            "median_rows_examined_estimate": 5812683.99,
+            "median_shared_hits": 9388.5,
+            "median_shared_reads": 192304.5
+          }
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 33.39,
+          "mean_ms": 33.573,
+          "sample_sd_ms": 2.795860758212101,
+          "p95_ms": 37.031,
+          "record_counts": [
+            1
+          ],
+          "plan": {
+            "nodes": {
+              "Parallel Seq Scan": 30
+            },
+            "indexes": [
+              "pois_pkey"
+            ],
+            "median_rows_examined_estimate": 209193.99,
+            "median_shared_hits": 6232.0,
+            "median_shared_reads": 3885.0
+          }
+        }
+      },
+      {
+        "window": "cartagena",
+        "workload": "viewport_200",
+        "raw": {
+          "n": 30,
+          "median_ms": 4.5329999999999995,
+          "mean_ms": 4.558333333333334,
+          "sample_sd_ms": 0.195218239208175,
+          "p95_ms": 4.959,
+          "record_counts": [
+            200
+          ],
+          "plan": {
+            "nodes": {
+              "Index Scan": 30
+            },
+            "indexes": [
+              "pois_marker_geom_idx"
+            ],
+            "median_rows_examined_estimate": 3141.0,
+            "median_shared_hits": 1302.0,
+            "median_shared_reads": 0.0
+          }
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 4.075,
+          "mean_ms": 4.095433333333333,
+          "sample_sd_ms": 0.17655255803053788,
+          "p95_ms": 4.496,
+          "record_counts": [
+            200
+          ],
+          "plan": {
+            "nodes": {
+              "Bitmap Heap Scan": 30
+            },
+            "indexes": [
+              "pois_marker_geom_idx"
+            ],
+            "median_rows_examined_estimate": 3141.0,
+            "median_shared_hits": 767.0,
+            "median_shared_reads": 0.0
+          }
+        }
+      },
+      {
+        "window": "cartagena",
+        "workload": "viewport_count",
+        "raw": {
+          "n": 30,
+          "median_ms": 2.443,
+          "mean_ms": 2.430833333333333,
+          "sample_sd_ms": 0.18866044727980502,
+          "p95_ms": 2.723,
+          "record_counts": [
+            3141
+          ],
+          "plan": {
+            "nodes": {
+              "Index Scan": 30
+            },
+            "indexes": [
+              "pois_marker_geom_idx"
+            ],
+            "median_rows_examined_estimate": 3141.0,
+            "median_shared_hits": 1302.0,
+            "median_shared_reads": 0.0
+          }
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 2.2984999999999998,
+          "mean_ms": 2.3484,
+          "sample_sd_ms": 0.2349571641076672,
+          "p95_ms": 2.882,
+          "record_counts": [
+            3141
+          ],
+          "plan": {
+            "nodes": {
+              "Bitmap Heap Scan": 30
+            },
+            "indexes": [
+              "pois_marker_geom_idx"
+            ],
+            "median_rows_examined_estimate": 3141.0,
+            "median_shared_hits": 767.0,
+            "median_shared_reads": 0.0
+          }
+        }
+      },
+      {
+        "window": "cartagena",
+        "workload": "detail_join",
+        "raw": {
+          "n": 30,
+          "median_ms": 370.924,
+          "mean_ms": 391.50506666666666,
+          "sample_sd_ms": 98.82631733114809,
+          "p95_ms": 521.46,
+          "record_counts": [
+            1
+          ],
+          "plan": {
+            "nodes": {
+              "Parallel Seq Scan": 30
+            },
+            "indexes": [
+              "pois_pkey"
+            ],
+            "median_rows_examined_estimate": 5810643.99,
+            "median_shared_hits": 9129.5,
+            "median_shared_reads": 192503.5
+          }
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 34.7125,
+          "mean_ms": 36.3452,
+          "sample_sd_ms": 5.309642844018276,
+          "p95_ms": 46.872,
+          "record_counts": [
+            1
+          ],
+          "plan": {
+            "nodes": {
+              "Parallel Seq Scan": 30
+            },
+            "indexes": [
+              "pois_pkey"
+            ],
+            "median_rows_examined_estimate": 209193.99,
+            "median_shared_hits": 6453.5,
+            "median_shared_reads": 3663.0
+          }
+        }
+      },
+      {
+        "window": "villa_de_leyva",
+        "workload": "viewport_200",
+        "raw": {
+          "n": 30,
+          "median_ms": 1.1030000000000002,
+          "mean_ms": 1.1827,
+          "sample_sd_ms": 0.2302652368690177,
+          "p95_ms": 1.79,
+          "record_counts": [
+            200
+          ],
+          "plan": {
+            "nodes": {
+              "Index Scan": 30
+            },
+            "indexes": [
+              "pois_marker_geom_idx"
+            ],
+            "median_rows_examined_estimate": 373.0,
+            "median_shared_hits": 192.0,
+            "median_shared_reads": 0.0
+          }
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 1.0855000000000001,
+          "mean_ms": 1.1748,
+          "sample_sd_ms": 0.1954161606983132,
+          "p95_ms": 1.544,
+          "record_counts": [
+            200
+          ],
+          "plan": {
+            "nodes": {
+              "Index Scan": 30
+            },
+            "indexes": [
+              "pois_marker_geom_idx"
+            ],
+            "median_rows_examined_estimate": 373.0,
+            "median_shared_hits": 182.0,
+            "median_shared_reads": 0.0
+          }
+        }
+      },
+      {
+        "window": "villa_de_leyva",
+        "workload": "viewport_count",
+        "raw": {
+          "n": 30,
+          "median_ms": 0.407,
+          "mean_ms": 0.4341,
+          "sample_sd_ms": 0.07523679858997834,
+          "p95_ms": 0.599,
+          "record_counts": [
+            373
+          ],
+          "plan": {
+            "nodes": {
+              "Index Scan": 30
+            },
+            "indexes": [
+              "pois_marker_geom_idx"
+            ],
+            "median_rows_examined_estimate": 373.0,
+            "median_shared_hits": 192.0,
+            "median_shared_reads": 0.0
+          }
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 0.3775,
+          "mean_ms": 0.39126666666666665,
+          "sample_sd_ms": 0.04320036185459349,
+          "p95_ms": 0.489,
+          "record_counts": [
+            373
+          ],
+          "plan": {
+            "nodes": {
+              "Index Scan": 30
+            },
+            "indexes": [
+              "pois_marker_geom_idx"
+            ],
+            "median_rows_examined_estimate": 373.0,
+            "median_shared_hits": 182.0,
+            "median_shared_reads": 0.0
+          }
+        }
+      },
+      {
+        "window": "villa_de_leyva",
+        "workload": "detail_join",
+        "raw": {
+          "n": 30,
+          "median_ms": 441.919,
+          "mean_ms": 453.19106666666664,
+          "sample_sd_ms": 100.65969232430123,
+          "p95_ms": 650.821,
+          "record_counts": [
+            1
+          ],
+          "plan": {
+            "nodes": {
+              "Parallel Seq Scan": 30
+            },
+            "indexes": [
+              "pois_pkey"
+            ],
+            "median_rows_examined_estimate": 5812683.99,
+            "median_shared_hits": 8811.0,
+            "median_shared_reads": 192847.5
+          }
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 44.409,
+          "mean_ms": 47.975433333333335,
+          "sample_sd_ms": 9.269096171700339,
+          "p95_ms": 63.818,
+          "record_counts": [
+            1
+          ],
+          "plan": {
+            "nodes": {
+              "Parallel Seq Scan": 30
+            },
+            "indexes": [
+              "pois_pkey"
+            ],
+            "median_rows_examined_estimate": 209103.99,
+            "median_shared_hits": 6806.5,
+            "median_shared_reads": 3309.5
+          }
+        }
+      },
+      {
+        "window": "leticia",
+        "workload": "viewport_200",
+        "raw": {
+          "n": 30,
+          "median_ms": 0.932,
+          "mean_ms": 0.9700666666666666,
+          "sample_sd_ms": 0.13063081258034911,
+          "p95_ms": 1.256,
+          "record_counts": [
+            200
+          ],
+          "plan": {
+            "nodes": {
+              "Index Scan": 30
+            },
+            "indexes": [
+              "pois_marker_geom_idx"
+            ],
+            "median_rows_examined_estimate": 300.0,
+            "median_shared_hits": 133.0,
+            "median_shared_reads": 0.0
+          }
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 0.8835,
+          "mean_ms": 0.9470333333333334,
+          "sample_sd_ms": 0.1376588695573812,
+          "p95_ms": 1.24,
+          "record_counts": [
+            200
+          ],
+          "plan": {
+            "nodes": {
+              "Index Scan": 30
+            },
+            "indexes": [
+              "pois_marker_geom_idx"
+            ],
+            "median_rows_examined_estimate": 300.0,
+            "median_shared_hits": 124.0,
+            "median_shared_reads": 0.0
+          }
+        }
+      },
+      {
+        "window": "leticia",
+        "workload": "viewport_count",
+        "raw": {
+          "n": 30,
+          "median_ms": 0.2925,
+          "mean_ms": 0.3000333333333333,
+          "sample_sd_ms": 0.036706180380978344,
+          "p95_ms": 0.405,
+          "record_counts": [
+            300
+          ],
+          "plan": {
+            "nodes": {
+              "Index Scan": 30
+            },
+            "indexes": [
+              "pois_marker_geom_idx"
+            ],
+            "median_rows_examined_estimate": 300.0,
+            "median_shared_hits": 133.0,
+            "median_shared_reads": 0.0
+          }
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 0.2875,
+          "mean_ms": 0.3090333333333333,
+          "sample_sd_ms": 0.04950686704950608,
+          "p95_ms": 0.449,
+          "record_counts": [
+            300
+          ],
+          "plan": {
+            "nodes": {
+              "Index Scan": 30
+            },
+            "indexes": [
+              "pois_marker_geom_idx"
+            ],
+            "median_rows_examined_estimate": 300.0,
+            "median_shared_hits": 124.0,
+            "median_shared_reads": 0.0
+          }
+        }
+      },
+      {
+        "window": "leticia",
+        "workload": "detail_join",
+        "raw": {
+          "n": 30,
+          "median_ms": 541.0795,
+          "mean_ms": 540.7915333333333,
+          "sample_sd_ms": 66.85216632795253,
+          "p95_ms": 655.189,
+          "record_counts": [
+            1
+          ],
+          "plan": {
+            "nodes": {
+              "Parallel Seq Scan": 30
+            },
+            "indexes": [
+              "pois_pkey"
+            ],
+            "median_rows_examined_estimate": 5809716.99,
+            "median_shared_hits": 8765.0,
+            "median_shared_reads": 192823.5
+          }
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 53.169,
+          "mean_ms": 53.2399,
+          "sample_sd_ms": 7.067575413890854,
+          "p95_ms": 65.485,
+          "record_counts": [
+            1
+          ],
+          "plan": {
+            "nodes": {
+              "Parallel Seq Scan": 30
+            },
+            "indexes": [
+              "pois_pkey"
+            ],
+            "median_rows_examined_estimate": 208878.99,
+            "median_shared_hits": 6833.0,
+            "median_shared_reads": 3279.0
+          }
+        }
+      }
+    ],
+    "http": [
+      {
+        "window": "bogota",
+        "workload": "viewport_200",
+        "raw": {
+          "n": 30,
+          "median_ms": 27.659700077492744,
+          "mean_ms": 28.975036670453846,
+          "sample_sd_ms": 3.606904714425785,
+          "p95_ms": 37.575800088234246,
+          "record_counts": [
+            200
+          ],
+          "body_bytes": [
+            44205
+          ],
+          "status_codes": {
+            "200": 30
+          },
+          "body_sha256": [
+            "d98ec43bd56a48cf04bb942cd8ef429fcacf040029b543906bde6abdcbd4e339"
+          ],
+          "header_probe": {
+            "type": "application/json; charset=utf-8",
+            "encoding": null,
+            "status": 200,
+            "bytes": 44205,
+            "sha256": "d98ec43bd56a48cf04bb942cd8ef429fcacf040029b543906bde6abdcbd4e339"
+          },
+          "header_probe_matches_baseline_body": true
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 28.226550028193742,
+          "mean_ms": 29.141893330961466,
+          "sample_sd_ms": 3.750174650042373,
+          "p95_ms": 36.21530008967966,
+          "record_counts": [
+            200
+          ],
+          "body_bytes": [
+            44205
+          ],
+          "status_codes": {
+            "200": 30
+          },
+          "body_sha256": [
+            "d98ec43bd56a48cf04bb942cd8ef429fcacf040029b543906bde6abdcbd4e339"
+          ],
+          "header_probe": {
+            "type": "application/json; charset=utf-8",
+            "encoding": null,
+            "status": 200,
+            "bytes": 44205,
+            "sha256": "d98ec43bd56a48cf04bb942cd8ef429fcacf040029b543906bde6abdcbd4e339"
+          },
+          "header_probe_matches_baseline_body": true
+        },
+        "exact_pairs": 30,
+        "errors": 0
+      },
+      {
+        "window": "bogota",
+        "workload": "detail_join",
+        "raw": {
+          "n": 30,
+          "median_ms": 479.1313500027172,
+          "mean_ms": 489.96926333832863,
+          "sample_sd_ms": 103.15789584007915,
+          "p95_ms": 665.6967999879271,
+          "record_counts": [
+            1
+          ],
+          "body_bytes": [
+            529
+          ],
+          "status_codes": {
+            "200": 30
+          },
+          "body_sha256": [
+            "2dde035bc8a275a134031f980e3a77cd217455e988e12a1f6148d0e0157d4f81"
+          ],
+          "header_probe": {
+            "type": "application/json; charset=utf-8",
+            "encoding": null,
+            "status": 200,
+            "bytes": 529,
+            "sha256": "2dde035bc8a275a134031f980e3a77cd217455e988e12a1f6148d0e0157d4f81"
+          },
+          "header_probe_matches_baseline_body": true
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 57.00535007053986,
+          "mean_ms": 60.04529334992791,
+          "sample_sd_ms": 10.061784821551177,
+          "p95_ms": 83.80999998189509,
+          "record_counts": [
+            1
+          ],
+          "body_bytes": [
+            529
+          ],
+          "status_codes": {
+            "200": 30
+          },
+          "body_sha256": [
+            "2dde035bc8a275a134031f980e3a77cd217455e988e12a1f6148d0e0157d4f81"
+          ],
+          "header_probe": {
+            "type": "application/json; charset=utf-8",
+            "encoding": null,
+            "status": 200,
+            "bytes": 529,
+            "sha256": "2dde035bc8a275a134031f980e3a77cd217455e988e12a1f6148d0e0157d4f81"
+          },
+          "header_probe_matches_baseline_body": true
+        },
+        "exact_pairs": 30,
+        "errors": 0
+      },
+      {
+        "window": "medellin",
+        "workload": "viewport_200",
+        "raw": {
+          "n": 30,
+          "median_ms": 15.333399991504848,
+          "mean_ms": 16.17677000661691,
+          "sample_sd_ms": 2.1351369157120716,
+          "p95_ms": 19.870299962349236,
+          "record_counts": [
+            200
+          ],
+          "body_bytes": [
+            44892
+          ],
+          "status_codes": {
+            "200": 30
+          },
+          "body_sha256": [
+            "06787aa6fbde6c7aba3af9cabe1f3b4e7e659f6c7665c8f15c35e2d19220587c"
+          ],
+          "header_probe": {
+            "type": "application/json; charset=utf-8",
+            "encoding": null,
+            "status": 200,
+            "bytes": 44892,
+            "sha256": "06787aa6fbde6c7aba3af9cabe1f3b4e7e659f6c7665c8f15c35e2d19220587c"
+          },
+          "header_probe_matches_baseline_body": true
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 15.795050072483718,
+          "mean_ms": 16.12922000155474,
+          "sample_sd_ms": 1.9406348424709083,
+          "p95_ms": 19.095299998298287,
+          "record_counts": [
+            200
+          ],
+          "body_bytes": [
+            44892
+          ],
+          "status_codes": {
+            "200": 30
+          },
+          "body_sha256": [
+            "06787aa6fbde6c7aba3af9cabe1f3b4e7e659f6c7665c8f15c35e2d19220587c"
+          ],
+          "header_probe": {
+            "type": "application/json; charset=utf-8",
+            "encoding": null,
+            "status": 200,
+            "bytes": 44892,
+            "sha256": "06787aa6fbde6c7aba3af9cabe1f3b4e7e659f6c7665c8f15c35e2d19220587c"
+          },
+          "header_probe_matches_baseline_body": true
+        },
+        "exact_pairs": 30,
+        "errors": 0
+      },
+      {
+        "window": "medellin",
+        "workload": "detail_join",
+        "raw": {
+          "n": 30,
+          "median_ms": 356.7919499473646,
+          "mean_ms": 358.5519400037204,
+          "sample_sd_ms": 49.454977116924184,
+          "p95_ms": 462.2727999230847,
+          "record_counts": [
+            1
+          ],
+          "body_bytes": [
+            579
+          ],
+          "status_codes": {
+            "200": 30
+          },
+          "body_sha256": [
+            "1877c7bc806090606c241a1f7b63e168bc309c058318681c18916818d16d1d81"
+          ],
+          "header_probe": {
+            "type": "application/json; charset=utf-8",
+            "encoding": null,
+            "status": 200,
+            "bytes": 579,
+            "sha256": "1877c7bc806090606c241a1f7b63e168bc309c058318681c18916818d16d1d81"
+          },
+          "header_probe_matches_baseline_body": true
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 40.120449964888394,
+          "mean_ms": 42.31168001812572,
+          "sample_sd_ms": 9.565913072675308,
+          "p95_ms": 51.41139996703714,
+          "record_counts": [
+            1
+          ],
+          "body_bytes": [
+            579
+          ],
+          "status_codes": {
+            "200": 30
+          },
+          "body_sha256": [
+            "1877c7bc806090606c241a1f7b63e168bc309c058318681c18916818d16d1d81"
+          ],
+          "header_probe": {
+            "type": "application/json; charset=utf-8",
+            "encoding": null,
+            "status": 200,
+            "bytes": 579,
+            "sha256": "1877c7bc806090606c241a1f7b63e168bc309c058318681c18916818d16d1d81"
+          },
+          "header_probe_matches_baseline_body": true
+        },
+        "exact_pairs": 30,
+        "errors": 0
+      },
+      {
+        "window": "cartagena",
+        "workload": "viewport_200",
+        "raw": {
+          "n": 30,
+          "median_ms": 11.149550031404942,
+          "mean_ms": 11.475913331378251,
+          "sample_sd_ms": 1.4473325784015123,
+          "p95_ms": 13.650299981236458,
+          "record_counts": [
+            200
+          ],
+          "body_bytes": [
+            45190
+          ],
+          "status_codes": {
+            "200": 30
+          },
+          "body_sha256": [
+            "9ece9af85d63e7dd676762fc330a60f7ac95ac77b4bafaec152516088d2a40be"
+          ],
+          "header_probe": {
+            "type": "application/json; charset=utf-8",
+            "encoding": null,
+            "status": 200,
+            "bytes": 45190,
+            "sha256": "9ece9af85d63e7dd676762fc330a60f7ac95ac77b4bafaec152516088d2a40be"
+          },
+          "header_probe_matches_baseline_body": true
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 10.747799999080598,
+          "mean_ms": 11.02088997916629,
+          "sample_sd_ms": 1.2891343653377283,
+          "p95_ms": 14.660099986940622,
+          "record_counts": [
+            200
+          ],
+          "body_bytes": [
+            45190
+          ],
+          "status_codes": {
+            "200": 30
+          },
+          "body_sha256": [
+            "9ece9af85d63e7dd676762fc330a60f7ac95ac77b4bafaec152516088d2a40be"
+          ],
+          "header_probe": {
+            "type": "application/json; charset=utf-8",
+            "encoding": null,
+            "status": 200,
+            "bytes": 45190,
+            "sha256": "9ece9af85d63e7dd676762fc330a60f7ac95ac77b4bafaec152516088d2a40be"
+          },
+          "header_probe_matches_baseline_body": true
+        },
+        "exact_pairs": 30,
+        "errors": 0
+      },
+      {
+        "window": "cartagena",
+        "workload": "detail_join",
+        "raw": {
+          "n": 30,
+          "median_ms": 346.57744999276474,
+          "mean_ms": 391.88713332405314,
+          "sample_sd_ms": 180.5344377195861,
+          "p95_ms": 683.2209000131115,
+          "record_counts": [
+            1
+          ],
+          "body_bytes": [
+            544
+          ],
+          "status_codes": {
+            "200": 30
+          },
+          "body_sha256": [
+            "428750de1475c57ab3cffce34c80c965009e0cead23b3c4d5f4a577b79518429"
+          ],
+          "header_probe": {
+            "type": "application/json; charset=utf-8",
+            "encoding": null,
+            "status": 200,
+            "bytes": 544,
+            "sha256": "428750de1475c57ab3cffce34c80c965009e0cead23b3c4d5f4a577b79518429"
+          },
+          "header_probe_matches_baseline_body": true
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 42.10540000349283,
+          "mean_ms": 58.14283665968105,
+          "sample_sd_ms": 45.64475500191358,
+          "p95_ms": 176.5855000121519,
+          "record_counts": [
+            1
+          ],
+          "body_bytes": [
+            544
+          ],
+          "status_codes": {
+            "200": 30
+          },
+          "body_sha256": [
+            "428750de1475c57ab3cffce34c80c965009e0cead23b3c4d5f4a577b79518429"
+          ],
+          "header_probe": {
+            "type": "application/json; charset=utf-8",
+            "encoding": null,
+            "status": 200,
+            "bytes": 544,
+            "sha256": "428750de1475c57ab3cffce34c80c965009e0cead23b3c4d5f4a577b79518429"
+          },
+          "header_probe_matches_baseline_body": true
+        },
+        "exact_pairs": 30,
+        "errors": 0
+      },
+      {
+        "window": "villa_de_leyva",
+        "workload": "viewport_200",
+        "raw": {
+          "n": 30,
+          "median_ms": 7.615949958562851,
+          "mean_ms": 10.255076674123606,
+          "sample_sd_ms": 11.922246910263643,
+          "p95_ms": 13.855600031092763,
+          "record_counts": [
+            200
+          ],
+          "body_bytes": [
+            44703
+          ],
+          "status_codes": {
+            "200": 30
+          },
+          "body_sha256": [
+            "ea671502acba575b32c6de0c9b8900b6e2633e4346bcd4854b7ff1c90576e254"
+          ],
+          "header_probe": {
+            "type": "application/json; charset=utf-8",
+            "encoding": null,
+            "status": 200,
+            "bytes": 44703,
+            "sha256": "ea671502acba575b32c6de0c9b8900b6e2633e4346bcd4854b7ff1c90576e254"
+          },
+          "header_probe_matches_baseline_body": true
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 7.498249993659556,
+          "mean_ms": 7.753106656794746,
+          "sample_sd_ms": 0.909625573781416,
+          "p95_ms": 9.403400006704032,
+          "record_counts": [
+            200
+          ],
+          "body_bytes": [
+            44703
+          ],
+          "status_codes": {
+            "200": 30
+          },
+          "body_sha256": [
+            "ea671502acba575b32c6de0c9b8900b6e2633e4346bcd4854b7ff1c90576e254"
+          ],
+          "header_probe": {
+            "type": "application/json; charset=utf-8",
+            "encoding": null,
+            "status": 200,
+            "bytes": 44703,
+            "sha256": "ea671502acba575b32c6de0c9b8900b6e2633e4346bcd4854b7ff1c90576e254"
+          },
+          "header_probe_matches_baseline_body": true
+        },
+        "exact_pairs": 30,
+        "errors": 0
+      },
+      {
+        "window": "villa_de_leyva",
+        "workload": "detail_join",
+        "raw": {
+          "n": 30,
+          "median_ms": 419.1502000321634,
+          "mean_ms": 418.60177001605433,
+          "sample_sd_ms": 74.34269397030955,
+          "p95_ms": 541.6947000194341,
+          "record_counts": [
+            1
+          ],
+          "body_bytes": [
+            538
+          ],
+          "status_codes": {
+            "200": 30
+          },
+          "body_sha256": [
+            "90fa7c0825dc924b924a07d9b46b8ab623cd9ab87eed4703084805ff613b01b9"
+          ],
+          "header_probe": {
+            "type": "application/json; charset=utf-8",
+            "encoding": null,
+            "status": 200,
+            "bytes": 538,
+            "sha256": "90fa7c0825dc924b924a07d9b46b8ab623cd9ab87eed4703084805ff613b01b9"
+          },
+          "header_probe_matches_baseline_body": true
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 48.99779992410913,
+          "mean_ms": 51.840180003394686,
+          "sample_sd_ms": 6.819405711635064,
+          "p95_ms": 63.291699974797666,
+          "record_counts": [
+            1
+          ],
+          "body_bytes": [
+            538
+          ],
+          "status_codes": {
+            "200": 30
+          },
+          "body_sha256": [
+            "90fa7c0825dc924b924a07d9b46b8ab623cd9ab87eed4703084805ff613b01b9"
+          ],
+          "header_probe": {
+            "type": "application/json; charset=utf-8",
+            "encoding": null,
+            "status": 200,
+            "bytes": 538,
+            "sha256": "90fa7c0825dc924b924a07d9b46b8ab623cd9ab87eed4703084805ff613b01b9"
+          },
+          "header_probe_matches_baseline_body": true
+        },
+        "exact_pairs": 30,
+        "errors": 0
+      },
+      {
+        "window": "leticia",
+        "workload": "viewport_200",
+        "raw": {
+          "n": 30,
+          "median_ms": 7.09690002258867,
+          "mean_ms": 7.060933345928788,
+          "sample_sd_ms": 0.7059655688133744,
+          "p95_ms": 8.303299895487726,
+          "record_counts": [
+            200
+          ],
+          "body_bytes": [
+            44614
+          ],
+          "status_codes": {
+            "200": 30
+          },
+          "body_sha256": [
+            "0a2f515eec4196cc63a23d8b954486b6a043aebe0b7d72508dc8cb1f6a683a16"
+          ],
+          "header_probe": {
+            "type": "application/json; charset=utf-8",
+            "encoding": null,
+            "status": 200,
+            "bytes": 44614,
+            "sha256": "0a2f515eec4196cc63a23d8b954486b6a043aebe0b7d72508dc8cb1f6a683a16"
+          },
+          "header_probe_matches_baseline_body": true
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 6.9838500348851085,
+          "mean_ms": 7.128160012265046,
+          "sample_sd_ms": 0.4794590910402273,
+          "p95_ms": 7.972000050358474,
+          "record_counts": [
+            200
+          ],
+          "body_bytes": [
+            44614
+          ],
+          "status_codes": {
+            "200": 30
+          },
+          "body_sha256": [
+            "0a2f515eec4196cc63a23d8b954486b6a043aebe0b7d72508dc8cb1f6a683a16"
+          ],
+          "header_probe": {
+            "type": "application/json; charset=utf-8",
+            "encoding": null,
+            "status": 200,
+            "bytes": 44614,
+            "sha256": "0a2f515eec4196cc63a23d8b954486b6a043aebe0b7d72508dc8cb1f6a683a16"
+          },
+          "header_probe_matches_baseline_body": true
+        },
+        "exact_pairs": 30,
+        "errors": 0
+      },
+      {
+        "window": "leticia",
+        "workload": "detail_join",
+        "raw": {
+          "n": 30,
+          "median_ms": 418.7144000316039,
+          "mean_ms": 425.8860699948855,
+          "sample_sd_ms": 27.08711172548321,
+          "p95_ms": 497.4372999276966,
+          "record_counts": [
+            1
+          ],
+          "body_bytes": [
+            542
+          ],
+          "status_codes": {
+            "200": 30
+          },
+          "body_sha256": [
+            "43082ff9b784b9768fa8f02637f7ebab45f05873b39142d66fa5204dc8b256f2"
+          ],
+          "header_probe": {
+            "type": "application/json; charset=utf-8",
+            "encoding": null,
+            "status": 200,
+            "bytes": 542,
+            "sha256": "43082ff9b784b9768fa8f02637f7ebab45f05873b39142d66fa5204dc8b256f2"
+          },
+          "header_probe_matches_baseline_body": true
+        },
+        "filtered": {
+          "n": 30,
+          "median_ms": 50.61949999071658,
+          "mean_ms": 51.259343329972275,
+          "sample_sd_ms": 3.8572509324641735,
+          "p95_ms": 59.262200025841594,
+          "record_counts": [
+            1
+          ],
+          "body_bytes": [
+            542
+          ],
+          "status_codes": {
+            "200": 30
+          },
+          "body_sha256": [
+            "43082ff9b784b9768fa8f02637f7ebab45f05873b39142d66fa5204dc8b256f2"
+          ],
+          "header_probe": {
+            "type": "application/json; charset=utf-8",
+            "encoding": null,
+            "status": 200,
+            "bytes": 542,
+            "sha256": "43082ff9b784b9768fa8f02637f7ebab45f05873b39142d66fa5204dc8b256f2"
+          },
+          "header_probe_matches_baseline_body": true
+        },
+        "exact_pairs": 30,
+        "errors": 0
+      }
+    ]
+  },
+  "followups": [
+    {
+      "phase": "viewport",
+      "window": "bogota",
+      "workload": "bbox",
+      "raw": {
+        "n": 5,
+        "median_ms": 20.58,
+        "mean_ms": 20.4442,
+        "sample_sd_ms": 0.45434150151620595,
+        "p95_ms": 20.946,
+        "record_count": 200,
+        "plan": {
+          "nodes": {
+            "Bitmap Heap Scan": 5
+          },
+          "indexes": [
+            "pois_marker_geom_idx"
+          ],
+          "median_rows_examined_estimate": 19581.0,
+          "median_shared_hits": 2213,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 20.411,
+        "mean_ms": 20.7518,
+        "sample_sd_ms": 1.200627627534865,
+        "p95_ms": 22.785,
+        "record_count": 200,
+        "plan": {
+          "nodes": {
+            "Bitmap Heap Scan": 5
+          },
+          "indexes": [
+            "pois_marker_geom_idx"
+          ],
+          "median_rows_examined_estimate": 19581.0,
+          "median_shared_hits": 2210,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "viewport",
+      "window": "bogota",
+      "workload": "global",
+      "raw": {
+        "n": 5,
+        "median_ms": 0.379,
+        "mean_ms": 0.3804,
+        "sample_sd_ms": 0.06309358129001712,
+        "p95_ms": 0.483,
+        "record_count": 200,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_pkey"
+          ],
+          "median_rows_examined_estimate": 200.0,
+          "median_shared_hits": 7,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 0.335,
+        "mean_ms": 0.3356,
+        "sample_sd_ms": 0.019869574731231666,
+        "p95_ms": 0.365,
+        "record_count": 200,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_pkey"
+          ],
+          "median_rows_examined_estimate": 200.0,
+          "median_shared_hits": 7,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "viewport",
+      "window": "bogota",
+      "workload": "bbox_count",
+      "raw": {
+        "n": 5,
+        "median_ms": 11.465,
+        "mean_ms": 11.735999999999999,
+        "sample_sd_ms": 0.6814844092127126,
+        "p95_ms": 12.953,
+        "record_count": 19581,
+        "plan": {
+          "nodes": {
+            "Bitmap Heap Scan": 5
+          },
+          "indexes": [
+            "pois_marker_geom_idx"
+          ],
+          "median_rows_examined_estimate": 19581.0,
+          "median_shared_hits": 2213,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 11.661,
+        "mean_ms": 11.6688,
+        "sample_sd_ms": 0.16357628189930232,
+        "p95_ms": 11.865,
+        "record_count": 19581,
+        "plan": {
+          "nodes": {
+            "Bitmap Heap Scan": 5
+          },
+          "indexes": [
+            "pois_marker_geom_idx"
+          ],
+          "median_rows_examined_estimate": 19581.0,
+          "median_shared_hits": 2210,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "viewport",
+      "window": "bogota",
+      "workload": "global_count",
+      "raw": {
+        "n": 5,
+        "median_ms": 19.032,
+        "mean_ms": 19.387,
+        "sample_sd_ms": 0.6533272533730696,
+        "p95_ms": 20.127,
+        "record_count": 187787,
+        "plan": {
+          "nodes": {
+            "Parallel Seq Scan": 5
+          },
+          "indexes": [],
+          "median_rows_examined_estimate": 187787.01,
+          "median_shared_hits": 3298,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 19.661,
+        "mean_ms": 19.7588,
+        "sample_sd_ms": 0.5197001058302753,
+        "p95_ms": 20.549,
+        "record_count": 187787,
+        "plan": {
+          "nodes": {
+            "Parallel Seq Scan": 5
+          },
+          "indexes": [],
+          "median_rows_examined_estimate": 187787.01,
+          "median_shared_hits": 3298,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "viewport",
+      "window": "medellin",
+      "workload": "bbox",
+      "raw": {
+        "n": 5,
+        "median_ms": 8.377,
+        "mean_ms": 8.5806,
+        "sample_sd_ms": 0.436447362232835,
+        "p95_ms": 9.059,
+        "record_count": 200,
+        "plan": {
+          "nodes": {
+            "Bitmap Heap Scan": 5
+          },
+          "indexes": [
+            "pois_marker_geom_idx"
+          ],
+          "median_rows_examined_estimate": 7242.0,
+          "median_shared_hits": 1378,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 8.271,
+        "mean_ms": 8.369,
+        "sample_sd_ms": 0.24164850506469113,
+        "p95_ms": 8.689,
+        "record_count": 200,
+        "plan": {
+          "nodes": {
+            "Bitmap Heap Scan": 5
+          },
+          "indexes": [
+            "pois_marker_geom_idx"
+          ],
+          "median_rows_examined_estimate": 7242.0,
+          "median_shared_hits": 1376,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "viewport",
+      "window": "medellin",
+      "workload": "global",
+      "raw": {
+        "n": 5,
+        "median_ms": 0.356,
+        "mean_ms": 0.3558,
+        "sample_sd_ms": 0.026892378102354585,
+        "p95_ms": 0.396,
+        "record_count": 200,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_pkey"
+          ],
+          "median_rows_examined_estimate": 200.0,
+          "median_shared_hits": 7,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 0.338,
+        "mean_ms": 0.337,
+        "sample_sd_ms": 0.007648529270389171,
+        "p95_ms": 0.344,
+        "record_count": 200,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_pkey"
+          ],
+          "median_rows_examined_estimate": 200.0,
+          "median_shared_hits": 7,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "viewport",
+      "window": "medellin",
+      "workload": "bbox_count",
+      "raw": {
+        "n": 5,
+        "median_ms": 5.027,
+        "mean_ms": 4.9652,
+        "sample_sd_ms": 0.153201501298127,
+        "p95_ms": 5.139,
+        "record_count": 7242,
+        "plan": {
+          "nodes": {
+            "Bitmap Heap Scan": 5
+          },
+          "indexes": [
+            "pois_marker_geom_idx"
+          ],
+          "median_rows_examined_estimate": 7242.0,
+          "median_shared_hits": 1378,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 4.977,
+        "mean_ms": 4.9828,
+        "sample_sd_ms": 0.19057859271177346,
+        "p95_ms": 5.285,
+        "record_count": 7242,
+        "plan": {
+          "nodes": {
+            "Bitmap Heap Scan": 5
+          },
+          "indexes": [
+            "pois_marker_geom_idx"
+          ],
+          "median_rows_examined_estimate": 7242.0,
+          "median_shared_hits": 1376,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "viewport",
+      "window": "medellin",
+      "workload": "global_count",
+      "raw": {
+        "n": 5,
+        "median_ms": 20.095,
+        "mean_ms": 20.4694,
+        "sample_sd_ms": 1.118035017340692,
+        "p95_ms": 22.071,
+        "record_count": 187787,
+        "plan": {
+          "nodes": {
+            "Parallel Seq Scan": 5
+          },
+          "indexes": [],
+          "median_rows_examined_estimate": 187787.01,
+          "median_shared_hits": 3298,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 19.205,
+        "mean_ms": 20.3674,
+        "sample_sd_ms": 1.6333518604391397,
+        "p95_ms": 22.412,
+        "record_count": 187787,
+        "plan": {
+          "nodes": {
+            "Parallel Seq Scan": 5
+          },
+          "indexes": [],
+          "median_rows_examined_estimate": 187787.01,
+          "median_shared_hits": 3298,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "viewport",
+      "window": "cartagena",
+      "workload": "bbox",
+      "raw": {
+        "n": 5,
+        "median_ms": 5.153,
+        "mean_ms": 5.17,
+        "sample_sd_ms": 0.4622201856258552,
+        "p95_ms": 5.817,
+        "record_count": 200,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_marker_geom_idx"
+          ],
+          "median_rows_examined_estimate": 3141.0,
+          "median_shared_hits": 1302,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 4.179,
+        "mean_ms": 4.184,
+        "sample_sd_ms": 0.10860709000797338,
+        "p95_ms": 4.343,
+        "record_count": 200,
+        "plan": {
+          "nodes": {
+            "Bitmap Heap Scan": 5
+          },
+          "indexes": [
+            "pois_marker_geom_idx"
+          ],
+          "median_rows_examined_estimate": 3141.0,
+          "median_shared_hits": 767,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "viewport",
+      "window": "cartagena",
+      "workload": "global",
+      "raw": {
+        "n": 5,
+        "median_ms": 0.345,
+        "mean_ms": 0.351,
+        "sample_sd_ms": 0.019798989873223337,
+        "p95_ms": 0.385,
+        "record_count": 200,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_pkey"
+          ],
+          "median_rows_examined_estimate": 200.0,
+          "median_shared_hits": 7,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 0.36,
+        "mean_ms": 0.3622,
+        "sample_sd_ms": 0.017683325479106015,
+        "p95_ms": 0.389,
+        "record_count": 200,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_pkey"
+          ],
+          "median_rows_examined_estimate": 200.0,
+          "median_shared_hits": 7,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "viewport",
+      "window": "cartagena",
+      "workload": "bbox_count",
+      "raw": {
+        "n": 5,
+        "median_ms": 2.561,
+        "mean_ms": 2.5454,
+        "sample_sd_ms": 0.1636774266659884,
+        "p95_ms": 2.773,
+        "record_count": 3141,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_marker_geom_idx"
+          ],
+          "median_rows_examined_estimate": 3141.0,
+          "median_shared_hits": 1302,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 2.48,
+        "mean_ms": 2.5052,
+        "sample_sd_ms": 0.05250428553937285,
+        "p95_ms": 2.566,
+        "record_count": 3141,
+        "plan": {
+          "nodes": {
+            "Bitmap Heap Scan": 5
+          },
+          "indexes": [
+            "pois_marker_geom_idx"
+          ],
+          "median_rows_examined_estimate": 3141.0,
+          "median_shared_hits": 767,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "viewport",
+      "window": "cartagena",
+      "workload": "global_count",
+      "raw": {
+        "n": 5,
+        "median_ms": 19.414,
+        "mean_ms": 19.9236,
+        "sample_sd_ms": 0.8582457689962713,
+        "p95_ms": 21.283,
+        "record_count": 187787,
+        "plan": {
+          "nodes": {
+            "Parallel Seq Scan": 5
+          },
+          "indexes": [],
+          "median_rows_examined_estimate": 187787.01,
+          "median_shared_hits": 3298,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 19.365,
+        "mean_ms": 23.649,
+        "sample_sd_ms": 9.724913675709415,
+        "p95_ms": 41.043,
+        "record_count": 187787,
+        "plan": {
+          "nodes": {
+            "Parallel Seq Scan": 5
+          },
+          "indexes": [],
+          "median_rows_examined_estimate": 187787.01,
+          "median_shared_hits": 3298,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "viewport",
+      "window": "villa_de_leyva",
+      "workload": "bbox",
+      "raw": {
+        "n": 5,
+        "median_ms": 1.108,
+        "mean_ms": 1.125,
+        "sample_sd_ms": 0.09976472322419384,
+        "p95_ms": 1.288,
+        "record_count": 200,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_marker_geom_idx"
+          ],
+          "median_rows_examined_estimate": 373.0,
+          "median_shared_hits": 192,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 1.07,
+        "mean_ms": 1.1206,
+        "sample_sd_ms": 0.12916965587938992,
+        "p95_ms": 1.34,
+        "record_count": 200,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_marker_geom_idx"
+          ],
+          "median_rows_examined_estimate": 373.0,
+          "median_shared_hits": 182,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "viewport",
+      "window": "villa_de_leyva",
+      "workload": "global",
+      "raw": {
+        "n": 5,
+        "median_ms": 0.331,
+        "mean_ms": 0.3502,
+        "sample_sd_ms": 0.026808580715882734,
+        "p95_ms": 0.382,
+        "record_count": 200,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_pkey"
+          ],
+          "median_rows_examined_estimate": 200.0,
+          "median_shared_hits": 7,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 0.348,
+        "mean_ms": 0.3906,
+        "sample_sd_ms": 0.06484828448000765,
+        "p95_ms": 0.465,
+        "record_count": 200,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_pkey"
+          ],
+          "median_rows_examined_estimate": 200.0,
+          "median_shared_hits": 7,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "viewport",
+      "window": "villa_de_leyva",
+      "workload": "bbox_count",
+      "raw": {
+        "n": 5,
+        "median_ms": 0.379,
+        "mean_ms": 0.3788,
+        "sample_sd_ms": 0.006685805860178718,
+        "p95_ms": 0.386,
+        "record_count": 373,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_marker_geom_idx"
+          ],
+          "median_rows_examined_estimate": 373.0,
+          "median_shared_hits": 192,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 0.401,
+        "mean_ms": 0.4336,
+        "sample_sd_ms": 0.057496086823365634,
+        "p95_ms": 0.511,
+        "record_count": 373,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_marker_geom_idx"
+          ],
+          "median_rows_examined_estimate": 373.0,
+          "median_shared_hits": 182,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "viewport",
+      "window": "villa_de_leyva",
+      "workload": "global_count",
+      "raw": {
+        "n": 5,
+        "median_ms": 20.145,
+        "mean_ms": 20.0392,
+        "sample_sd_ms": 1.4954657134150544,
+        "p95_ms": 22.31,
+        "record_count": 187787,
+        "plan": {
+          "nodes": {
+            "Parallel Seq Scan": 5
+          },
+          "indexes": [],
+          "median_rows_examined_estimate": 187787.01,
+          "median_shared_hits": 3298,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 19.884,
+        "mean_ms": 26.647000000000002,
+        "sample_sd_ms": 15.527319665673147,
+        "p95_ms": 54.386,
+        "record_count": 187787,
+        "plan": {
+          "nodes": {
+            "Parallel Seq Scan": 5
+          },
+          "indexes": [],
+          "median_rows_examined_estimate": 187787.01,
+          "median_shared_hits": 3298,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "viewport",
+      "window": "leticia",
+      "workload": "bbox",
+      "raw": {
+        "n": 5,
+        "median_ms": 0.908,
+        "mean_ms": 0.9424,
+        "sample_sd_ms": 0.08872598266573324,
+        "p95_ms": 1.079,
+        "record_count": 200,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_marker_geom_idx"
+          ],
+          "median_rows_examined_estimate": 300.0,
+          "median_shared_hits": 133,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 0.884,
+        "mean_ms": 0.8874,
+        "sample_sd_ms": 0.054449977043154,
+        "p95_ms": 0.947,
+        "record_count": 200,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_marker_geom_idx"
+          ],
+          "median_rows_examined_estimate": 300.0,
+          "median_shared_hits": 124,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "viewport",
+      "window": "leticia",
+      "workload": "global",
+      "raw": {
+        "n": 5,
+        "median_ms": 0.352,
+        "mean_ms": 0.37620000000000003,
+        "sample_sd_ms": 0.05489262245511687,
+        "p95_ms": 0.466,
+        "record_count": 200,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_pkey"
+          ],
+          "median_rows_examined_estimate": 200.0,
+          "median_shared_hits": 7,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 0.388,
+        "mean_ms": 0.36960000000000004,
+        "sample_sd_ms": 0.03514683485038162,
+        "p95_ms": 0.405,
+        "record_count": 200,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_pkey"
+          ],
+          "median_rows_examined_estimate": 200.0,
+          "median_shared_hits": 7,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "viewport",
+      "window": "leticia",
+      "workload": "bbox_count",
+      "raw": {
+        "n": 5,
+        "median_ms": 0.349,
+        "mean_ms": 0.33399999999999996,
+        "sample_sd_ms": 0.03104029639033751,
+        "p95_ms": 0.361,
+        "record_count": 300,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_marker_geom_idx"
+          ],
+          "median_rows_examined_estimate": 300.0,
+          "median_shared_hits": 133,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 0.325,
+        "mean_ms": 0.3074,
+        "sample_sd_ms": 0.03644585024388922,
+        "p95_ms": 0.34,
+        "record_count": 300,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_marker_geom_idx"
+          ],
+          "median_rows_examined_estimate": 300.0,
+          "median_shared_hits": 124,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "viewport",
+      "window": "leticia",
+      "workload": "global_count",
+      "raw": {
+        "n": 5,
+        "median_ms": 20.738,
+        "mean_ms": 32.438,
+        "sample_sd_ms": 24.864582652841772,
+        "p95_ms": 76.679,
+        "record_count": 187787,
+        "plan": {
+          "nodes": {
+            "Parallel Seq Scan": 5
+          },
+          "indexes": [],
+          "median_rows_examined_estimate": 187787.01,
+          "median_shared_hits": 3298,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 19.718,
+        "mean_ms": 20.4938,
+        "sample_sd_ms": 2.0167412327812406,
+        "p95_ms": 23.947,
+        "record_count": 187787,
+        "plan": {
+          "nodes": {
+            "Parallel Seq Scan": 5
+          },
+          "indexes": [],
+          "median_rows_examined_estimate": 187787.01,
+          "median_shared_hits": 3298,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "unindexed",
+      "window": "bogota",
+      "workload": "detail",
+      "raw": {
+        "n": 5,
+        "median_ms": 564.112,
+        "mean_ms": 543.8728,
+        "sample_sd_ms": 176.60697969559413,
+        "p95_ms": 803.568,
+        "record_count": 1,
+        "plan": {
+          "nodes": {
+            "Parallel Seq Scan": 5
+          },
+          "indexes": [
+            "pois_pkey"
+          ],
+          "median_rows_examined_estimate": 5812683.99,
+          "median_shared_hits": 846,
+          "median_shared_reads": 200783
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 97.454,
+        "mean_ms": 101.7164,
+        "sample_sd_ms": 22.679329714521987,
+        "p95_ms": 138.117,
+        "record_count": 1,
+        "plan": {
+          "nodes": {
+            "Parallel Seq Scan": 5
+          },
+          "indexes": [
+            "pois_pkey"
+          ],
+          "median_rows_examined_estimate": 206367.99,
+          "median_shared_hits": 834,
+          "median_shared_reads": 9271
+        }
+      }
+    },
+    {
+      "phase": "unindexed",
+      "window": "medellin",
+      "workload": "detail",
+      "raw": {
+        "n": 5,
+        "median_ms": 364.952,
+        "mean_ms": 389.2658,
+        "sample_sd_ms": 58.273402845552106,
+        "p95_ms": 481.064,
+        "record_count": 1,
+        "plan": {
+          "nodes": {
+            "Parallel Seq Scan": 5
+          },
+          "indexes": [
+            "pois_pkey"
+          ],
+          "median_rows_examined_estimate": 5812683.99,
+          "median_shared_hits": 2538,
+          "median_shared_reads": 199171
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 70.135,
+        "mean_ms": 75.038,
+        "sample_sd_ms": 8.148151876345946,
+        "p95_ms": 88.657,
+        "record_count": 1,
+        "plan": {
+          "nodes": {
+            "Parallel Seq Scan": 5
+          },
+          "indexes": [
+            "pois_pkey"
+          ],
+          "median_rows_examined_estimate": 209193.99,
+          "median_shared_hits": 2538,
+          "median_shared_reads": 7579
+        }
+      }
+    },
+    {
+      "phase": "unindexed",
+      "window": "cartagena",
+      "workload": "detail",
+      "raw": {
+        "n": 5,
+        "median_ms": 361.016,
+        "mean_ms": 353.8648,
+        "sample_sd_ms": 50.34019498075073,
+        "p95_ms": 420.636,
+        "record_count": 1,
+        "plan": {
+          "nodes": {
+            "Parallel Seq Scan": 5
+          },
+          "indexes": [
+            "pois_pkey"
+          ],
+          "median_rows_examined_estimate": 5812683.99,
+          "median_shared_hits": 4032,
+          "median_shared_reads": 197677
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 55.812,
+        "mean_ms": 52.6046,
+        "sample_sd_ms": 14.529085064105034,
+        "p95_ms": 66.34,
+        "record_count": 1,
+        "plan": {
+          "nodes": {
+            "Parallel Seq Scan": 5
+          },
+          "indexes": [
+            "pois_pkey"
+          ],
+          "median_rows_examined_estimate": 209193.99,
+          "median_shared_hits": 4016,
+          "median_shared_reads": 6101
+        }
+      }
+    },
+    {
+      "phase": "unindexed",
+      "window": "villa_de_leyva",
+      "workload": "detail",
+      "raw": {
+        "n": 5,
+        "median_ms": 388.792,
+        "mean_ms": 417.54839999999996,
+        "sample_sd_ms": 107.470771209199,
+        "p95_ms": 581.944,
+        "record_count": 1,
+        "plan": {
+          "nodes": {
+            "Parallel Seq Scan": 5
+          },
+          "indexes": [
+            "pois_pkey"
+          ],
+          "median_rows_examined_estimate": 5809335.99,
+          "median_shared_hits": 5724,
+          "median_shared_reads": 195905
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 42.742,
+        "mean_ms": 43.2686,
+        "sample_sd_ms": 5.23554102266423,
+        "p95_ms": 49.228,
+        "record_count": 1,
+        "plan": {
+          "nodes": {
+            "Parallel Seq Scan": 5
+          },
+          "indexes": [
+            "pois_pkey"
+          ],
+          "median_rows_examined_estimate": 209103.99,
+          "median_shared_hits": 5708,
+          "median_shared_reads": 4408
+        }
+      }
+    },
+    {
+      "phase": "unindexed",
+      "window": "leticia",
+      "workload": "detail",
+      "raw": {
+        "n": 5,
+        "median_ms": 457.46,
+        "mean_ms": 476.4136,
+        "sample_sd_ms": 61.391410492836854,
+        "p95_ms": 583.535,
+        "record_count": 1,
+        "plan": {
+          "nodes": {
+            "Parallel Seq Scan": 5
+          },
+          "indexes": [
+            "pois_pkey"
+          ],
+          "median_rows_examined_estimate": 5807910.99,
+          "median_shared_hits": 7325,
+          "median_shared_reads": 194258
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 54.821,
+        "mean_ms": 53.9642,
+        "sample_sd_ms": 5.79789463512403,
+        "p95_ms": 59.84,
+        "record_count": 1,
+        "plan": {
+          "nodes": {
+            "Parallel Seq Scan": 5
+          },
+          "indexes": [
+            "pois_pkey"
+          ],
+          "median_rows_examined_estimate": 209088.99,
+          "median_shared_hits": 7353,
+          "median_shared_reads": 2763
+        }
+      }
+    },
+    {
+      "phase": "indexed",
+      "window": "bogota",
+      "workload": "detail",
+      "raw": {
+        "n": 5,
+        "median_ms": 0.082,
+        "mean_ms": 0.1068,
+        "sample_sd_ms": 0.05886594941050386,
+        "p95_ms": 0.212,
+        "record_count": 1,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_pkey",
+            "rq2_audit_identity"
+          ],
+          "median_rows_examined_estimate": 1.0,
+          "median_shared_hits": 4,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 0.115,
+        "mean_ms": 0.1128,
+        "sample_sd_ms": 0.023445681905203776,
+        "p95_ms": 0.141,
+        "record_count": 1,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_pkey",
+            "rq2_audit_identity"
+          ],
+          "median_rows_examined_estimate": 1.0,
+          "median_shared_hits": 4,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "indexed",
+      "window": "medellin",
+      "workload": "detail",
+      "raw": {
+        "n": 5,
+        "median_ms": 0.052,
+        "mean_ms": 0.056799999999999996,
+        "sample_sd_ms": 0.017711578134090702,
+        "p95_ms": 0.088,
+        "record_count": 1,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_pkey",
+            "rq2_audit_identity"
+          ],
+          "median_rows_examined_estimate": 1.0,
+          "median_shared_hits": 4,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 0.047,
+        "mean_ms": 0.0496,
+        "sample_sd_ms": 0.009449867723941961,
+        "p95_ms": 0.066,
+        "record_count": 1,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_pkey",
+            "rq2_audit_identity"
+          ],
+          "median_rows_examined_estimate": 1.0,
+          "median_shared_hits": 4,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "indexed",
+      "window": "cartagena",
+      "workload": "detail",
+      "raw": {
+        "n": 5,
+        "median_ms": 0.065,
+        "mean_ms": 0.0688,
+        "sample_sd_ms": 0.016946976131451887,
+        "p95_ms": 0.095,
+        "record_count": 1,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_pkey",
+            "rq2_audit_identity"
+          ],
+          "median_rows_examined_estimate": 1.0,
+          "median_shared_hits": 4,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 0.09,
+        "mean_ms": 0.0806,
+        "sample_sd_ms": 0.016303373883954204,
+        "p95_ms": 0.095,
+        "record_count": 1,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_pkey",
+            "rq2_audit_identity"
+          ],
+          "median_rows_examined_estimate": 1.0,
+          "median_shared_hits": 4,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "indexed",
+      "window": "villa_de_leyva",
+      "workload": "detail",
+      "raw": {
+        "n": 5,
+        "median_ms": 0.062,
+        "mean_ms": 0.0676,
+        "sample_sd_ms": 0.014501724035437992,
+        "p95_ms": 0.088,
+        "record_count": 1,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_pkey",
+            "rq2_audit_identity"
+          ],
+          "median_rows_examined_estimate": 1.0,
+          "median_shared_hits": 4,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 0.063,
+        "mean_ms": 0.0658,
+        "sample_sd_ms": 0.007259476565152616,
+        "p95_ms": 0.077,
+        "record_count": 1,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_pkey",
+            "rq2_audit_identity"
+          ],
+          "median_rows_examined_estimate": 1.0,
+          "median_shared_hits": 4,
+          "median_shared_reads": 0
+        }
+      }
+    },
+    {
+      "phase": "indexed",
+      "window": "leticia",
+      "workload": "detail",
+      "raw": {
+        "n": 5,
+        "median_ms": 0.068,
+        "mean_ms": 0.0668,
+        "sample_sd_ms": 0.006058052492344383,
+        "p95_ms": 0.073,
+        "record_count": 1,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_pkey",
+            "rq2_audit_identity"
+          ],
+          "median_rows_examined_estimate": 1.0,
+          "median_shared_hits": 4,
+          "median_shared_reads": 0
+        }
+      },
+      "filtered": {
+        "n": 5,
+        "median_ms": 0.072,
+        "mean_ms": 0.10779999999999999,
+        "sample_sd_ms": 0.05979297617613628,
+        "p95_ms": 0.196,
+        "record_count": 1,
+        "plan": {
+          "nodes": {
+            "Index Scan": 5
+          },
+          "indexes": [
+            "pois_pkey",
+            "rq2_audit_identity"
+          ],
+          "median_rows_examined_estimate": 1.0,
+          "median_shared_hits": 4,
+          "median_shared_reads": 0
+        }
+      }
+    }
+  ],
+  "regions": {
+    "bogota": [
+      -74.15,
+      4.55,
+      -74.02,
+      4.73
+    ],
+    "medellin": [
+      -75.63,
+      6.17,
+      -75.52,
+      6.31
+    ],
+    "cartagena": [
+      -75.57,
+      10.37,
+      -75.47,
+      10.47
+    ],
+    "villa_de_leyva": [
+      -73.54,
+      5.62,
+      -73.5,
+      5.66
+    ],
+    "leticia": [
+      -69.96,
+      -4.24,
+      -69.91,
+      -4.17
+    ]
+  },
+  "indexes": {
+    "raw": [
+      [
+        "osm_features",
+        "osm_features_geom_idx",
+        "CREATE INDEX osm_features_geom_idx ON public.osm_features USING gist (geom) WITH (fillfactor='100')"
+      ],
+      [
+        "pois",
+        "pois_categories_idx",
+        "CREATE INDEX pois_categories_idx ON public.pois USING gin (categories)"
+      ],
+      [
+        "pois",
+        "pois_marker_geom_idx",
+        "CREATE INDEX pois_marker_geom_idx ON public.pois USING gist (marker_geom)"
+      ],
+      [
+        "pois",
+        "pois_pkey",
+        "CREATE UNIQUE INDEX pois_pkey ON public.pois USING btree (osm_type, osm_id)"
+      ]
+    ],
+    "filtered": [
+      [
+        "osm_features",
+        "osm_features_geom_idx",
+        "CREATE INDEX osm_features_geom_idx ON public.osm_features USING gist (geom) WITH (fillfactor='100')"
+      ],
+      [
+        "pois",
+        "pois_categories_idx",
+        "CREATE INDEX pois_categories_idx ON public.pois USING gin (categories)"
+      ],
+      [
+        "pois",
+        "pois_marker_geom_idx",
+        "CREATE INDEX pois_marker_geom_idx ON public.pois USING gist (marker_geom)"
+      ],
+      [
+        "pois",
+        "pois_pkey",
+        "CREATE UNIQUE INDEX pois_pkey ON public.pois USING btree (osm_type, osm_id)"
+      ]
+    ]
+  },
+  "index_definition": "CREATE INDEX rq2_audit_identity ON public.osm_features (osm_type, osm_id)",
+  "index_rollback_verified": true,
+  "artifacts": {
+    "baseline_sql": "sql/20261202033556/metadata.json",
+    "baseline_http": "http/20261202033748/metadata.json",
+    "followup_sql": "audit/sql-2026-12-03T044155.696_0000.json",
+    "headers": "audit/headers-2026-12-03T044326.976_0000.json"
+  }
+}

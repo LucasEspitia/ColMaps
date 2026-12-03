@@ -1,0 +1,202 @@
+[
+  {
+    "window": "bogota",
+    "workload": "detail_join",
+    "dataset": "filtered",
+    "n": 30,
+    "median_ms": 57.00535007053986,
+    "mean_ms": 60.04529334992791,
+    "sample_sd_ms": 10.061784821551177,
+    "p95_ms": 83.80999998189509
+  },
+  {
+    "window": "bogota",
+    "workload": "detail_join",
+    "dataset": "raw",
+    "n": 30,
+    "median_ms": 479.1313500027172,
+    "mean_ms": 489.96926333832863,
+    "sample_sd_ms": 103.15789584007915,
+    "p95_ms": 665.6967999879271
+  },
+  {
+    "window": "bogota",
+    "workload": "viewport_200",
+    "dataset": "filtered",
+    "n": 30,
+    "median_ms": 28.226550028193742,
+    "mean_ms": 29.141893330961466,
+    "sample_sd_ms": 3.750174650042373,
+    "p95_ms": 36.21530008967966
+  },
+  {
+    "window": "bogota",
+    "workload": "viewport_200",
+    "dataset": "raw",
+    "n": 30,
+    "median_ms": 27.659700077492744,
+    "mean_ms": 28.975036670453846,
+    "sample_sd_ms": 3.606904714425785,
+    "p95_ms": 37.575800088234246
+  },
+  {
+    "window": "cartagena",
+    "workload": "detail_join",
+    "dataset": "filtered",
+    "n": 30,
+    "median_ms": 42.10540000349283,
+    "mean_ms": 58.14283665968105,
+    "sample_sd_ms": 45.64475500191358,
+    "p95_ms": 176.5855000121519
+  },
+  {
+    "window": "cartagena",
+    "workload": "detail_join",
+    "dataset": "raw",
+    "n": 30,
+    "median_ms": 346.57744999276474,
+    "mean_ms": 391.88713332405314,
+    "sample_sd_ms": 180.5344377195861,
+    "p95_ms": 683.2209000131115
+  },
+  {
+    "window": "cartagena",
+    "workload": "viewport_200",
+    "dataset": "filtered",
+    "n": 30,
+    "median_ms": 10.747799999080598,
+    "mean_ms": 11.02088997916629,
+    "sample_sd_ms": 1.2891343653377283,
+    "p95_ms": 14.660099986940622
+  },
+  {
+    "window": "cartagena",
+    "workload": "viewport_200",
+    "dataset": "raw",
+    "n": 30,
+    "median_ms": 11.149550031404942,
+    "mean_ms": 11.475913331378251,
+    "sample_sd_ms": 1.4473325784015123,
+    "p95_ms": 13.650299981236458
+  },
+  {
+    "window": "leticia",
+    "workload": "detail_join",
+    "dataset": "filtered",
+    "n": 30,
+    "median_ms": 50.61949999071658,
+    "mean_ms": 51.259343329972275,
+    "sample_sd_ms": 3.8572509324641735,
+    "p95_ms": 59.262200025841594
+  },
+  {
+    "window": "leticia",
+    "workload": "detail_join",
+    "dataset": "raw",
+    "n": 30,
+    "median_ms": 418.7144000316039,
+    "mean_ms": 425.8860699948855,
+    "sample_sd_ms": 27.08711172548321,
+    "p95_ms": 497.4372999276966
+  },
+  {
+    "window": "leticia",
+    "workload": "viewport_200",
+    "dataset": "filtered",
+    "n": 30,
+    "median_ms": 6.9838500348851085,
+    "mean_ms": 7.128160012265046,
+    "sample_sd_ms": 0.4794590910402273,
+    "p95_ms": 7.972000050358474
+  },
+  {
+    "window": "leticia",
+    "workload": "viewport_200",
+    "dataset": "raw",
+    "n": 30,
+    "median_ms": 7.09690002258867,
+    "mean_ms": 7.060933345928788,
+    "sample_sd_ms": 0.7059655688133744,
+    "p95_ms": 8.303299895487726
+  },
+  {
+    "window": "medellin",
+    "workload": "detail_join",
+    "dataset": "filtered",
+    "n": 30,
+    "median_ms": 40.120449964888394,
+    "mean_ms": 42.31168001812572,
+    "sample_sd_ms": 9.565913072675308,
+    "p95_ms": 51.41139996703714
+  },
+  {
+    "window": "medellin",
+    "workload": "detail_join",
+    "dataset": "raw",
+    "n": 30,
+    "median_ms": 356.7919499473646,
+    "mean_ms": 358.5519400037204,
+    "sample_sd_ms": 49.454977116924184,
+    "p95_ms": 462.2727999230847
+  },
+  {
+    "window": "medellin",
+    "workload": "viewport_200",
+    "dataset": "filtered",
+    "n": 30,
+    "median_ms": 15.795050072483718,
+    "mean_ms": 16.12922000155474,
+    "sample_sd_ms": 1.9406348424709083,
+    "p95_ms": 19.095299998298287
+  },
+  {
+    "window": "medellin",
+    "workload": "viewport_200",
+    "dataset": "raw",
+    "n": 30,
+    "median_ms": 15.333399991504848,
+    "mean_ms": 16.17677000661691,
+    "sample_sd_ms": 2.1351369157120716,
+    "p95_ms": 19.870299962349236
+  },
+  {
+    "window": "villa_de_leyva",
+    "workload": "detail_join",
+    "dataset": "filtered",
+    "n": 30,
+    "median_ms": 48.99779992410913,
+    "mean_ms": 51.840180003394686,
+    "sample_sd_ms": 6.819405711635064,
+    "p95_ms": 63.291699974797666
+  },
+  {
+    "window": "villa_de_leyva",
+    "workload": "detail_join",
+    "dataset": "raw",
+    "n": 30,
+    "median_ms": 419.1502000321634,
+    "mean_ms": 418.60177001605433,
+    "sample_sd_ms": 74.34269397030955,
+    "p95_ms": 541.6947000194341
+  },
+  {
+    "window": "villa_de_leyva",
+    "workload": "viewport_200",
+    "dataset": "filtered",
+    "n": 30,
+    "median_ms": 7.498249993659556,
+    "mean_ms": 7.753106656794746,
+    "sample_sd_ms": 0.909625573781416,
+    "p95_ms": 9.403400006704032
+  },
+  {
+    "window": "villa_de_leyva",
+    "workload": "viewport_200",
+    "dataset": "raw",
+    "n": 30,
+    "median_ms": 7.615949958562851,
+    "mean_ms": 10.255076674123606,
+    "sample_sd_ms": 11.922246910263643,
+    "p95_ms": 13.855600031092763
+  }
+]

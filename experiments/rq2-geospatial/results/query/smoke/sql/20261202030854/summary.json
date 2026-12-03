@@ -1,0 +1,302 @@
+[
+  {
+    "window": "bogota",
+    "workload": "detail_join",
+    "dataset": "filtered",
+    "n": 1,
+    "median_ms": 107.528,
+    "mean_ms": 107.528,
+    "sample_sd_ms": null,
+    "p95_ms": 107.528
+  },
+  {
+    "window": "bogota",
+    "workload": "detail_join",
+    "dataset": "raw",
+    "n": 1,
+    "median_ms": 365.968,
+    "mean_ms": 365.968,
+    "sample_sd_ms": null,
+    "p95_ms": 365.968
+  },
+  {
+    "window": "bogota",
+    "workload": "viewport_200",
+    "dataset": "filtered",
+    "n": 1,
+    "median_ms": 21.023,
+    "mean_ms": 21.023,
+    "sample_sd_ms": null,
+    "p95_ms": 21.023
+  },
+  {
+    "window": "bogota",
+    "workload": "viewport_200",
+    "dataset": "raw",
+    "n": 1,
+    "median_ms": 19.351,
+    "mean_ms": 19.351,
+    "sample_sd_ms": null,
+    "p95_ms": 19.351
+  },
+  {
+    "window": "bogota",
+    "workload": "viewport_count",
+    "dataset": "filtered",
+    "n": 1,
+    "median_ms": 13.751,
+    "mean_ms": 13.751,
+    "sample_sd_ms": null,
+    "p95_ms": 13.751
+  },
+  {
+    "window": "bogota",
+    "workload": "viewport_count",
+    "dataset": "raw",
+    "n": 1,
+    "median_ms": 11.699,
+    "mean_ms": 11.699,
+    "sample_sd_ms": null,
+    "p95_ms": 11.699
+  },
+  {
+    "window": "cartagena",
+    "workload": "detail_join",
+    "dataset": "filtered",
+    "n": 1,
+    "median_ms": 99.224,
+    "mean_ms": 99.224,
+    "sample_sd_ms": null,
+    "p95_ms": 99.224
+  },
+  {
+    "window": "cartagena",
+    "workload": "detail_join",
+    "dataset": "raw",
+    "n": 1,
+    "median_ms": 397.163,
+    "mean_ms": 397.163,
+    "sample_sd_ms": null,
+    "p95_ms": 397.163
+  },
+  {
+    "window": "cartagena",
+    "workload": "viewport_200",
+    "dataset": "filtered",
+    "n": 1,
+    "median_ms": 4.03,
+    "mean_ms": 4.03,
+    "sample_sd_ms": null,
+    "p95_ms": 4.03
+  },
+  {
+    "window": "cartagena",
+    "workload": "viewport_200",
+    "dataset": "raw",
+    "n": 1,
+    "median_ms": 4.409,
+    "mean_ms": 4.409,
+    "sample_sd_ms": null,
+    "p95_ms": 4.409
+  },
+  {
+    "window": "cartagena",
+    "workload": "viewport_count",
+    "dataset": "filtered",
+    "n": 1,
+    "median_ms": 2.512,
+    "mean_ms": 2.512,
+    "sample_sd_ms": null,
+    "p95_ms": 2.512
+  },
+  {
+    "window": "cartagena",
+    "workload": "viewport_count",
+    "dataset": "raw",
+    "n": 1,
+    "median_ms": 2.32,
+    "mean_ms": 2.32,
+    "sample_sd_ms": null,
+    "p95_ms": 2.32
+  },
+  {
+    "window": "leticia",
+    "workload": "detail_join",
+    "dataset": "filtered",
+    "n": 1,
+    "median_ms": 66.547,
+    "mean_ms": 66.547,
+    "sample_sd_ms": null,
+    "p95_ms": 66.547
+  },
+  {
+    "window": "leticia",
+    "workload": "detail_join",
+    "dataset": "raw",
+    "n": 1,
+    "median_ms": 585.089,
+    "mean_ms": 585.089,
+    "sample_sd_ms": null,
+    "p95_ms": 585.089
+  },
+  {
+    "window": "leticia",
+    "workload": "viewport_200",
+    "dataset": "filtered",
+    "n": 1,
+    "median_ms": 0.839,
+    "mean_ms": 0.839,
+    "sample_sd_ms": null,
+    "p95_ms": 0.839
+  },
+  {
+    "window": "leticia",
+    "workload": "viewport_200",
+    "dataset": "raw",
+    "n": 1,
+    "median_ms": 0.826,
+    "mean_ms": 0.826,
+    "sample_sd_ms": null,
+    "p95_ms": 0.826
+  },
+  {
+    "window": "leticia",
+    "workload": "viewport_count",
+    "dataset": "filtered",
+    "n": 1,
+    "median_ms": 0.549,
+    "mean_ms": 0.549,
+    "sample_sd_ms": null,
+    "p95_ms": 0.549
+  },
+  {
+    "window": "leticia",
+    "workload": "viewport_count",
+    "dataset": "raw",
+    "n": 1,
+    "median_ms": 0.314,
+    "mean_ms": 0.314,
+    "sample_sd_ms": null,
+    "p95_ms": 0.314
+  },
+  {
+    "window": "medellin",
+    "workload": "detail_join",
+    "dataset": "filtered",
+    "n": 1,
+    "median_ms": 47.26,
+    "mean_ms": 47.26,
+    "sample_sd_ms": null,
+    "p95_ms": 47.26
+  },
+  {
+    "window": "medellin",
+    "workload": "detail_join",
+    "dataset": "raw",
+    "n": 1,
+    "median_ms": 344.582,
+    "mean_ms": 344.582,
+    "sample_sd_ms": null,
+    "p95_ms": 344.582
+  },
+  {
+    "window": "medellin",
+    "workload": "viewport_200",
+    "dataset": "filtered",
+    "n": 1,
+    "median_ms": 9.031,
+    "mean_ms": 9.031,
+    "sample_sd_ms": null,
+    "p95_ms": 9.031
+  },
+  {
+    "window": "medellin",
+    "workload": "viewport_200",
+    "dataset": "raw",
+    "n": 1,
+    "median_ms": 8.661,
+    "mean_ms": 8.661,
+    "sample_sd_ms": null,
+    "p95_ms": 8.661
+  },
+  {
+    "window": "medellin",
+    "workload": "viewport_count",
+    "dataset": "filtered",
+    "n": 1,
+    "median_ms": 4.817,
+    "mean_ms": 4.817,
+    "sample_sd_ms": null,
+    "p95_ms": 4.817
+  },
+  {
+    "window": "medellin",
+    "workload": "viewport_count",
+    "dataset": "raw",
+    "n": 1,
+    "median_ms": 4.805,
+    "mean_ms": 4.805,
+    "sample_sd_ms": null,
+    "p95_ms": 4.805
+  },
+  {
+    "window": "villa_de_leyva",
+    "workload": "detail_join",
+    "dataset": "filtered",
+    "n": 1,
+    "median_ms": 63.434,
+    "mean_ms": 63.434,
+    "sample_sd_ms": null,
+    "p95_ms": 63.434
+  },
+  {
+    "window": "villa_de_leyva",
+    "workload": "detail_join",
+    "dataset": "raw",
+    "n": 1,
+    "median_ms": 545.971,
+    "mean_ms": 545.971,
+    "sample_sd_ms": null,
+    "p95_ms": 545.971
+  },
+  {
+    "window": "villa_de_leyva",
+    "workload": "viewport_200",
+    "dataset": "filtered",
+    "n": 1,
+    "median_ms": 1.084,
+    "mean_ms": 1.084,
+    "sample_sd_ms": null,
+    "p95_ms": 1.084
+  },
+  {
+    "window": "villa_de_leyva",
+    "workload": "viewport_200",
+    "dataset": "raw",
+    "n": 1,
+    "median_ms": 1.03,
+    "mean_ms": 1.03,
+    "sample_sd_ms": null,
+    "p95_ms": 1.03
+  },
+  {
+    "window": "villa_de_leyva",
+    "workload": "viewport_count",
+    "dataset": "filtered",
+    "n": 1,
+    "median_ms": 0.361,
+    "mean_ms": 0.361,
+    "sample_sd_ms": null,
+    "p95_ms": 0.361
+  },
+  {
+    "window": "villa_de_leyva",
+    "workload": "viewport_count",
+    "dataset": "raw",
+    "n": 1,
+    "median_ms": 0.369,
+    "mean_ms": 0.369,
+    "sample_sd_ms": null,
+    "p95_ms": 0.369
+  }
+]

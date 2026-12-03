@@ -1,3 +1,17 @@
+name: rq2-geospatial
+
+x-api: &api
+  image: rq2-geospatial-api
+  profiles: [http]
+  environment: &database
+    DB_HOST: db
+    DB_PORT: "5432"
+    DB_USER: rq2
+    DB_PASSWORD: rq2-local-only
+    PGOPTIONS: "-c default_transaction_read_only=on"
+    PORT: "3000"
+    NODE_ENV: production
+
 services:
   db:
     image: postgis/postgis:18-3.6
@@ -14,7 +28,8 @@ services:
       retries: 30
 
   importer:
-    image: colmaps-rq2
+    profiles: [import]
+    image: rq2-geospatial-importer:latest
     pull_policy: never
     build:
       context: .
@@ -31,10 +46,42 @@ services:
       - ./results:/results:ro
 
   osmium:
+    profiles: [import]
     image: colmaps-data-pipeline:latest
     volumes:
       - ../../data-pipeline/raw:/raw:ro
       - ./results:/results
 
+  api-raw:
+    <<: *api
+    build:
+      context: ../../backend
+      dockerfile: ../experiments/rq2-geospatial/Dockerfile.api
+    environment:
+      <<: *database
+      DB_NAME: rq2_20261130092345_r1_raw
+    ports: ["127.0.0.1:3101:3000"]
+  api-filtered:
+    <<: *api
+    environment:
+      <<: *database
+      DB_NAME: rq2_20261130092345_r1_filtered
+    ports: ["127.0.0.1:3102:3000"]
+  sql-runner:
+    image: rq2-geospatial-importer:latest
+    pull_policy: never
+    profiles: [sql]
+    environment:
+      <<: *database
+      RQ2_CONTAINER: '1'
+    volumes:
+      - .:/experiment:ro
+      - ./results:/experiment/results
+      - ../../backend/src:/backend-src:ro
+    working_dir: /experiment
+    command: ["python", "-m", "rq2", "run", "sql"]
+
 volumes:
   rq2_postgres:
+    external: true
+    name: colmaps-rq2-osm231_rq2_postgres

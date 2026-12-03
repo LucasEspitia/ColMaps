@@ -1,0 +1,7 @@
+window,workload,sample,position,dataset,unit,latency_ms,planning_ms,record_count,value
+bogota,viewport_200,1,1,raw,ms,40.798,0.359,200,40.798
+bogota,viewport_200,1,2,filtered,ms,42.653,0.29,200,42.653
+bogota,viewport_count,1,1,filtered,ms,22.697,0.269,19581,22.697
+bogota,viewport_count,1,2,raw,ms,21.615,0.267,19581,21.615
+bogota,detail_join,1,1,raw,ms,991.183,0.181,1,991.183
+bogota,detail_join,1,2,filtered,ms,88.939,0.167,1,88.939

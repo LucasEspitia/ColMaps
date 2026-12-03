@@ -1,0 +1,294 @@
+{
+  "started_utc": "2026-12-03T04:43:26.976+00:00",
+  "status": "complete",
+  "databases": {
+    "raw": "rq2_20261130092345_r1_raw",
+    "filtered": "rq2_20261130092345_r1_filtered"
+  },
+  "instances": {
+    "raw": {
+      "image_id": "sha256:b14c5d80221caff8cc21a567a1ad756b82f5f0cd50fc8765f1f2eee939f3e8e8",
+      "database": "rq2_20261130092345_r1_raw",
+      "port": 3101
+    },
+    "filtered": {
+      "image_id": "sha256:b14c5d80221caff8cc21a567a1ad756b82f5f0cd50fc8765f1f2eee939f3e8e8",
+      "database": "rq2_20261130092345_r1_filtered",
+      "port": 3102
+    }
+  },
+  "requests": [
+    {
+      "window": "bogota",
+      "workload": "viewport_200",
+      "input": [
+        -74.15,
+        4.55,
+        -74.02,
+        4.73
+      ],
+      "dataset": "raw",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "encoding": null,
+      "bytes": 44205,
+      "sha256": "d98ec43bd56a48cf04bb942cd8ef429fcacf040029b543906bde6abdcbd4e339"
+    },
+    {
+      "window": "bogota",
+      "workload": "viewport_200",
+      "input": [
+        -74.15,
+        4.55,
+        -74.02,
+        4.73
+      ],
+      "dataset": "filtered",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "encoding": null,
+      "bytes": 44205,
+      "sha256": "d98ec43bd56a48cf04bb942cd8ef429fcacf040029b543906bde6abdcbd4e339"
+    },
+    {
+      "window": "bogota",
+      "workload": "detail_join",
+      "input": "N/261187755",
+      "dataset": "raw",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "encoding": null,
+      "bytes": 529,
+      "sha256": "2dde035bc8a275a134031f980e3a77cd217455e988e12a1f6148d0e0157d4f81"
+    },
+    {
+      "window": "bogota",
+      "workload": "detail_join",
+      "input": "N/261187755",
+      "dataset": "filtered",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "encoding": null,
+      "bytes": 529,
+      "sha256": "2dde035bc8a275a134031f980e3a77cd217455e988e12a1f6148d0e0157d4f81"
+    },
+    {
+      "window": "medellin",
+      "workload": "viewport_200",
+      "input": [
+        -75.63,
+        6.17,
+        -75.52,
+        6.31
+      ],
+      "dataset": "raw",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "encoding": null,
+      "bytes": 44892,
+      "sha256": "06787aa6fbde6c7aba3af9cabe1f3b4e7e659f6c7665c8f15c35e2d19220587c"
+    },
+    {
+      "window": "medellin",
+      "workload": "viewport_200",
+      "input": [
+        -75.63,
+        6.17,
+        -75.52,
+        6.31
+      ],
+      "dataset": "filtered",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "encoding": null,
+      "bytes": 44892,
+      "sha256": "06787aa6fbde6c7aba3af9cabe1f3b4e7e659f6c7665c8f15c35e2d19220587c"
+    },
+    {
+      "window": "medellin",
+      "workload": "detail_join",
+      "input": "N/335679006",
+      "dataset": "raw",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "encoding": null,
+      "bytes": 579,
+      "sha256": "1877c7bc806090606c241a1f7b63e168bc309c058318681c18916818d16d1d81"
+    },
+    {
+      "window": "medellin",
+      "workload": "detail_join",
+      "input": "N/335679006",
+      "dataset": "filtered",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "encoding": null,
+      "bytes": 579,
+      "sha256": "1877c7bc806090606c241a1f7b63e168bc309c058318681c18916818d16d1d81"
+    },
+    {
+      "window": "cartagena",
+      "workload": "viewport_200",
+      "input": [
+        -75.57,
+        10.37,
+        -75.47,
+        10.47
+      ],
+      "dataset": "raw",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "encoding": null,
+      "bytes": 45190,
+      "sha256": "9ece9af85d63e7dd676762fc330a60f7ac95ac77b4bafaec152516088d2a40be"
+    },
+    {
+      "window": "cartagena",
+      "workload": "viewport_200",
+      "input": [
+        -75.57,
+        10.37,
+        -75.47,
+        10.47
+      ],
+      "dataset": "filtered",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "encoding": null,
+      "bytes": 45190,
+      "sha256": "9ece9af85d63e7dd676762fc330a60f7ac95ac77b4bafaec152516088d2a40be"
+    },
+    {
+      "window": "cartagena",
+      "workload": "detail_join",
+      "input": "N/277036587",
+      "dataset": "raw",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "encoding": null,
+      "bytes": 544,
+      "sha256": "428750de1475c57ab3cffce34c80c965009e0cead23b3c4d5f4a577b79518429"
+    },
+    {
+      "window": "cartagena",
+      "workload": "detail_join",
+      "input": "N/277036587",
+      "dataset": "filtered",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "encoding": null,
+      "bytes": 544,
+      "sha256": "428750de1475c57ab3cffce34c80c965009e0cead23b3c4d5f4a577b79518429"
+    },
+    {
+      "window": "villa_de_leyva",
+      "workload": "viewport_200",
+      "input": [
+        -73.54,
+        5.62,
+        -73.5,
+        5.66
+      ],
+      "dataset": "raw",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "encoding": null,
+      "bytes": 44703,
+      "sha256": "ea671502acba575b32c6de0c9b8900b6e2633e4346bcd4854b7ff1c90576e254"
+    },
+    {
+      "window": "villa_de_leyva",
+      "workload": "viewport_200",
+      "input": [
+        -73.54,
+        5.62,
+        -73.5,
+        5.66
+      ],
+      "dataset": "filtered",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "encoding": null,
+      "bytes": 44703,
+      "sha256": "ea671502acba575b32c6de0c9b8900b6e2633e4346bcd4854b7ff1c90576e254"
+    },
+    {
+      "window": "villa_de_leyva",
+      "workload": "detail_join",
+      "input": "N/334155591",
+      "dataset": "raw",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "encoding": null,
+      "bytes": 538,
+      "sha256": "90fa7c0825dc924b924a07d9b46b8ab623cd9ab87eed4703084805ff613b01b9"
+    },
+    {
+      "window": "villa_de_leyva",
+      "workload": "detail_join",
+      "input": "N/334155591",
+      "dataset": "filtered",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "encoding": null,
+      "bytes": 538,
+      "sha256": "90fa7c0825dc924b924a07d9b46b8ab623cd9ab87eed4703084805ff613b01b9"
+    },
+    {
+      "window": "leticia",
+      "workload": "viewport_200",
+      "input": [
+        -69.96,
+        -4.24,
+        -69.91,
+        -4.17
+      ],
+      "dataset": "raw",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "encoding": null,
+      "bytes": 44614,
+      "sha256": "0a2f515eec4196cc63a23d8b954486b6a043aebe0b7d72508dc8cb1f6a683a16"
+    },
+    {
+      "window": "leticia",
+      "workload": "viewport_200",
+      "input": [
+        -69.96,
+        -4.24,
+        -69.91,
+        -4.17
+      ],
+      "dataset": "filtered",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "encoding": null,
+      "bytes": 44614,
+      "sha256": "0a2f515eec4196cc63a23d8b954486b6a043aebe0b7d72508dc8cb1f6a683a16"
+    },
+    {
+      "window": "leticia",
+      "workload": "detail_join",
+      "input": "N/1605493102",
+      "dataset": "raw",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "encoding": null,
+      "bytes": 542,
+      "sha256": "43082ff9b784b9768fa8f02637f7ebab45f05873b39142d66fa5204dc8b256f2"
+    },
+    {
+      "window": "leticia",
+      "workload": "detail_join",
+      "input": "N/1605493102",
+      "dataset": "filtered",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "encoding": null,
+      "bytes": 542,
+      "sha256": "43082ff9b784b9768fa8f02637f7ebab45f05873b39142d66fa5204dc8b256f2"
+    }
+  ],
+  "accept_encoding": "identity",
+  "finished_utc": "2026-12-03T04:43:58.631+00:00"
+}

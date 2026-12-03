@@ -3,3 +3,9 @@
 /results/single/*/*.log
 /results/repetitions/*/*.log
 /results/repetitions/*/*.tmp
+
+/rq2/__pycache__/
+/tests/__pycache__/
+/results/runs/*/*.pbf
+/results/runs/*/*.log
+/results/runs/*/*.tmp

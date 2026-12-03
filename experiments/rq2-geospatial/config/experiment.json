@@ -1,0 +1,18 @@
+{
+  "project": "rq2-geospatial",
+  "series": "20261130092345",
+  "round": 1,
+  "poi_count": 187787,
+  "databases": {
+    "raw": "rq2_20261130092345_r1_raw",
+    "filtered": "rq2_20261130092345_r1_filtered"
+  },
+  "ports": {
+    "raw": 3101,
+    "filtered": 3102
+  },
+  "osm2pgsql": "2.3.1",
+  "importer_image": "rq2-geospatial-importer:latest",
+  "historical_preparation": "single/20261130063333",
+  "http_pair_interval_seconds": 0.7
+}
