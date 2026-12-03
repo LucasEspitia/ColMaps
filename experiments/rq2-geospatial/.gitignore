@@ -9,3 +9,5 @@
 /results/runs/*/*.pbf
 /results/runs/*/*.log
 /results/runs/*/*.tmp
+
+/.map-deps/

@@ -1,0 +1,3917 @@
+{
+  "run_id": "20261203050700_0923f122",
+  "experiment": "map",
+  "started_utc": "2026-12-03T05:07:00.433+00:00",
+  "status": "complete",
+  "smoke": true,
+  "repetitions": 1,
+  "warmups": 1,
+  "databases": {
+    "raw": "rq2_20261130092345_r1_raw",
+    "filtered": "rq2_20261130092345_r1_filtered"
+  },
+  "regions": {
+    "bogota": [
+      -74.15,
+      4.55,
+      -74.02,
+      4.73
+    ]
+  },
+  "software": {
+    "python": "3.12.9",
+    "osm2pgsql": "2.3.1",
+    "playwright": "1.65.3",
+    "angular": "22.1.2",
+    "maplibre": "6.4.0",
+    "chromium": "157.0.8103.79"
+  },
+  "git": {
+    "revision": "b1b4e7a7826561114e420d4d660b4dbd01665262",
+    "dirty": true,
+    "status": [
+      "M experiments/rq2-geospatial/.gitignore",
+      " M experiments/rq2-geospatial/rq2/__main__.py",
+      "?? experiments/rq2-geospatial/requirements-map.txt",
+      "?? experiments/rq2-geospatial/results/runs/20261203050604_74cd2091/",
+      "?? experiments/rq2-geospatial/rq2/rendering.py"
+    ]
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cache_reset": false,
+    "windows_keep_awake": true
+  },
+  "cases": [
+    {
+      "window": "bogota",
+      "bounds": [
+        -74.15,
+        4.55,
+        -74.02,
+        4.73
+      ],
+      "camera": {
+        "center": [
+          -74.085,
+          4.640005736923413
+        ],
+        "zoom": 11.538476524437483,
+        "bearing": 0,
+        "pitch": 0
+      },
+      "reset_zoom": 11.458476524437483
+    }
+  ],
+  "cohort": {
+    "record": "results/repetitions/20261130092345/measurements.json",
+    "bytes": 24665,
+    "sha256": "d50a1d081571747b3970aeeb22e50c0673c0df070703024e6d9530edafba300f"
+  },
+  "api_instances": {
+    "raw": {
+      "image_id": "sha256:b14c5d80221caff8cc21a567a1ad756b82f5f0cd50fc8765f1f2eee939f3e8e8",
+      "database": "rq2_20261130092345_r1_raw",
+      "port": 3101
+    },
+    "filtered": {
+      "image_id": "sha256:b14c5d80221caff8cc21a567a1ad756b82f5f0cd50fc8765f1f2eee939f3e8e8",
+      "database": "rq2_20261130092345_r1_filtered",
+      "port": 3102
+    }
+  },
+  "rendering": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "device_scale_factor": 1,
+    "context": "one reused page per run",
+    "bbox_transport": "canonical bbox pinned by experimental request interception",
+    "browser": "headed Chrome",
+    "memory": "not measured",
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "canvas": [
+      1440,
+      828
+    ],
+    "categories": [],
+    "style": null
+  },
+  "fixtures": {
+    "bogota": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "N/261187755",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.080033,
+              4.683725
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/261664665",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.125408,
+              4.679872
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/261664692",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.12024,
+              4.674782
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "greengrocer"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/261664729",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.118628,
+              4.676177
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/262546333",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.094525,
+              4.646842
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/262567789",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.066672,
+              4.61377
+            ]
+          },
+          "properties": {
+            "name": "La Casa de la Abuela",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/262713556",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.081999,
+              4.649647
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/262714753",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.092225,
+              4.637351
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/263544379",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.074235,
+              4.642272
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/264385237",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.066683,
+              4.626336
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/264385260",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.066709,
+              4.624083
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/264385475",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.069537,
+              4.620072
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/264785624",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.06349,
+              4.645602
+            ]
+          },
+          "properties": {
+            "name": "Vegetariano Vega",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/264785679",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.063679,
+              4.64556
+            ]
+          },
+          "properties": {
+            "name": "Vegetariano Ajonjoli",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/265024916",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.058889,
+              4.653494
+            ]
+          },
+          "properties": {
+            "name": "Desayunadero De La 42",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/265025083",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.059409,
+              4.655239
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/265500058",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.062687,
+              4.650312
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/265500724",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.060421,
+              4.64805
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/265501503",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.063022,
+              4.639677
+            ]
+          },
+          "properties": {
+            "name": "Juan Valdez Caf\u00e9",
+            "category": "food_drink",
+            "categories": [
+              "food_drink",
+              "markets_shopping"
+            ],
+            "subcategory": "cafe"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/265501535",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.0629,
+              4.640287
+            ]
+          },
+          "properties": {
+            "name": "La Cafeteria",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "cafe"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/265506923",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.065656,
+              4.639336
+            ]
+          },
+          "properties": {
+            "name": "Exito Calle 53",
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/265596757",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.061224,
+              4.726767
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/265686842",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.060183,
+              4.726381
+            ]
+          },
+          "properties": {
+            "name": "Carulla",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/265853131",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.061952,
+              4.6466
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/266045579",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.077356,
+              4.591601
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/266045580",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.077464,
+              4.596837
+            ]
+          },
+          "properties": {
+            "name": "Museo Iglesia Santa Clara",
+            "category": "museums_culture",
+            "categories": [
+              "museums_culture"
+            ],
+            "subcategory": "museum"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/266892909",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.073406,
+              4.642158
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/266892920",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.072595,
+              4.642727
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/266901494",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.074325,
+              4.64304
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/266910361",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.064056,
+              4.641852
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/267030978",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.080419,
+              4.66611
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/267032192",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.084682,
+              4.663994
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/267288363",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.100453,
+              4.666234
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/267288366",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.101783,
+              4.665709
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/267288368",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.10097,
+              4.666131
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/267288453",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.096238,
+              4.663714
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/267584818",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.064367,
+              4.639804
+            ]
+          },
+          "properties": {
+            "name": "Imoval Xii",
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/267592539",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.104102,
+              4.667121
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/268151911",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.075672,
+              4.642835
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/268633666",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.032248,
+              4.692085
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/268633732",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.031278,
+              4.695764
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/268633734",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.031196,
+              4.696534
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/268633738",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.029461,
+              4.696359
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/268634723",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.033149,
+              4.692906
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/268636316",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.05741,
+              4.657073
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/268636471",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.056203,
+              4.657343
+            ]
+          },
+          "properties": {
+            "name": "Shi Zen",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/268636486",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.056039,
+              4.657566
+            ]
+          },
+          "properties": {
+            "name": "Crepes & Waffles",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/269429331",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.090775,
+              4.626507
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/269429515",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.095132,
+              4.635041
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/269429522",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.095742,
+              4.63783
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/277323785",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.132442,
+              4.66288
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/281843704",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.11981,
+              4.668902
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/281843732",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.118428,
+              4.667482
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/281843760",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.11878,
+              4.667833
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/281843988",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.126413,
+              4.668368
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/311369079",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.046539,
+              4.659391
+            ]
+          },
+          "properties": {
+            "name": "Entrada de Horizontes-Las Moyas",
+            "category": "attractions",
+            "categories": [
+              "attractions"
+            ],
+            "subcategory": "attraction"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/313367674",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.108572,
+              4.659541
+            ]
+          },
+          "properties": {
+            "name": "Bogot\u00e1 Marriott",
+            "category": "accommodation",
+            "categories": [
+              "accommodation"
+            ],
+            "subcategory": "hotel"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/313416844",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.030771,
+              4.711816
+            ]
+          },
+          "properties": {
+            "name": "Cl\u00ednica El Bosque",
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "hospital"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/316036148",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.10611,
+              4.714122
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/316036415",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.104524,
+              4.711564
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/322777742",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.037951,
+              4.674104
+            ]
+          },
+          "properties": {
+            "name": "Mirador La Paloma",
+            "category": "viewpoints",
+            "categories": [
+              "viewpoints"
+            ],
+            "subcategory": "viewpoint"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/324757060",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.116483,
+              4.653177
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "fuel"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/326846855",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.118997,
+              4.66039
+            ]
+          },
+          "properties": {
+            "name": "Los 3 Elefantes - La Esperanza",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "department_store"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/327359639",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.04947,
+              4.729554
+            ]
+          },
+          "properties": {
+            "name": "Granada Hills",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "department_store"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/333749813",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.078472,
+              4.597695
+            ]
+          },
+          "properties": {
+            "name": "Museo Hist\u00f3rico Policia",
+            "category": "museums_culture",
+            "categories": [
+              "museums_culture"
+            ],
+            "subcategory": "museum"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/333751267",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.068419,
+              4.599994
+            ]
+          },
+          "properties": {
+            "name": "Chocolate Hostel",
+            "category": "accommodation",
+            "categories": [
+              "accommodation"
+            ],
+            "subcategory": "hostel"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/334407033",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.048197,
+              4.685788
+            ]
+          },
+          "properties": {
+            "name": "Hotel Andes Plaza",
+            "category": "accommodation",
+            "categories": [
+              "accommodation"
+            ],
+            "subcategory": "hotel"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/339057694",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.081866,
+              4.680947
+            ]
+          },
+          "properties": {
+            "name": "Panamericana",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "books"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/340424843",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.056567,
+              4.70455
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "pharmacy"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/340424893",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.058902,
+              4.703712
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "pharmacy"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/340425024",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.059142,
+              4.703763
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "convenience"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/340429454",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.047561,
+              4.6761
+            ]
+          },
+          "properties": {
+            "name": "Juan Valdez Caf\u00e9",
+            "category": "food_drink",
+            "categories": [
+              "food_drink",
+              "markets_shopping"
+            ],
+            "subcategory": "cafe"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/343122528",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.060656,
+              4.617989
+            ]
+          },
+          "properties": {
+            "name": "Monumento al Silencio",
+            "category": "history_heritage",
+            "categories": [
+              "history_heritage"
+            ],
+            "subcategory": "monument"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/343124845",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.052429,
+              4.616021
+            ]
+          },
+          "properties": {
+            "name": "Pico del aguila",
+            "category": "nature",
+            "categories": [
+              "nature"
+            ],
+            "subcategory": "peak"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/345260678",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.049553,
+              4.681126
+            ]
+          },
+          "properties": {
+            "name": "Chico Centro",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/345303659",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.06178,
+              4.646726
+            ]
+          },
+          "properties": {
+            "name": "Vegetariano Espiga",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/345601439",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.066537,
+              4.624942
+            ]
+          },
+          "properties": {
+            "name": "Trento",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/345926401",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.096863,
+              4.637549
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/349430199",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.05427,
+              4.592135
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "fast_food"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/349432002",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.054576,
+              4.591427
+            ]
+          },
+          "properties": {
+            "name": "Cerro de Guadalupe",
+            "category": "nature",
+            "categories": [
+              "nature"
+            ],
+            "subcategory": "peak"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/354742369",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.055279,
+              4.667327
+            ]
+          },
+          "properties": {
+            "name": "La Mona",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/354742590",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.053932,
+              4.669467
+            ]
+          },
+          "properties": {
+            "name": "Parqueadero Auto 85",
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/354742837",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.052196,
+              4.668087
+            ]
+          },
+          "properties": {
+            "name": "Chamois",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/356117431",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.04878,
+              4.682672
+            ]
+          },
+          "properties": {
+            "name": "Farmacia Institucional",
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "pharmacy"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/356119972",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.042748,
+              4.698651
+            ]
+          },
+          "properties": {
+            "name": "Ol\u00edmpica",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/356120486",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.042508,
+              4.704398
+            ]
+          },
+          "properties": {
+            "name": "Pan Pa' Ya!",
+            "category": "food_drink",
+            "categories": [
+              "food_drink",
+              "markets_shopping"
+            ],
+            "subcategory": "fast_food"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/356121996",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.056601,
+              4.694652
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/356131190",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.044002,
+              4.677651
+            ]
+          },
+          "properties": {
+            "name": "Hotel Windsor House",
+            "category": "accommodation",
+            "categories": [
+              "accommodation"
+            ],
+            "subcategory": "hotel"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/356132087",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.045099,
+              4.678949
+            ]
+          },
+          "properties": {
+            "name": "Pan Pa' Ya!",
+            "category": "food_drink",
+            "categories": [
+              "food_drink",
+              "markets_shopping"
+            ],
+            "subcategory": "fast_food"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/356132226",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.044873,
+              4.679238
+            ]
+          },
+          "properties": {
+            "name": "Farmatodo",
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "pharmacy"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/361325413",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.071167,
+              4.712715
+            ]
+          },
+          "properties": {
+            "name": "Hollywood",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "bar"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/361325638",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.029387,
+              4.699185
+            ]
+          },
+          "properties": {
+            "name": "Supermercado Colsubsidio",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/361325694",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.035477,
+              4.691786
+            ]
+          },
+          "properties": {
+            "name": "Radisson",
+            "category": "accommodation",
+            "categories": [
+              "accommodation"
+            ],
+            "subcategory": "hotel"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/366402598",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.045095,
+              4.726548
+            ]
+          },
+          "properties": {
+            "name": "Fritanga Gourmet",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/366403457",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.049915,
+              4.726857
+            ]
+          },
+          "properties": {
+            "name": "El Corral",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "fast_food"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/366403460",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.049542,
+              4.729626
+            ]
+          },
+          "properties": {
+            "name": "Chopinar",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "fast_food"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/366441930",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.074328,
+              4.686982
+            ]
+          },
+          "properties": {
+            "name": "\u00c9xito",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "department_store"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/367127071",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.055619,
+              4.605179
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "viewpoints",
+            "categories": [
+              "viewpoints"
+            ],
+            "subcategory": "viewpoint"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/367791245",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.122379,
+              4.722387
+            ]
+          },
+          "properties": {
+            "name": "Fruver de la 80",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/368176844",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.09174,
+              4.650473
+            ]
+          },
+          "properties": {
+            "name": "Salon de T\u00e9 F&W",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "cafe"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/368392149",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.090567,
+              4.68392
+            ]
+          },
+          "properties": {
+            "name": "Las Ferias",
+            "category": "accommodation",
+            "categories": [
+              "accommodation"
+            ],
+            "subcategory": "motel"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/368392200",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.091475,
+              4.687263
+            ]
+          },
+          "properties": {
+            "name": "Farmacia",
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "pharmacy"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/369320709",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.05676,
+              4.670469
+            ]
+          },
+          "properties": {
+            "name": "Sabrosito",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/369791277",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.086846,
+              4.682239
+            ]
+          },
+          "properties": {
+            "name": "Las Ferias6",
+            "category": "accommodation",
+            "categories": [
+              "accommodation"
+            ],
+            "subcategory": "motel"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/369791402",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.088846,
+              4.683445
+            ]
+          },
+          "properties": {
+            "name": "Las Ferias1",
+            "category": "accommodation",
+            "categories": [
+              "accommodation"
+            ],
+            "subcategory": "motel"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/369791415",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.089163,
+              4.682864
+            ]
+          },
+          "properties": {
+            "name": "Las Ferias7",
+            "category": "accommodation",
+            "categories": [
+              "accommodation"
+            ],
+            "subcategory": "motel"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/369791453",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.089017,
+              4.683018
+            ]
+          },
+          "properties": {
+            "name": "Las Ferias3",
+            "category": "accommodation",
+            "categories": [
+              "accommodation"
+            ],
+            "subcategory": "motel"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/369791464",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.088854,
+              4.682513
+            ]
+          },
+          "properties": {
+            "name": "Las Ferias4",
+            "category": "accommodation",
+            "categories": [
+              "accommodation"
+            ],
+            "subcategory": "motel"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/369792244",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.090107,
+              4.686294
+            ]
+          },
+          "properties": {
+            "name": "Cooratiendas",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/369792539",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.084013,
+              4.691269
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/370255315",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.057294,
+              4.668603
+            ]
+          },
+          "properties": {
+            "name": "Consultorios Country",
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "hospital"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/373284186",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.052756,
+              4.666317
+            ]
+          },
+          "properties": {
+            "name": "Farmatodo",
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "pharmacy"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/373288855",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.053567,
+              4.667793
+            ]
+          },
+          "properties": {
+            "name": "El Irish",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "pub"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/377919745",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.050626,
+              4.664925
+            ]
+          },
+          "properties": {
+            "name": "Pan Pa' Ya!",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "bakery"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/377920031",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.050527,
+              4.664804
+            ]
+          },
+          "properties": {
+            "name": "Kokoa & co",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "bakery"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/385176803",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.070101,
+              4.609618
+            ]
+          },
+          "properties": {
+            "name": "Terraza Pasteur",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "mall"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/385179125",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.069271,
+              4.614139
+            ]
+          },
+          "properties": {
+            "name": "Sabrosito",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/385626394",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.050115,
+              4.685964
+            ]
+          },
+          "properties": {
+            "name": "Hotel Beldevere",
+            "category": "accommodation",
+            "categories": [
+              "accommodation"
+            ],
+            "subcategory": "hotel"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/392333383",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.055522,
+              4.693858
+            ]
+          },
+          "properties": {
+            "name": "Cl\u00ednica Vascular Navarra",
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "hospital"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/401423750",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.064431,
+              4.64484
+            ]
+          },
+          "properties": {
+            "name": "Ara",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/401423759",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.071602,
+              4.64528
+            ]
+          },
+          "properties": {
+            "name": "Carulla Express",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/405236743",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.058118,
+              4.70709
+            ]
+          },
+          "properties": {
+            "name": "Pan Pa' Ya!",
+            "category": "food_drink",
+            "categories": [
+              "food_drink",
+              "markets_shopping"
+            ],
+            "subcategory": "cafe"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/416309486",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.07139,
+              4.600789
+            ]
+          },
+          "properties": {
+            "name": "Vegetariano Sesamo",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/416309492",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.070924,
+              4.600519
+            ]
+          },
+          "properties": {
+            "name": "Crepes & Waffles",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/416309777",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.067479,
+              4.61641
+            ]
+          },
+          "properties": {
+            "name": "Vegetariano Naturalmente",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/416773308",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.068024,
+              4.729033
+            ]
+          },
+          "properties": {
+            "name": "Carulla Express",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/419892058",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.098228,
+              4.689516
+            ]
+          },
+          "properties": {
+            "name": "Palma Real",
+            "category": "accommodation",
+            "categories": [
+              "accommodation"
+            ],
+            "subcategory": "motel"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/420291649",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.085772,
+              4.63256
+            ]
+          },
+          "properties": {
+            "name": "Hotel Plaza 26",
+            "category": "accommodation",
+            "categories": [
+              "accommodation"
+            ],
+            "subcategory": "hotel"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/441028042",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.047634,
+              4.680632
+            ]
+          },
+          "properties": {
+            "name": "Gaira",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "pub"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/441028190",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.054246,
+              4.676514
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/442404099",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.068884,
+              4.603275
+            ]
+          },
+          "properties": {
+            "name": "Drogas La Rebaja",
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "pharmacy"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/443416741",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.053102,
+              4.674963
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "pharmacy"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/460403661",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.074951,
+              4.642781
+            ]
+          },
+          "properties": {
+            "name": "Locatel",
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "pharmacy"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/460405507",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.109469,
+              4.654205
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "pharmacy"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/460405530",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.111824,
+              4.658077
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "cafe"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/460410723",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.148962,
+              4.623718
+            ]
+          },
+          "properties": {
+            "name": "El Mayorista",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/469480799",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.089594,
+              4.632583
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "accommodation",
+            "categories": [
+              "accommodation"
+            ],
+            "subcategory": "hotel"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/469490849",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.055183,
+              4.666608
+            ]
+          },
+          "properties": {
+            "name": "Rock Garden Pub",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "pub"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/473858659",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.069395,
+              4.689291
+            ]
+          },
+          "properties": {
+            "name": "Dublin Irish Pub",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "bar"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/485363102",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.048892,
+              4.682421
+            ]
+          },
+          "properties": {
+            "name": "Caf\u00e9 OMA",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "cafe"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/485536371",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.039762,
+              4.729106
+            ]
+          },
+          "properties": {
+            "name": "Ara",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/485536579",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.035737,
+              4.726762
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "cafe"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/494603471",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.069859,
+              4.698379
+            ]
+          },
+          "properties": {
+            "name": "PPC",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/494605825",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.053563,
+              4.686529
+            ]
+          },
+          "properties": {
+            "name": "Colsubsidio Calle 100",
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "pharmacy"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/494605882",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.054102,
+              4.686588
+            ]
+          },
+          "properties": {
+            "name": "SuperPharma Calle 100",
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "pharmacy"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/500961024",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.070193,
+              4.650779
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "fuel"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/501604311",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.039947,
+              4.698813
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/501604371",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.039708,
+              4.698517
+            ]
+          },
+          "properties": {
+            "name": "Mi Campo",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/501604563",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.040741,
+              4.698595
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "pharmacy"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/501606427",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.042654,
+              4.698694
+            ]
+          },
+          "properties": {
+            "name": "Carulla",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/501788722",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.05428,
+              4.66773
+            ]
+          },
+          "properties": {
+            "name": "Mala Flor",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/501789966",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.052561,
+              4.666832
+            ]
+          },
+          "properties": {
+            "name": "Juan Valdez Caf\u00e9",
+            "category": "food_drink",
+            "categories": [
+              "food_drink",
+              "markets_shopping"
+            ],
+            "subcategory": "cafe"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/501813744",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.107461,
+              4.579476
+            ]
+          },
+          "properties": {
+            "name": "Amaretto",
+            "category": "accommodation",
+            "categories": [
+              "accommodation"
+            ],
+            "subcategory": "motel"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/503980315",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.091687,
+              4.701157
+            ]
+          },
+          "properties": {
+            "name": "Centro M\u00e9dico Minuto",
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "doctors"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/505075469",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.064503,
+              4.687962
+            ]
+          },
+          "properties": {
+            "name": "Ol\u00edmpica",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/505075470",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.069159,
+              4.697917
+            ]
+          },
+          "properties": {
+            "name": "Autopan",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "cafe"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/506542813",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.040866,
+              4.72901
+            ]
+          },
+          "properties": {
+            "name": "Pan Pa' Ya!",
+            "category": "food_drink",
+            "categories": [
+              "food_drink",
+              "markets_shopping"
+            ],
+            "subcategory": "cafe"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/507020954",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.038467,
+              4.729187
+            ]
+          },
+          "properties": {
+            "name": "Centro Comercial Capri Express",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "convenience"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/515506864",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.063876,
+              4.669153
+            ]
+          },
+          "properties": {
+            "name": "Cooratiendas",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/517123861",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.100307,
+              4.691087
+            ]
+          },
+          "properties": {
+            "name": "Festytortas",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "cafe"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/517133045",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.136485,
+              4.705526
+            ]
+          },
+          "properties": {
+            "name": "Surtimayorista",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/519140042",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.114326,
+              4.555099
+            ]
+          },
+          "properties": {
+            "name": "Cooratiendas",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "convenience"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/528221929",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.069425,
+              4.616382
+            ]
+          },
+          "properties": {
+            "name": "San Lorenzo",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/528228354",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.134636,
+              4.618642
+            ]
+          },
+          "properties": {
+            "name": "Olimpica",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/528239157",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.074769,
+              4.64227
+            ]
+          },
+          "properties": {
+            "name": "Falabella",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "department_store"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/528275730",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.136097,
+              4.639369
+            ]
+          },
+          "properties": {
+            "name": "Calivea",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/528302150",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.110735,
+              4.652906
+            ]
+          },
+          "properties": {
+            "name": "Colsubsidio",
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "pharmacy"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/528304016",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.101856,
+              4.647712
+            ]
+          },
+          "properties": {
+            "name": "WOK",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/528305038",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.101553,
+              4.647508
+            ]
+          },
+          "properties": {
+            "name": "El Corral Gourmet",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/529748669",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.101606,
+              4.643029
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "cafe"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/529748806",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.10175,
+              4.643235
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/532883673",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.065176,
+              4.72725
+            ]
+          },
+          "properties": {
+            "name": "Olimpica Portoalegre",
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "supermarket"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/534224899",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.090649,
+              4.643249
+            ]
+          },
+          "properties": {
+            "name": "Olimpica",
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "pharmacy"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/534246362",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.089445,
+              4.672458
+            ]
+          },
+          "properties": {
+            "name": "Droger\u00eda Colsubsidio Cruz Roja Colombiana",
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "pharmacy"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/534314230",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.132045,
+              4.660671
+            ]
+          },
+          "properties": {
+            "name": "Farmacenter",
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "pharmacy"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/534317900",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.13197,
+              4.661672
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "pharmacy"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/534318231",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.13043,
+              4.663014
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "pharmacy"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/535590276",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.092933,
+              4.630677
+            ]
+          },
+          "properties": {
+            "name": "Jaime Garz\u00f3n",
+            "category": "history_heritage",
+            "categories": [
+              "history_heritage"
+            ],
+            "subcategory": "monument"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/538258077",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.064919,
+              4.72786
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/538260748",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.057023,
+              4.723968
+            ]
+          },
+          "properties": {
+            "name": "Donde Chava",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "restaurant"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/568719957",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.093603,
+              4.609272
+            ]
+          },
+          "properties": {
+            "name": "Semaforo en Rojo",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "fast_food"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/568912653",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.108427,
+              4.669325
+            ]
+          },
+          "properties": {
+            "name": "Jeno's Pizza",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "fast_food"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/568913089",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.106358,
+              4.672292
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/568916861",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.068888,
+              4.644399
+            ]
+          },
+          "properties": {
+            "name": "Teatro Santa Fe",
+            "category": "museums_culture",
+            "categories": [
+              "museums_culture"
+            ],
+            "subcategory": "theatre"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/575363075",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.10705,
+              4.670707
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/575363366",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.106648,
+              4.6703
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/575364685",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.10874,
+              4.669702
+            ]
+          },
+          "properties": {
+            "name": "Cali Mio",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "fast_food"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/582296272",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.070033,
+              4.594982
+            ]
+          },
+          "properties": {
+            "name": "DN Hostels - Destino Nomada",
+            "category": "accommodation",
+            "categories": [
+              "accommodation"
+            ],
+            "subcategory": "hostel"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/582533315",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.127091,
+              4.667705
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/582533443",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.127483,
+              4.667437
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/582533841",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.125637,
+              4.668881
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "transport_travel",
+            "categories": [
+              "transport_travel"
+            ],
+            "subcategory": "parking"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/593858905",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.06836,
+              4.696558
+            ]
+          },
+          "properties": {
+            "name": "Buffalo Wings",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "fast_food"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/595062164",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.108892,
+              4.681316
+            ]
+          },
+          "properties": {
+            "name": null,
+            "category": "markets_shopping",
+            "categories": [
+              "markets_shopping"
+            ],
+            "subcategory": "convenience"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/595598534",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.107123,
+              4.671394
+            ]
+          },
+          "properties": {
+            "name": "Farmatodo",
+            "category": "health_pharmacy",
+            "categories": [
+              "health_pharmacy"
+            ],
+            "subcategory": "pharmacy"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/595598544",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.109655,
+              4.672668
+            ]
+          },
+          "properties": {
+            "name": "Yipao",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "fast_food"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/595598570",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.106299,
+              4.670326
+            ]
+          },
+          "properties": {
+            "name": "Pasteleria Santander",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "cafe"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/595803379",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.050887,
+              4.676612
+            ]
+          },
+          "properties": {
+            "name": "La Vasca",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "bar"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/600238725",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.115428,
+              4.701068
+            ]
+          },
+          "properties": {
+            "name": "Caf\u00e9 OMA",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "cafe"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/600238726",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.115079,
+              4.701111
+            ]
+          },
+          "properties": {
+            "name": "Jeno's Pizza",
+            "category": "food_drink",
+            "categories": [
+              "food_drink"
+            ],
+            "subcategory": "fast_food"
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "N/601228733",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -74.065014,
+              4.64895
+            ]
+          },
+          "properties": {
+            "name": "Amarte",
+            "category": "accommodation",
+            "categories": [
+              "accommodation"
+            ],
+            "subcategory": "motel"
+          }
+        }
+      ]
+    }
+  },
+  "browser_errors": [],
+  "finished_utc": "2026-12-03T05:07:19.543+00:00"
+}

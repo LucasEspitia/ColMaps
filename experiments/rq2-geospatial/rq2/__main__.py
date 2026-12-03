@@ -48,7 +48,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     run = commands.add_parser("run")
-    run.add_argument("experiment", choices=("import", "sql", "http"))
+    run.add_argument("experiment", choices=("import", "sql", "http", "map"))
     run.add_argument("--repetitions", type=int)
     run.add_argument("--warmups", type=int)
     run.add_argument("--smoke", action="store_true")
@@ -102,7 +102,14 @@ def main():
 
                 experiment(args, directory, manifest, rows)
             else:
-                query(args, directory, manifest, rows)
+                if args.experiment == "map":
+                    from .rendering import experiment as render
+
+                    manifest["cohort"] = verified_cohort()
+                    manifest["software"]["osm2pgsql"] = CONFIG["osm2pgsql"]
+                    render(args, directory, manifest, rows)
+                else:
+                    query(args, directory, manifest, rows)
         finally:
             for row in rows:
                 if "latency_ms" in row:

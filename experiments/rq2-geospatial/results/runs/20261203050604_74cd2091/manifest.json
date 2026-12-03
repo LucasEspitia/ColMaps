@@ -1,0 +1,74 @@
+{
+  "run_id": "20261203050604_74cd2091",
+  "experiment": "map",
+  "started_utc": "2026-12-03T05:06:04.820+00:00",
+  "status": "failed",
+  "smoke": true,
+  "repetitions": 1,
+  "warmups": 1,
+  "databases": {
+    "raw": "rq2_20261130092345_r1_raw",
+    "filtered": "rq2_20261130092345_r1_filtered"
+  },
+  "regions": {
+    "bogota": [
+      -74.15,
+      4.55,
+      -74.02,
+      4.73
+    ]
+  },
+  "software": {
+    "python": "3.12.9",
+    "osm2pgsql": "2.3.1",
+    "playwright": "1.65.3",
+    "angular": "22.1.2",
+    "maplibre": "6.4.0",
+    "chromium": "157.0.8103.79"
+  },
+  "git": {
+    "revision": "b1b4e7a7826561114e420d4d660b4dbd01665262",
+    "dirty": true,
+    "status": [
+      "M experiments/rq2-geospatial/.gitignore",
+      " M experiments/rq2-geospatial/rq2/__main__.py",
+      "?? experiments/rq2-geospatial/rq2/rendering.py"
+    ]
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cache_reset": false,
+    "windows_keep_awake": true
+  },
+  "cases": [],
+  "cohort": {
+    "record": "results/repetitions/20261130092345/measurements.json",
+    "bytes": 24665,
+    "sha256": "d50a1d081571747b3970aeeb22e50c0673c0df070703024e6d9530edafba300f"
+  },
+  "api_instances": {
+    "raw": {
+      "image_id": "sha256:b14c5d80221caff8cc21a567a1ad756b82f5f0cd50fc8765f1f2eee939f3e8e8",
+      "database": "rq2_20261130092345_r1_raw",
+      "port": 3101
+    },
+    "filtered": {
+      "image_id": "sha256:b14c5d80221caff8cc21a567a1ad756b82f5f0cd50fc8765f1f2eee939f3e8e8",
+      "database": "rq2_20261130092345_r1_filtered",
+      "port": 3102
+    }
+  },
+  "rendering": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "device_scale_factor": 1,
+    "context": "one reused page per run",
+    "bbox_transport": "canonical bbox pinned by experimental request interception",
+    "browser": "headed Chrome",
+    "memory": "not measured"
+  },
+  "error": "Page.wait_for_function: Timeout 90000ms exceeded.",
+  "finished_utc": "2026-12-03T05:07:48.885+00:00"
+}
