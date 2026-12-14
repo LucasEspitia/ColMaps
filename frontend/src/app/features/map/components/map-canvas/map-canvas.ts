@@ -11,6 +11,7 @@ import {
   effect,
   signal,
 } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 
 import { GeoJSONSource, Map, setWorkerUrl, type StyleSpecification } from 'maplibre-gl';
 import { Subscription } from 'rxjs';
@@ -58,6 +59,7 @@ export class MapCanvas {
   private styleReady = false;
   protected readonly mapVisible = signal(false);
   protected readonly mapLoadFailed = signal(false);
+  protected readonly poisRateLimited = signal(false);
   private maskTimeout?: ReturnType<typeof setTimeout>;
   private maskGeneration = 0;
   private changingBounds = false;
@@ -400,7 +402,7 @@ export class MapCanvas {
       });
   }
 
-  private loadPois(): void {
+  protected loadPois(): void {
     if (!this.map || !this.styleReady) return;
 
     const bounds = this.map.getBounds();
@@ -411,6 +413,7 @@ export class MapCanvas {
 
     this.poiRequest = this.poiService.getWithin(bbox, [...this.categories()]).subscribe({
       next: (collection) => {
+        this.poisRateLimited.set(false);
         const mapCollection = {
           ...collection,
           features: collection.features.map((feature) => ({
@@ -432,6 +435,10 @@ export class MapCanvas {
         }
       },
       error: (error: unknown) => {
+        if (error instanceof HttpErrorResponse && error.status === 429) {
+          this.poisRateLimited.set(true);
+          return;
+        }
         console.error('Failed to fetch POIs:', error);
       },
     });

@@ -11,4 +11,10 @@
       }
     </div>
   }
+  @if (poisRateLimited()) {
+    <div class="absolute inset-x-4 bottom-8 z-10 mx-auto w-fit rounded-cm-sm bg-cm-surface p-3 text-sm text-cm-on-surface shadow-cm-md">
+      <p role="status">Too many map requests. The points shown may be out of date.</p>
+      <button type="button" class="mt-1 font-medium underline" (click)="loadPois()">Retry loading points</button>
+    </div>
+  }
 </div>

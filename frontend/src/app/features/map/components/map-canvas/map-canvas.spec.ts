@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Observable, Subject } from 'rxjs';
 import { GeoJSONSource, Map, setWorkerUrl } from 'maplibre-gl';
 
@@ -99,6 +100,26 @@ describe('MapCanvas', () => {
     fixture = TestBed.createComponent(MapCanvas);
     fixture.detectChanges();
   }
+
+  it('reports a rate-limited viewport request and clears the notice after a successful retry', () => {
+    const limited = new Subject<PoiFeatureCollection>();
+    const retried = new Subject<PoiFeatureCollection>();
+    getWithin.mockReturnValueOnce(limited).mockReturnValueOnce(retried);
+    render();
+    events['load']();
+
+    limited.error(new HttpErrorResponse({ status: 429 }));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Too many map requests');
+
+    const retry: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+    retry.click();
+    expect(getWithin).toHaveBeenCalledTimes(2);
+
+    retried.next({ type: 'FeatureCollection', features: [] });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).not.toContain('Too many map requests');
+  });
 
   it('should initialize the POI source and layer on load and display fetched POIs', () => {
     const response = new Subject<PoiFeatureCollection>();
