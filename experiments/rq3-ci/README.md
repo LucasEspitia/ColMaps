@@ -30,9 +30,28 @@ The navigation test checks the raw SSR HTML and follows the home CTA to discover
 
 The HTML report is in `playwright-report/`. The JSON report and retained failure traces are in `test-results/`.
 
+## Lighthouse CI
+
+Lighthouse CI 0.16.1 uses Lighthouse 13.6.0 from the lockfile and full Chrome for Testing 145.0.7632.6 (Playwright Chromium revision 1208). The collector selects the executable from the pinned Playwright package. It verifies the SSR title and HTTP response for `/` and `/about` through Nginx before starting the audits. The map route and its external tiles are outside this audit.
+
+Run from this directory with the isolated stack healthy. Keep browser workloads sequential. On Linux use `--with-deps` when installing Chromium if the system browser dependencies are missing.
+
+```sh
+npx playwright install chromium
+npm run test:e2e
+npm run lighthouse:collect
+npm run lighthouse:assert
+```
+
+[Lighthouse configuration](lighthouserc.cjs) collects three cold navigation samples per URL with the desktop preset, a 1280 × 900 CSS-pixel viewport, DPR 1, and locale `en-US`. Simulated throttling uses 40 ms RTT, 10,240 Kbps throughput, and a 1× CPU multiplier. Lighthouse CI launches headless Chrome with `--no-sandbox` on the isolated runner. The four reported categories are Performance, Accessibility, Best Practices, and SEO.
+
+The preliminary assertions evaluate the median score per URL. Local calibration observed minimum route medians of 96 Performance, 95 Accessibility, 100 Best Practices, and 82 SEO. The corresponding floors are 85 (warning), 90, 95, and 75 (errors). The headroom allows for clean-run variation. Recalibrate from clean hosted evidence before scoring RQ3.
+
+The `.lighthouseci/` artifact contains the raw JSON and HTML for every sample, the assertion results, and `summary.json` with category scores, FCP, LCP, Speed Index, TBT, CLS, and timing and host metadata. The raw JSON also records effective Lighthouse settings and request-level details. Scores and timing can vary with runner CPU, browser startup and rendering, operating system, and loopback SSR response time. These are desktop lab navigations. They do not measure production networking, real-user responsiveness, or map performance.
+
 ## GitHub Actions
 
-`ColMaps Advanced CI` runs the baseline frontend and backend checks, then installs Playwright, builds and starts this stack, and runs the HTTP smoke checks and browser suite. It uploads Playwright reports, available failure traces, and Compose logs after teardown. The baseline workflow is independent.
+`ColMaps Advanced CI` runs the baseline frontend and backend checks, then installs the pinned browser, builds and starts this stack, and runs HTTP smoke checks, Playwright, and Lighthouse CI sequentially. Cleanup and artifact uploads run after failures. The workflow uploads Playwright reports, available failure traces, and Compose logs separately from Lighthouse reports and assertion results. The baseline workflow is independent.
 
 For a smoke-only job, use the following Bash block after checkout and setup-node using `.nvmrc`. Set a job timeout to bound image builds as well as stack startup. The block preserves the failure exit code, prints Compose logs on error, and removes only the resources belonging to that run's Compose project.
 
