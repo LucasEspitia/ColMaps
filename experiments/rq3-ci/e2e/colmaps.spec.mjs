@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { basemapFixtureResponse, basemapFixtureUrl } from '../basemap-fixture.mjs';
 
 const museumId = 'N/900001';
 const cafeId = 'N/900002';
@@ -63,16 +64,7 @@ test('loads the map, filters real viewport results, and opens a rendered POI', a
     value: encodeURIComponent(JSON.stringify({ reducedMotion: true })),
     url: baseURL,
   }]);
-  await page.route('https://tiles.openfreemap.org/styles/liberty', (route) =>
-    route.fulfill({
-      headers: { 'access-control-allow-origin': '*' },
-      json: {
-        version: 8,
-        sources: {},
-        layers: [{ id: 'background', type: 'background', paint: { 'background-color': '#e0eef2' } }],
-      },
-    }),
-  );
+  await page.route(basemapFixtureUrl, (route) => route.fulfill(basemapFixtureResponse));
 
   const initial = viewportResponse(page, null);
   await page.goto('/map');

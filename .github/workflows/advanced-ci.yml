@@ -2,6 +2,11 @@ name: ColMaps Advanced CI
 
 on:
   workflow_dispatch:
+    inputs:
+      include_home_reference:
+        description: Include the home page as a secondary Lighthouse reference
+        type: boolean
+        default: false
   push:
     branches: [main]
   pull_request:
@@ -85,6 +90,7 @@ jobs:
     env:
       COMPOSE_PROJECT_NAME: colmaps-rq3-${{ github.run_id }}-${{ github.run_attempt }}
       RQ3_BASE_URL: http://127.0.0.1:18080
+      RQ3_LIGHTHOUSE_HOME: ${{ inputs.include_home_reference && '1' || '0' }}
     defaults:
       run:
         working-directory: experiments/rq3-ci
@@ -117,6 +123,9 @@ jobs:
 
       - name: Run Playwright
         run: npm run test:e2e
+
+      - name: Load deterministic Lighthouse map fixture
+        run: docker compose exec -T db psql -X -v ON_ERROR_STOP=1 -U rq3 -d colmaps_rq3 < map-audit-fixture.sql
 
       - name: Collect Lighthouse samples
         run: npm run lighthouse:collect
