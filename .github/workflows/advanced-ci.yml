@@ -79,7 +79,8 @@ jobs:
   browser:
     name: Playwright — SSR, API and PostGIS
     needs: [frontend, backend]
-    runs-on: ubuntu-latest
+    # Playwright 1.58.2 supports Ubuntu 24.04. ubuntu-latest now uses 26.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
       COMPOSE_PROJECT_NAME: colmaps-rq3-${{ github.run_id }}-${{ github.run_attempt }}
