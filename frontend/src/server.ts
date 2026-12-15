@@ -27,8 +27,6 @@ const angularApp = new AngularNodeAppEngine();
 /**
  * Serve static files from /browser
  */
-app.get('/map/colombia-region.geojson', (_request, _response, next) => { setTimeout(next, 5000); });
-
 app.use(
   express.static(browserDistFolder, {
     maxAge: '1y',
