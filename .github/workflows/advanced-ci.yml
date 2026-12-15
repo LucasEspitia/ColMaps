@@ -128,11 +128,15 @@ jobs:
         run: docker compose exec -T db psql -X -v ON_ERROR_STOP=1 -U rq3 -d colmaps_rq3 < map-audit-fixture.sql
 
       - name: Collect Lighthouse samples
+        id: lighthouse_collect
         run: npm run lighthouse:collect
 
       - name: Assert Lighthouse scores
         run: npm run lighthouse:assert
 
+      - name: Assert map canvas readiness
+        if: ${{ !cancelled() && steps.lighthouse_collect.outcome == 'success' }}
+        run: node assert-map-readiness.mjs
 
       - name: Collect logs and remove the isolated stack
         if: always()

@@ -93,3 +93,7 @@ On a fresh volume, the PostGIS image enables the extension, runs the repository'
 | `N/900003` RQ3 Outside Museum | `museums_culture` | Outside the viewport |
 
 This fixture covers the POI read path. The quality-dashboard schema and seed are outside Phase 1. The stack uses no PBF download, production credentials, production volumes, or RQ2 fixtures. Image tags follow the existing deployment configuration and can resolve to newer image builds over time. Record resolved image digests before timed RQ3 runs.
+
+## Experimental protocol
+
+See [Phase 4A](phase4a/PROTOCOL.md) for the scenario definitions, qualification checks, fixed detection policy, and evidence collection commands.

@@ -25,6 +25,7 @@ module.exports = {
     },
     assert: {
       assertions: {
+        'aria-hidden-focus': ['error', { minScore: 1, aggregationMethod: 'median' }],
         'categories:performance': ['warn', { minScore: 0.30, aggregationMethod: 'median' }],
         'categories:accessibility': ['error', { minScore: 0.95, aggregationMethod: 'median' }],
         'categories:best-practices': ['error', { minScore: 0.95, aggregationMethod: 'median' }],
