@@ -21,7 +21,7 @@ export class ParseCategoriesPipe implements PipeTransform<
       );
     }
 
-    const categories = value.split(',');
+    const categories = value.split(',').map((category) => category.trim());
 
     if (
       categories.some(
