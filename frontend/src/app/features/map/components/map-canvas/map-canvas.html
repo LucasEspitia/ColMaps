@@ -1,5 +1,5 @@
 <div class="relative h-full w-full bg-cm-surface">
-  <div #mapContainer aria-hidden="true" class="h-full w-full" [class.invisible]="!mapVisible()"></div>
+  <div #mapContainer class="h-full w-full" [class.invisible]="!mapVisible()"></div>
   @if (!mapVisible()) {
     <div class="absolute inset-0 grid place-items-center px-4 text-center text-cm-on-surface">
       @if (mapLoadFailed()) {
