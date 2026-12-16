@@ -1,0 +1,3264 @@
+[
+  {
+    "pair": "block-01-S0",
+    "scenario": "S0",
+    "pipeline": "baseline",
+    "id": 49700508262,
+    "attempt": 2,
+    "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend â€” Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend â€” NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-01-S0/baseline"
+  },
+  {
+    "pair": "block-01-S0",
+    "scenario": "S0",
+    "pipeline": "advanced",
+    "id": 49700508337,
+    "attempt": 2,
+    "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend â€” NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend â€” Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "success",
+    "lighthouseCollection": "success",
+    "lighthouseAssertions": "success",
+    "canvasAssertion": "success",
+    "aria": [
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16956211058,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk1NjIxMTA1OA==",
+        "name": "rq3-playwright-49700508337-2",
+        "size_in_bytes": 291005,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16956211058",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16956211058/zip",
+        "expired": false,
+        "digest": "sha256:c9fedc2ef2b9745a9af26d0336654c04a30fd19618dab799a08e4445cd5350a8",
+        "created_at": "2026-12-16T02:36:56Z",
+        "updated_at": "2026-12-16T02:36:56Z",
+        "expires_at": "2027-03-16T02:29:45Z",
+        "workflow_run": {
+          "id": 49700508337,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s0",
+          "head_sha": "69fe943daad7c8c7a5f7e93cc5ee2b072016fea3"
+        }
+      },
+      {
+        "id": 16954624478,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk1NDYyNDQ3OA==",
+        "name": "rq3-lighthouse-49700508337-2",
+        "size_in_bytes": 786112,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16954624478",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16954624478/zip",
+        "expired": false,
+        "digest": "sha256:7548056635c331c77a04631ed478f8777d93c5b2e6a06285c2163bc33276f64c",
+        "created_at": "2026-12-16T02:36:58Z",
+        "updated_at": "2026-12-16T02:36:58Z",
+        "expires_at": "2027-03-16T02:29:45Z",
+        "workflow_run": {
+          "id": 49700508337,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s0",
+          "head_sha": "69fe943daad7c8c7a5f7e93cc5ee2b072016fea3"
+        }
+      }
+    ],
+    "raw": "raw/block-01-S0/advanced"
+  },
+  {
+    "pair": "block-01-S1",
+    "scenario": "S1",
+    "pipeline": "advanced",
+    "id": 49700679365,
+    "attempt": 2,
+    "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend â€” Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend â€” NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-01-S1/advanced"
+  },
+  {
+    "pair": "block-01-S1",
+    "scenario": "S1",
+    "pipeline": "baseline",
+    "id": 49700679366,
+    "attempt": 2,
+    "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend â€” Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend â€” NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-01-S1/baseline"
+  },
+  {
+    "pair": "block-01-S2",
+    "scenario": "S2",
+    "pipeline": "baseline",
+    "id": 49700691132,
+    "attempt": 2,
+    "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend â€” NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend â€” Angular"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-01-S2/baseline"
+  },
+  {
+    "pair": "block-01-S2",
+    "scenario": "S2",
+    "pipeline": "advanced",
+    "id": 49700691111,
+    "attempt": 2,
+    "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend â€” NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend â€” Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "failure",
+    "lighthouseCollection": "skipped",
+    "lighthouseAssertions": "skipped",
+    "canvasAssertion": "skipped",
+    "artifacts": [
+      {
+        "id": 16956117823,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk1NjExNzgyMw==",
+        "name": "rq3-playwright-49700691111-2",
+        "size_in_bytes": 2156999,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16956117823",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16956117823/zip",
+        "expired": false,
+        "digest": "sha256:4d355b68a78d5a53105b2c3eae8d2284ff7c82a8406f439cde393efc2be5f7b1",
+        "created_at": "2026-12-16T02:46:52Z",
+        "updated_at": "2026-12-16T02:46:52Z",
+        "expires_at": "2027-03-16T02:42:38Z",
+        "workflow_run": {
+          "id": 49700691111,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s2",
+          "head_sha": "96e6e1f86f6d4cf927374400cd0449add8f596c7"
+        }
+      }
+    ],
+    "raw": "raw/block-01-S2/advanced"
+  },
+  {
+    "pair": "block-01-S3",
+    "scenario": "S3",
+    "pipeline": "advanced",
+    "id": 49700706225,
+    "attempt": 2,
+    "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend â€” NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend â€” Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "success",
+    "lighthouseCollection": "success",
+    "lighthouseAssertions": "success",
+    "canvasAssertion": "success",
+    "aria": [
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16956799231,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk1Njc5OTIzMQ==",
+        "name": "rq3-playwright-49700706225-2",
+        "size_in_bytes": 290781,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16956799231",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16956799231/zip",
+        "expired": false,
+        "digest": "sha256:f3bc7f2b839e583382253a553b886cbb82ee608b2d93999a9f7cf45665bf359b",
+        "created_at": "2026-12-16T02:54:04Z",
+        "updated_at": "2026-12-16T02:54:04Z",
+        "expires_at": "2027-03-16T02:47:19Z",
+        "workflow_run": {
+          "id": 49700706225,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s3",
+          "head_sha": "a09b9c416a3713739e463a8ca783373158cb78d2"
+        }
+      },
+      {
+        "id": 16956769368,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk1Njc2OTM2OA==",
+        "name": "rq3-lighthouse-49700706225-2",
+        "size_in_bytes": 775869,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16956769368",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16956769368/zip",
+        "expired": false,
+        "digest": "sha256:aeaed446c330dbdedc044a11e77752d722bf7519e104c1e66149598d61605790",
+        "created_at": "2026-12-16T02:54:05Z",
+        "updated_at": "2026-12-16T02:54:05Z",
+        "expires_at": "2027-03-16T02:47:19Z",
+        "workflow_run": {
+          "id": 49700706225,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s3",
+          "head_sha": "a09b9c416a3713739e463a8ca783373158cb78d2"
+        }
+      }
+    ],
+    "raw": "raw/block-01-S3/advanced"
+  },
+  {
+    "pair": "block-01-S3",
+    "scenario": "S3",
+    "pipeline": "baseline",
+    "id": 49700706472,
+    "attempt": 2,
+    "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend â€” Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend â€” NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-01-S3/baseline"
+  },
+  {
+    "pair": "block-01-S4",
+    "scenario": "S4",
+    "pipeline": "baseline",
+    "id": 49700720404,
+    "attempt": 2,
+    "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend â€” NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend â€” Angular"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-01-S4/baseline"
+  },
+  {
+    "pair": "block-01-S4",
+    "scenario": "S4",
+    "pipeline": "advanced",
+    "id": 49700720342,
+    "attempt": 2,
+    "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend â€” NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend â€” Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "success",
+    "lighthouseCollection": "success",
+    "lighthouseAssertions": "success",
+    "canvasAssertion": "failure",
+    "aria": [
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16958630667,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk1ODYzMDY2Nw==",
+        "name": "rq3-playwright-49700720342-2",
+        "size_in_bytes": 290912,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16958630667",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16958630667/zip",
+        "expired": false,
+        "digest": "sha256:56720f1fde517c9e9c792a048c4b255b76745c0c92244327be69e7c51ffbf03e",
+        "created_at": "2026-12-16T03:06:20Z",
+        "updated_at": "2026-12-16T03:06:20Z",
+        "expires_at": "2027-03-16T02:59:13Z",
+        "workflow_run": {
+          "id": 49700720342,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s4",
+          "head_sha": "974138b7825c050dc382f991f7545e32e741bc63"
+        }
+      },
+      {
+        "id": 16957568346,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk1NzU2ODM0Ng==",
+        "name": "rq3-lighthouse-49700720342-2",
+        "size_in_bytes": 744072,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16957568346",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16957568346/zip",
+        "expired": false,
+        "digest": "sha256:f2f5e57bd05e85a5c48391417007c0759bee2034cb07789355a2ab9cda81e361",
+        "created_at": "2026-12-16T03:06:21Z",
+        "updated_at": "2026-12-16T03:06:21Z",
+        "expires_at": "2027-03-16T02:59:13Z",
+        "workflow_run": {
+          "id": 49700720342,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s4",
+          "head_sha": "974138b7825c050dc382f991f7545e32e741bc63"
+        }
+      }
+    ],
+    "raw": "raw/block-01-S4/advanced"
+  },
+  {
+    "pair": "block-02-S1",
+    "scenario": "S1",
+    "pipeline": "baseline",
+    "id": 49700679366,
+    "attempt": 3,
+    "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend â€” Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend â€” NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-02-S1/baseline"
+  },
+  {
+    "pair": "block-02-S1",
+    "scenario": "S1",
+    "pipeline": "advanced",
+    "id": 49700679365,
+    "attempt": 3,
+    "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend â€” Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend â€” NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-02-S1/advanced"
+  },
+  {
+    "pair": "block-02-S2",
+    "scenario": "S2",
+    "pipeline": "advanced",
+    "id": 49700691111,
+    "attempt": 3,
+    "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend â€” NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend â€” Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "failure",
+    "lighthouseCollection": "skipped",
+    "lighthouseAssertions": "skipped",
+    "canvasAssertion": "skipped",
+    "artifacts": [
+      {
+        "id": 16958911159,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk1ODkxMTE1OQ==",
+        "name": "rq3-playwright-49700691111-3",
+        "size_in_bytes": 2261007,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16958911159",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16958911159/zip",
+        "expired": false,
+        "digest": "sha256:c770f59e548dd1a2974a0ddc691aba0eb4b067da224156dd709c0e9dab7c8d57",
+        "created_at": "2026-12-16T03:16:03Z",
+        "updated_at": "2026-12-16T03:16:03Z",
+        "expires_at": "2027-03-16T03:10:50Z",
+        "workflow_run": {
+          "id": 49700691111,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s2",
+          "head_sha": "96e6e1f86f6d4cf927374400cd0449add8f596c7"
+        }
+      }
+    ],
+    "raw": "raw/block-02-S2/advanced"
+  },
+  {
+    "pair": "block-02-S2",
+    "scenario": "S2",
+    "pipeline": "baseline",
+    "id": 49700691132,
+    "attempt": 3,
+    "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend â€” NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend â€” Angular"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-02-S2/baseline"
+  },
+  {
+    "pair": "block-02-S3",
+    "scenario": "S3",
+    "pipeline": "baseline",
+    "id": 49700706472,
+    "attempt": 3,
+    "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend â€” Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend â€” NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-02-S3/baseline"
+  },
+  {
+    "pair": "block-02-S3",
+    "scenario": "S3",
+    "pipeline": "advanced",
+    "id": 49700706225,
+    "attempt": 3,
+    "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend â€” Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend â€” NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "success",
+    "lighthouseCollection": "success",
+    "lighthouseAssertions": "success",
+    "canvasAssertion": "success",
+    "aria": [
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16959526602,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk1OTUyNjYwMg==",
+        "name": "rq3-lighthouse-49700706225-3",
+        "size_in_bytes": 780689,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16959526602",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16959526602/zip",
+        "expired": false,
+        "digest": "sha256:aeaf29b52ea7d29b72cbb9a0c8c7d9fc98302055ccbf60d679d3cca0eee1c62b",
+        "created_at": "2026-12-16T03:27:47Z",
+        "updated_at": "2026-12-16T03:27:47Z",
+        "expires_at": "2027-03-16T03:21:02Z",
+        "workflow_run": {
+          "id": 49700706225,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s3",
+          "head_sha": "a09b9c416a3713739e463a8ca783373158cb78d2"
+        }
+      },
+      {
+        "id": 16958508776,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk1ODUwODc3Ng==",
+        "name": "rq3-playwright-49700706225-3",
+        "size_in_bytes": 290830,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16958508776",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16958508776/zip",
+        "expired": false,
+        "digest": "sha256:b4d5f000842c21fd3080d68e5e33a62992e19704fba0c8371d64cac8edc64245",
+        "created_at": "2026-12-16T03:27:45Z",
+        "updated_at": "2026-12-16T03:27:45Z",
+        "expires_at": "2027-03-16T03:21:02Z",
+        "workflow_run": {
+          "id": 49700706225,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s3",
+          "head_sha": "a09b9c416a3713739e463a8ca783373158cb78d2"
+        }
+      }
+    ],
+    "raw": "raw/block-02-S3/advanced"
+  },
+  {
+    "pair": "block-02-S4",
+    "scenario": "S4",
+    "pipeline": "advanced",
+    "id": 49700720342,
+    "attempt": 3,
+    "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend â€” NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend â€” Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "success",
+    "lighthouseCollection": "success",
+    "lighthouseAssertions": "success",
+    "canvasAssertion": "failure",
+    "aria": [
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16960495210,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2MDQ5NTIxMA==",
+        "name": "rq3-playwright-49700720342-3",
+        "size_in_bytes": 290871,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16960495210",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16960495210/zip",
+        "expired": false,
+        "digest": "sha256:0b5462a12f19df8f02488824dfaf3cba31095a139719aa668b733dbea165bf70",
+        "created_at": "2026-12-16T03:34:49Z",
+        "updated_at": "2026-12-16T03:34:49Z",
+        "expires_at": "2027-03-16T03:28:24Z",
+        "workflow_run": {
+          "id": 49700720342,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s4",
+          "head_sha": "974138b7825c050dc382f991f7545e32e741bc63"
+        }
+      },
+      {
+        "id": 16960325772,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2MDMyNTc3Mg==",
+        "name": "rq3-lighthouse-49700720342-3",
+        "size_in_bytes": 702961,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16960325772",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16960325772/zip",
+        "expired": false,
+        "digest": "sha256:8b2948e1e25b2de236d7025b311430c6b216a7851c3211f9e841be84531695b4",
+        "created_at": "2026-12-16T03:34:51Z",
+        "updated_at": "2026-12-16T03:34:51Z",
+        "expires_at": "2027-03-16T03:28:24Z",
+        "workflow_run": {
+          "id": 49700720342,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s4",
+          "head_sha": "974138b7825c050dc382f991f7545e32e741bc63"
+        }
+      }
+    ],
+    "raw": "raw/block-02-S4/advanced"
+  },
+  {
+    "pair": "block-02-S4",
+    "scenario": "S4",
+    "pipeline": "baseline",
+    "id": 49700720404,
+    "attempt": 3,
+    "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend â€” Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend â€” NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-02-S4/baseline"
+  },
+  {
+    "pair": "block-02-S0",
+    "scenario": "S0",
+    "pipeline": "advanced",
+    "id": 49700508337,
+    "attempt": 3,
+    "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend â€” Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend â€” NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "skipped",
+    "lighthouseCollection": "skipped",
+    "lighthouseAssertions": "skipped",
+    "canvasAssertion": "skipped",
+    "artifacts": [
+      {
+        "id": 16958958220,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk1ODk1ODIyMA==",
+        "name": "rq3-playwright-49700508337-3",
+        "size_in_bytes": 189,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16958958220",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16958958220/zip",
+        "expired": false,
+        "digest": "sha256:e8bf679c91a368453a9f0489c08254d9af5a9d69f9384074e94a20b81b309393",
+        "created_at": "2026-12-16T03:39:19Z",
+        "updated_at": "2026-12-16T03:39:19Z",
+        "expires_at": "2027-03-16T03:36:54Z",
+        "workflow_run": {
+          "id": 49700508337,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s0",
+          "head_sha": "69fe943daad7c8c7a5f7e93cc5ee2b072016fea3"
+        }
+      }
+    ],
+    "raw": "raw/block-02-S0/advanced"
+  },
+  {
+    "pair": "block-02-S0",
+    "scenario": "S0",
+    "pipeline": "baseline",
+    "id": 49700508262,
+    "attempt": 3,
+    "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-02-S0/baseline"
+  },
+  {
+    "pair": "block-02-S0-replacement-1",
+    "scenario": "S0",
+    "pipeline": "advanced",
+    "id": 49700508337,
+    "attempt": 4,
+    "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "success",
+    "lighthouseCollection": "success",
+    "lighthouseAssertions": "success",
+    "canvasAssertion": "success",
+    "aria": [
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16959373694,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk1OTM3MzY5NA==",
+        "name": "rq3-playwright-49700508337-4",
+        "size_in_bytes": 290856,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16959373694",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16959373694/zip",
+        "expired": false,
+        "digest": "sha256:38d201de49ea6560e7839c14be6e3c2fdb6aa731d43dca0737d7741004b25689",
+        "created_at": "2026-12-16T03:49:15Z",
+        "updated_at": "2026-12-16T03:49:15Z",
+        "expires_at": "2027-03-16T03:42:56Z",
+        "workflow_run": {
+          "id": 49700508337,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s0",
+          "head_sha": "69fe943daad7c8c7a5f7e93cc5ee2b072016fea3"
+        }
+      },
+      {
+        "id": 16959029360,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk1OTAyOTM2MA==",
+        "name": "rq3-lighthouse-49700508337-4",
+        "size_in_bytes": 757245,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16959029360",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16959029360/zip",
+        "expired": false,
+        "digest": "sha256:282db36b4f210b50e87a599a77c74c2a23ab4f6ea591063ccc403ef04cb3ec72",
+        "created_at": "2026-12-16T03:49:17Z",
+        "updated_at": "2026-12-16T03:49:17Z",
+        "expires_at": "2027-03-16T03:42:56Z",
+        "workflow_run": {
+          "id": 49700508337,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s0",
+          "head_sha": "69fe943daad7c8c7a5f7e93cc5ee2b072016fea3"
+        }
+      }
+    ],
+    "raw": "raw/block-02-S0-replacement-1/advanced"
+  },
+  {
+    "pair": "block-02-S0-replacement-1",
+    "scenario": "S0",
+    "pipeline": "baseline",
+    "id": 49700508262,
+    "attempt": 4,
+    "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-02-S0-replacement-1/baseline"
+  },
+  {
+    "pair": "block-03-S2",
+    "scenario": "S2",
+    "pipeline": "baseline",
+    "id": 49700691132,
+    "attempt": 4,
+    "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-03-S2/baseline"
+  },
+  {
+    "pair": "block-03-S2",
+    "scenario": "S2",
+    "pipeline": "advanced",
+    "id": 49700691111,
+    "attempt": 4,
+    "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "failure",
+    "lighthouseCollection": "skipped",
+    "lighthouseAssertions": "skipped",
+    "canvasAssertion": "skipped",
+    "artifacts": [
+      {
+        "id": 16961470062,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2MTQ3MDA2Mg==",
+        "name": "rq3-playwright-49700691111-4",
+        "size_in_bytes": 2203153,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16961470062",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16961470062/zip",
+        "expired": false,
+        "digest": "sha256:62e867f8f7e933f10fe3e139b34492e86a1a60a329f6047822fa7d13174e3f5a",
+        "created_at": "2026-12-16T03:58:01Z",
+        "updated_at": "2026-12-16T03:58:01Z",
+        "expires_at": "2027-03-16T03:53:22Z",
+        "workflow_run": {
+          "id": 49700691111,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s2",
+          "head_sha": "96e6e1f86f6d4cf927374400cd0449add8f596c7"
+        }
+      }
+    ],
+    "raw": "raw/block-03-S2/advanced"
+  },
+  {
+    "pair": "block-03-S3",
+    "scenario": "S3",
+    "pipeline": "advanced",
+    "id": 49700706225,
+    "attempt": 4,
+    "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "skipped",
+    "lighthouseCollection": "skipped",
+    "lighthouseAssertions": "skipped",
+    "canvasAssertion": "skipped",
+    "artifacts": [
+      {
+        "id": 16961003646,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2MTAwMzY0Ng==",
+        "name": "rq3-playwright-49700706225-4",
+        "size_in_bytes": 189,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16961003646",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16961003646/zip",
+        "expired": false,
+        "digest": "sha256:b87d63f8dc7130b0ad24e8dc1bd982f1754c59966c724247ae1895f6a8df598f",
+        "created_at": "2026-12-16T04:00:31Z",
+        "updated_at": "2026-12-16T04:00:31Z",
+        "expires_at": "2027-03-16T03:58:22Z",
+        "workflow_run": {
+          "id": 49700706225,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s3",
+          "head_sha": "a09b9c416a3713739e463a8ca783373158cb78d2"
+        }
+      }
+    ],
+    "raw": "raw/block-03-S3/advanced"
+  },
+  {
+    "pair": "block-03-S3",
+    "scenario": "S3",
+    "pipeline": "baseline",
+    "id": 49700706472,
+    "attempt": 4,
+    "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-03-S3/baseline"
+  },
+  {
+    "pair": "block-03-S4",
+    "scenario": "S4",
+    "pipeline": "baseline",
+    "id": 49700720404,
+    "attempt": 4,
+    "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-03-S4/baseline"
+  },
+  {
+    "pair": "block-03-S4",
+    "scenario": "S4",
+    "pipeline": "advanced",
+    "id": 49700720342,
+    "attempt": 4,
+    "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "success",
+    "lighthouseCollection": "success",
+    "lighthouseAssertions": "success",
+    "canvasAssertion": "failure",
+    "aria": [
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16962705520,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2MjcwNTUyMA==",
+        "name": "rq3-lighthouse-49700720342-4",
+        "size_in_bytes": 734913,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16962705520",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16962705520/zip",
+        "expired": false,
+        "digest": "sha256:90c326b0b5f9671e7c45892598c17e4f8f33ea7182d57a65eb51d1cff9c5d128",
+        "created_at": "2026-12-16T04:11:37Z",
+        "updated_at": "2026-12-16T04:11:37Z",
+        "expires_at": "2027-03-16T04:04:59Z",
+        "workflow_run": {
+          "id": 49700720342,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s4",
+          "head_sha": "974138b7825c050dc382f991f7545e32e741bc63"
+        }
+      },
+      {
+        "id": 16962037433,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2MjAzNzQzMw==",
+        "name": "rq3-playwright-49700720342-4",
+        "size_in_bytes": 290786,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16962037433",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16962037433/zip",
+        "expired": false,
+        "digest": "sha256:f1c36527f251c7d96f4f3644bdd0c4b17a9ef9442cff57ed002c26d2bf01683e",
+        "created_at": "2026-12-16T04:11:36Z",
+        "updated_at": "2026-12-16T04:11:36Z",
+        "expires_at": "2027-03-16T04:04:59Z",
+        "workflow_run": {
+          "id": 49700720342,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s4",
+          "head_sha": "974138b7825c050dc382f991f7545e32e741bc63"
+        }
+      }
+    ],
+    "raw": "raw/block-03-S4/advanced"
+  },
+  {
+    "pair": "block-03-S0",
+    "scenario": "S0",
+    "pipeline": "baseline",
+    "id": 49700508262,
+    "attempt": 5,
+    "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-03-S0/baseline"
+  },
+  {
+    "pair": "block-03-S0",
+    "scenario": "S0",
+    "pipeline": "advanced",
+    "id": 49700508337,
+    "attempt": 5,
+    "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "success",
+    "lighthouseCollection": "success",
+    "lighthouseAssertions": "success",
+    "canvasAssertion": "success",
+    "aria": [
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16962137043,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2MjEzNzA0Mw==",
+        "name": "rq3-lighthouse-49700508337-5",
+        "size_in_bytes": 775559,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16962137043",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16962137043/zip",
+        "expired": false,
+        "digest": "sha256:1f86c5afc7234f79045ca7b7fcf4f004fc743f5937121ea5cff65d17e3002406",
+        "created_at": "2026-12-16T04:20:02Z",
+        "updated_at": "2026-12-16T04:20:02Z",
+        "expires_at": "2027-03-16T04:13:32Z",
+        "workflow_run": {
+          "id": 49700508337,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s0",
+          "head_sha": "69fe943daad7c8c7a5f7e93cc5ee2b072016fea3"
+        }
+      },
+      {
+        "id": 16961747591,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2MTc0NzU5MQ==",
+        "name": "rq3-playwright-49700508337-5",
+        "size_in_bytes": 290797,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16961747591",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16961747591/zip",
+        "expired": false,
+        "digest": "sha256:b2bd9b475b3cfe04ccf3384ff530f76e4ec1e8a336f11b513b67917df0d353a0",
+        "created_at": "2026-12-16T04:20:01Z",
+        "updated_at": "2026-12-16T04:20:01Z",
+        "expires_at": "2027-03-16T04:13:32Z",
+        "workflow_run": {
+          "id": 49700508337,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s0",
+          "head_sha": "69fe943daad7c8c7a5f7e93cc5ee2b072016fea3"
+        }
+      }
+    ],
+    "raw": "raw/block-03-S0/advanced"
+  },
+  {
+    "pair": "block-03-S1",
+    "scenario": "S1",
+    "pipeline": "advanced",
+    "id": 49700679365,
+    "attempt": 4,
+    "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-03-S1/advanced"
+  },
+  {
+    "pair": "block-03-S1",
+    "scenario": "S1",
+    "pipeline": "baseline",
+    "id": 49700679366,
+    "attempt": 4,
+    "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-03-S1/baseline"
+  },
+  {
+    "pair": "block-03-S3-replacement-1",
+    "scenario": "S3",
+    "pipeline": "advanced",
+    "id": 49700706225,
+    "attempt": 5,
+    "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "success",
+    "lighthouseCollection": "success",
+    "lighthouseAssertions": "success",
+    "canvasAssertion": "success",
+    "aria": [
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16963245970,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2MzI0NTk3MA==",
+        "name": "rq3-lighthouse-49700706225-5",
+        "size_in_bytes": 793093,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16963245970",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16963245970/zip",
+        "expired": false,
+        "digest": "sha256:b9a561fd546870ace7516682fd7c1b2a485b896161b924ee78f31e380bfee733",
+        "created_at": "2026-12-16T04:30:53Z",
+        "updated_at": "2026-12-16T04:30:53Z",
+        "expires_at": "2027-03-16T04:24:39Z",
+        "workflow_run": {
+          "id": 49700706225,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s3",
+          "head_sha": "a09b9c416a3713739e463a8ca783373158cb78d2"
+        }
+      },
+      {
+        "id": 16963240936,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2MzI0MDkzNg==",
+        "name": "rq3-playwright-49700706225-5",
+        "size_in_bytes": 291157,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16963240936",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16963240936/zip",
+        "expired": false,
+        "digest": "sha256:b998bc6a33451e2cf1a3716b8c5a52e4496abc0ccca09fa9b2bae6fbc4b4bba2",
+        "created_at": "2026-12-16T04:30:51Z",
+        "updated_at": "2026-12-16T04:30:51Z",
+        "expires_at": "2027-03-16T04:24:39Z",
+        "workflow_run": {
+          "id": 49700706225,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s3",
+          "head_sha": "a09b9c416a3713739e463a8ca783373158cb78d2"
+        }
+      }
+    ],
+    "raw": "raw/block-03-S3-replacement-1/advanced"
+  },
+  {
+    "pair": "block-03-S3-replacement-1",
+    "scenario": "S3",
+    "pipeline": "baseline",
+    "id": 49700706472,
+    "attempt": 5,
+    "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-03-S3-replacement-1/baseline"
+  },
+  {
+    "pair": "block-04-S3",
+    "scenario": "S3",
+    "pipeline": "baseline",
+    "id": 49700706472,
+    "attempt": 6,
+    "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-04-S3/baseline"
+  },
+  {
+    "pair": "block-04-S3",
+    "scenario": "S3",
+    "pipeline": "advanced",
+    "id": 49700706225,
+    "attempt": 6,
+    "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "success",
+    "lighthouseCollection": "success",
+    "lighthouseAssertions": "success",
+    "canvasAssertion": "success",
+    "aria": [
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16963216417,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2MzIxNjQxNw==",
+        "name": "rq3-lighthouse-49700706225-6",
+        "size_in_bytes": 787065,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16963216417",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16963216417/zip",
+        "expired": false,
+        "digest": "sha256:970be418738be4d16b9bb37e6854d69aefec004391688320b4a2e312d5e5385d",
+        "created_at": "2026-12-16T04:42:18Z",
+        "updated_at": "2026-12-16T04:42:18Z",
+        "expires_at": "2027-03-16T04:35:45Z",
+        "workflow_run": {
+          "id": 49700706225,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s3",
+          "head_sha": "a09b9c416a3713739e463a8ca783373158cb78d2"
+        }
+      },
+      {
+        "id": 16962908583,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2MjkwODU4Mw==",
+        "name": "rq3-playwright-49700706225-6",
+        "size_in_bytes": 290914,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16962908583",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16962908583/zip",
+        "expired": false,
+        "digest": "sha256:ab57c288a61cf0d60020cc8da46cf2a64a85c2b0a494d29596aa24d720674f22",
+        "created_at": "2026-12-16T04:42:17Z",
+        "updated_at": "2026-12-16T04:42:17Z",
+        "expires_at": "2027-03-16T04:35:45Z",
+        "workflow_run": {
+          "id": 49700706225,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s3",
+          "head_sha": "a09b9c416a3713739e463a8ca783373158cb78d2"
+        }
+      }
+    ],
+    "raw": "raw/block-04-S3/advanced"
+  },
+  {
+    "pair": "block-04-S4",
+    "scenario": "S4",
+    "pipeline": "advanced",
+    "id": 49700720342,
+    "attempt": 5,
+    "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "success",
+    "lighthouseCollection": "success",
+    "lighthouseAssertions": "success",
+    "canvasAssertion": "failure",
+    "aria": [
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16963902822,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2MzkwMjgyMg==",
+        "name": "rq3-lighthouse-49700720342-5",
+        "size_in_bytes": 725526,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16963902822",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16963902822/zip",
+        "expired": false,
+        "digest": "sha256:9b30688d315fe47c7cd00530dd42ac39bbde24a827ecb1b7b631f9a6a81b8d81",
+        "created_at": "2026-12-16T04:50:05Z",
+        "updated_at": "2026-12-16T04:50:05Z",
+        "expires_at": "2027-03-16T04:42:49Z",
+        "workflow_run": {
+          "id": 49700720342,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s4",
+          "head_sha": "974138b7825c050dc382f991f7545e32e741bc63"
+        }
+      },
+      {
+        "id": 16963423457,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2MzQyMzQ1Nw==",
+        "name": "rq3-playwright-49700720342-5",
+        "size_in_bytes": 291026,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16963423457",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16963423457/zip",
+        "expired": false,
+        "digest": "sha256:e251829828cad7bd33841fa2c6948a1db12bc3c5766078b0e522029ee28d3378",
+        "created_at": "2026-12-16T04:50:04Z",
+        "updated_at": "2026-12-16T04:50:04Z",
+        "expires_at": "2027-03-16T04:42:49Z",
+        "workflow_run": {
+          "id": 49700720342,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s4",
+          "head_sha": "974138b7825c050dc382f991f7545e32e741bc63"
+        }
+      }
+    ],
+    "raw": "raw/block-04-S4/advanced"
+  },
+  {
+    "pair": "block-04-S4",
+    "scenario": "S4",
+    "pipeline": "baseline",
+    "id": 49700720404,
+    "attempt": 5,
+    "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-04-S4/baseline"
+  },
+  {
+    "pair": "block-04-S0",
+    "scenario": "S0",
+    "pipeline": "advanced",
+    "id": 49700508337,
+    "attempt": 6,
+    "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "success",
+    "lighthouseCollection": "success",
+    "lighthouseAssertions": "success",
+    "canvasAssertion": "success",
+    "aria": [
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16964048175,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2NDA0ODE3NQ==",
+        "name": "rq3-lighthouse-49700508337-6",
+        "size_in_bytes": 782323,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16964048175",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16964048175/zip",
+        "expired": false,
+        "digest": "sha256:1e76b0a6cad56249db3a7f8bfd75227f6108a5b18f0bceab50ba3080734169e5",
+        "created_at": "2026-12-16T04:58:57Z",
+        "updated_at": "2026-12-16T04:58:57Z",
+        "expires_at": "2027-03-16T04:52:22Z",
+        "workflow_run": {
+          "id": 49700508337,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s0",
+          "head_sha": "69fe943daad7c8c7a5f7e93cc5ee2b072016fea3"
+        }
+      },
+      {
+        "id": 16963708668,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2MzcwODY2OA==",
+        "name": "rq3-playwright-49700508337-6",
+        "size_in_bytes": 290803,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16963708668",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16963708668/zip",
+        "expired": false,
+        "digest": "sha256:3f22b525302dd136021972bfd3efcab26f0083cf8f756553aca4786174c3ac5d",
+        "created_at": "2026-12-16T04:58:56Z",
+        "updated_at": "2026-12-16T04:58:56Z",
+        "expires_at": "2027-03-16T04:52:22Z",
+        "workflow_run": {
+          "id": 49700508337,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s0",
+          "head_sha": "69fe943daad7c8c7a5f7e93cc5ee2b072016fea3"
+        }
+      }
+    ],
+    "raw": "raw/block-04-S0/advanced"
+  },
+  {
+    "pair": "block-04-S0",
+    "scenario": "S0",
+    "pipeline": "baseline",
+    "id": 49700508262,
+    "attempt": 6,
+    "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-04-S0/baseline"
+  },
+  {
+    "pair": "block-04-S1",
+    "scenario": "S1",
+    "pipeline": "baseline",
+    "id": 49700679366,
+    "attempt": 5,
+    "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-04-S1/baseline"
+  },
+  {
+    "pair": "block-04-S1",
+    "scenario": "S1",
+    "pipeline": "advanced",
+    "id": 49700679365,
+    "attempt": 5,
+    "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-04-S1/advanced"
+  },
+  {
+    "pair": "block-04-S2",
+    "scenario": "S2",
+    "pipeline": "advanced",
+    "id": 49700691111,
+    "attempt": 5,
+    "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "failure",
+    "lighthouseCollection": "skipped",
+    "lighthouseAssertions": "skipped",
+    "canvasAssertion": "skipped",
+    "artifacts": [
+      {
+        "id": 16964568052,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2NDU2ODA1Mg==",
+        "name": "rq3-playwright-49700691111-5",
+        "size_in_bytes": 1922019,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16964568052",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16964568052/zip",
+        "expired": false,
+        "digest": "sha256:f5ef4f6251b92f0f8e62d25a7d68a2e4702911be1651cdd412ce429f6b051db1",
+        "created_at": "2026-12-16T05:10:35Z",
+        "updated_at": "2026-12-16T05:10:35Z",
+        "expires_at": "2027-03-16T05:05:26Z",
+        "workflow_run": {
+          "id": 49700691111,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s2",
+          "head_sha": "96e6e1f86f6d4cf927374400cd0449add8f596c7"
+        }
+      }
+    ],
+    "raw": "raw/block-04-S2/advanced"
+  },
+  {
+    "pair": "block-04-S2",
+    "scenario": "S2",
+    "pipeline": "baseline",
+    "id": 49700691132,
+    "attempt": 5,
+    "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-04-S2/baseline"
+  },
+  {
+    "pair": "block-05-S4",
+    "scenario": "S4",
+    "pipeline": "baseline",
+    "id": 49700720404,
+    "attempt": 6,
+    "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-05-S4/baseline"
+  },
+  {
+    "pair": "block-05-S4",
+    "scenario": "S4",
+    "pipeline": "advanced",
+    "id": 49700720342,
+    "attempt": 6,
+    "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "success",
+    "lighthouseCollection": "success",
+    "lighthouseAssertions": "success",
+    "canvasAssertion": "failure",
+    "aria": [
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16965554693,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2NTU1NDY5Mw==",
+        "name": "rq3-playwright-49700720342-6",
+        "size_in_bytes": 290825,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16965554693",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16965554693/zip",
+        "expired": false,
+        "digest": "sha256:409750923e40a485b7f83e11cbef7f47855564c7c5f6258f0c3227ff18d89e13",
+        "created_at": "2026-12-16T05:21:44Z",
+        "updated_at": "2026-12-16T05:21:44Z",
+        "expires_at": "2027-03-16T05:15:07Z",
+        "workflow_run": {
+          "id": 49700720342,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s4",
+          "head_sha": "974138b7825c050dc382f991f7545e32e741bc63"
+        }
+      },
+      {
+        "id": 16965348656,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2NTM0ODY1Ng==",
+        "name": "rq3-lighthouse-49700720342-6",
+        "size_in_bytes": 733214,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16965348656",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16965348656/zip",
+        "expired": false,
+        "digest": "sha256:70a8c06c8349a912f27fae2336ce6b698ba6881a39f096028075aa6ffa88d5a5",
+        "created_at": "2026-12-16T05:21:45Z",
+        "updated_at": "2026-12-16T05:21:45Z",
+        "expires_at": "2027-03-16T05:15:07Z",
+        "workflow_run": {
+          "id": 49700720342,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s4",
+          "head_sha": "974138b7825c050dc382f991f7545e32e741bc63"
+        }
+      }
+    ],
+    "raw": "raw/block-05-S4/advanced"
+  },
+  {
+    "pair": "block-05-S0",
+    "scenario": "S0",
+    "pipeline": "baseline",
+    "id": 49700508262,
+    "attempt": 7,
+    "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-05-S0/baseline"
+  },
+  {
+    "pair": "block-05-S0",
+    "scenario": "S0",
+    "pipeline": "advanced",
+    "id": 49700508337,
+    "attempt": 7,
+    "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "success",
+    "lighthouseCollection": "success",
+    "lighthouseAssertions": "success",
+    "canvasAssertion": "success",
+    "aria": [
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16966675861,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2NjY3NTg2MQ==",
+        "name": "rq3-lighthouse-49700508337-7",
+        "size_in_bytes": 775666,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16966675861",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16966675861/zip",
+        "expired": false,
+        "digest": "sha256:4f5d2d069035563367dbe8702551bb9557c0aab81ea66762083dd0b99b3b241a",
+        "created_at": "2026-12-16T05:29:46Z",
+        "updated_at": "2026-12-16T05:29:46Z",
+        "expires_at": "2027-03-16T05:24:01Z",
+        "workflow_run": {
+          "id": 49700508337,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s0",
+          "head_sha": "69fe943daad7c8c7a5f7e93cc5ee2b072016fea3"
+        }
+      },
+      {
+        "id": 16965498004,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2NTQ5ODAwNA==",
+        "name": "rq3-playwright-49700508337-7",
+        "size_in_bytes": 291032,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16965498004",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16965498004/zip",
+        "expired": false,
+        "digest": "sha256:f8d5a563beb8d309c12291417a8c40c04b86b1e645d0d57c6c320c62f1ced981",
+        "created_at": "2026-12-16T05:29:45Z",
+        "updated_at": "2026-12-16T05:29:45Z",
+        "expires_at": "2027-03-16T05:24:01Z",
+        "workflow_run": {
+          "id": 49700508337,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s0",
+          "head_sha": "69fe943daad7c8c7a5f7e93cc5ee2b072016fea3"
+        }
+      }
+    ],
+    "raw": "raw/block-05-S0/advanced"
+  },
+  {
+    "pair": "block-05-S1",
+    "scenario": "S1",
+    "pipeline": "advanced",
+    "id": 49700679365,
+    "attempt": 6,
+    "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-05-S1/advanced"
+  },
+  {
+    "pair": "block-05-S1",
+    "scenario": "S1",
+    "pipeline": "baseline",
+    "id": 49700679366,
+    "attempt": 6,
+    "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-05-S1/baseline"
+  },
+  {
+    "pair": "block-05-S2",
+    "scenario": "S2",
+    "pipeline": "baseline",
+    "id": 49700691132,
+    "attempt": 6,
+    "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-05-S2/baseline"
+  },
+  {
+    "pair": "block-05-S2",
+    "scenario": "S2",
+    "pipeline": "advanced",
+    "id": 49700691111,
+    "attempt": 6,
+    "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "failure",
+    "lighthouseCollection": "skipped",
+    "lighthouseAssertions": "skipped",
+    "canvasAssertion": "skipped",
+    "artifacts": [
+      {
+        "id": 16967212220,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2NzIxMjIyMA==",
+        "name": "rq3-playwright-49700691111-6",
+        "size_in_bytes": 2050192,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16967212220",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16967212220/zip",
+        "expired": false,
+        "digest": "sha256:7ec8494ed6b8d6d68f3490ab5bc41fb9b82ebdc48faf535a324da278d44917cb",
+        "created_at": "2026-12-16T05:42:09Z",
+        "updated_at": "2026-12-16T05:42:09Z",
+        "expires_at": "2027-03-16T05:37:01Z",
+        "workflow_run": {
+          "id": 49700691111,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s2",
+          "head_sha": "96e6e1f86f6d4cf927374400cd0449add8f596c7"
+        }
+      }
+    ],
+    "raw": "raw/block-05-S2/advanced"
+  },
+  {
+    "pair": "block-05-S3",
+    "scenario": "S3",
+    "pipeline": "advanced",
+    "id": 49700706225,
+    "attempt": 7,
+    "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "success",
+    "lighthouseCollection": "success",
+    "lighthouseAssertions": "success",
+    "canvasAssertion": "success",
+    "aria": [
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16966798070,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2Njc5ODA3MA==",
+        "name": "rq3-lighthouse-49700706225-7",
+        "size_in_bytes": 793312,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16966798070",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16966798070/zip",
+        "expired": false,
+        "digest": "sha256:8fb1e530c81893cbd9c3866ae219ba50ef57bd09996078f6f2df1c6726d2d5b7",
+        "created_at": "2026-12-16T05:48:53Z",
+        "updated_at": "2026-12-16T05:48:53Z",
+        "expires_at": "2027-03-16T05:42:42Z",
+        "workflow_run": {
+          "id": 49700706225,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s3",
+          "head_sha": "a09b9c416a3713739e463a8ca783373158cb78d2"
+        }
+      },
+      {
+        "id": 16966074686,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2NjA3NDY4Ng==",
+        "name": "rq3-playwright-49700706225-7",
+        "size_in_bytes": 290881,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16966074686",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16966074686/zip",
+        "expired": false,
+        "digest": "sha256:abf0e9ca78c0e031fd5590486acae60b9e1f89802a072014257af874b3bd82d5",
+        "created_at": "2026-12-16T05:48:51Z",
+        "updated_at": "2026-12-16T05:48:51Z",
+        "expires_at": "2027-03-16T05:42:42Z",
+        "workflow_run": {
+          "id": 49700706225,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s3",
+          "head_sha": "a09b9c416a3713739e463a8ca783373158cb78d2"
+        }
+      }
+    ],
+    "raw": "raw/block-05-S3/advanced"
+  },
+  {
+    "pair": "block-05-S3",
+    "scenario": "S3",
+    "pipeline": "baseline",
+    "id": 49700706472,
+    "attempt": 7,
+    "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-05-S3/baseline"
+  },
+  {
+    "pair": "block-06-S0",
+    "scenario": "S0",
+    "pipeline": "advanced",
+    "id": 49700508337,
+    "attempt": 8,
+    "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "success",
+    "lighthouseCollection": "success",
+    "lighthouseAssertions": "success",
+    "canvasAssertion": "success",
+    "aria": [
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16967014111,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2NzAxNDExMQ==",
+        "name": "rq3-playwright-49700508337-8",
+        "size_in_bytes": 290919,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16967014111",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16967014111/zip",
+        "expired": false,
+        "digest": "sha256:5d5cebe71e5649d43813068b1bdbf4aed397e74c913b0278861b8f7e16f20513",
+        "created_at": "2026-12-16T05:58:45Z",
+        "updated_at": "2026-12-16T05:58:45Z",
+        "expires_at": "2027-03-16T05:51:36Z",
+        "workflow_run": {
+          "id": 49700508337,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s0",
+          "head_sha": "69fe943daad7c8c7a5f7e93cc5ee2b072016fea3"
+        }
+      },
+      {
+        "id": 16966579978,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2NjU3OTk3OA==",
+        "name": "rq3-lighthouse-49700508337-8",
+        "size_in_bytes": 784943,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16966579978",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16966579978/zip",
+        "expired": false,
+        "digest": "sha256:bfcada2755f8eeaab311f738ceab84dc6f2c97256a255e773942b5096f27b625",
+        "created_at": "2026-12-16T05:58:47Z",
+        "updated_at": "2026-12-16T05:58:47Z",
+        "expires_at": "2027-03-16T05:51:36Z",
+        "workflow_run": {
+          "id": 49700508337,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s0",
+          "head_sha": "69fe943daad7c8c7a5f7e93cc5ee2b072016fea3"
+        }
+      }
+    ],
+    "raw": "raw/block-06-S0/advanced"
+  },
+  {
+    "pair": "block-06-S0",
+    "scenario": "S0",
+    "pipeline": "baseline",
+    "id": 49700508262,
+    "attempt": 8,
+    "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-06-S0/baseline"
+  },
+  {
+    "pair": "block-06-S4",
+    "scenario": "S4",
+    "pipeline": "advanced",
+    "id": 49700720342,
+    "attempt": 7,
+    "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "success",
+    "lighthouseCollection": "success",
+    "lighthouseAssertions": "success",
+    "canvasAssertion": "failure",
+    "aria": [
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16969165540,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2OTE2NTU0MA==",
+        "name": "rq3-lighthouse-49700720342-7",
+        "size_in_bytes": 728550,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16969165540",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16969165540/zip",
+        "expired": false,
+        "digest": "sha256:56e97b4897358ba010650568123fc79ebedebd898948b4132da04d58d02858c2",
+        "created_at": "2026-12-16T06:07:48Z",
+        "updated_at": "2026-12-16T06:07:48Z",
+        "expires_at": "2027-03-16T06:01:35Z",
+        "workflow_run": {
+          "id": 49700720342,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s4",
+          "head_sha": "974138b7825c050dc382f991f7545e32e741bc63"
+        }
+      },
+      {
+        "id": 16968324503,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2ODMyNDUwMw==",
+        "name": "rq3-playwright-49700720342-7",
+        "size_in_bytes": 290973,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16968324503",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16968324503/zip",
+        "expired": false,
+        "digest": "sha256:3a6382921c2d8e05f0d3a4ec25dcc03e5c7b963e6e755f9c6e89448ac1620668",
+        "created_at": "2026-12-16T06:07:46Z",
+        "updated_at": "2026-12-16T06:07:46Z",
+        "expires_at": "2027-03-16T06:01:35Z",
+        "workflow_run": {
+          "id": 49700720342,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s4",
+          "head_sha": "974138b7825c050dc382f991f7545e32e741bc63"
+        }
+      }
+    ],
+    "raw": "raw/block-06-S4/advanced"
+  },
+  {
+    "pair": "block-06-S4",
+    "scenario": "S4",
+    "pipeline": "baseline",
+    "id": 49700720404,
+    "attempt": 7,
+    "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-06-S4/baseline"
+  },
+  {
+    "pair": "block-06-S3",
+    "scenario": "S3",
+    "pipeline": "baseline",
+    "id": 49700706472,
+    "attempt": 8,
+    "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-06-S3/baseline"
+  },
+  {
+    "pair": "block-06-S3",
+    "scenario": "S3",
+    "pipeline": "advanced",
+    "id": 49700706225,
+    "attempt": 8,
+    "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "success",
+    "lighthouseCollection": "success",
+    "lighthouseAssertions": "success",
+    "canvasAssertion": "success",
+    "aria": [
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      },
+      {
+        "score": 1,
+        "failingNodes": 0
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16969462906,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2OTQ2MjkwNg==",
+        "name": "rq3-playwright-49700706225-8",
+        "size_in_bytes": 290755,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16969462906",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16969462906/zip",
+        "expired": false,
+        "digest": "sha256:b7358325f80f02ac677e432e10835636878e65607c3623fe7647bb1f3ef205d4",
+        "created_at": "2026-12-16T06:19:33Z",
+        "updated_at": "2026-12-16T06:19:33Z",
+        "expires_at": "2027-03-16T06:13:08Z",
+        "workflow_run": {
+          "id": 49700706225,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s3",
+          "head_sha": "a09b9c416a3713739e463a8ca783373158cb78d2"
+        }
+      },
+      {
+        "id": 16969413171,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2OTQxMzE3MQ==",
+        "name": "rq3-lighthouse-49700706225-8",
+        "size_in_bytes": 779229,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16969413171",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16969413171/zip",
+        "expired": false,
+        "digest": "sha256:4be85edfe2e31b4290417f39ab73a3eee903bff4353fa8a1718673b5993dce8a",
+        "created_at": "2026-12-16T06:19:34Z",
+        "updated_at": "2026-12-16T06:19:34Z",
+        "expires_at": "2027-03-16T06:13:08Z",
+        "workflow_run": {
+          "id": 49700706225,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s3",
+          "head_sha": "a09b9c416a3713739e463a8ca783373158cb78d2"
+        }
+      }
+    ],
+    "raw": "raw/block-06-S3/advanced"
+  },
+  {
+    "pair": "block-06-S2",
+    "scenario": "S2",
+    "pipeline": "advanced",
+    "id": 49700691111,
+    "attempt": 7,
+    "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "image": "ubuntu-24.04",
+        "version": "20261129.29.1",
+        "job": "Playwright and Lighthouse CI"
+      }
+    ],
+    "playwright": "failure",
+    "lighthouseCollection": "skipped",
+    "lighthouseAssertions": "skipped",
+    "canvasAssertion": "skipped",
+    "artifacts": [
+      {
+        "id": 16969384633,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk2OTM4NDYzMw==",
+        "name": "rq3-playwright-49700691111-7",
+        "size_in_bytes": 2246486,
+        "url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16969384633",
+        "archive_download_url": "https://api.github.com/repos/LucasEspitia/ColMaps/actions/artifacts/16969384633/zip",
+        "expired": false,
+        "digest": "sha256:78db57e06d5a6ad9befdab5ba91d61b5e76ee8a4eae39bea3cca88d68970b975",
+        "created_at": "2026-12-16T06:24:57Z",
+        "updated_at": "2026-12-16T06:24:57Z",
+        "expires_at": "2027-03-16T06:19:55Z",
+        "workflow_run": {
+          "id": 49700691111,
+          "repository_id": 1337614122,
+          "head_repository_id": 1337614122,
+          "head_branch": "rq3/phase4c-official-s2",
+          "head_sha": "96e6e1f86f6d4cf927374400cd0449add8f596c7"
+        }
+      }
+    ],
+    "raw": "raw/block-06-S2/advanced"
+  },
+  {
+    "pair": "block-06-S2",
+    "scenario": "S2",
+    "pipeline": "baseline",
+    "id": 49700691132,
+    "attempt": 7,
+    "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-06-S2/baseline"
+  },
+  {
+    "pair": "block-06-S1",
+    "scenario": "S1",
+    "pipeline": "baseline",
+    "id": 49700679366,
+    "attempt": 7,
+    "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-06-S1/baseline"
+  },
+  {
+    "pair": "block-06-S1",
+    "scenario": "S1",
+    "pipeline": "advanced",
+    "id": 49700679365,
+    "attempt": 7,
+    "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+    "runners": [
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Frontend — Angular"
+      },
+      {
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "image": "ubuntu-26.04",
+        "version": "20261129.15.1",
+        "job": "Backend — NestJS"
+      }
+    ],
+    "artifacts": [],
+    "raw": "raw/block-06-S1/advanced"
+  }
+]

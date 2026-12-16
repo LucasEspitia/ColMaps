@@ -1,0 +1,37 @@
+[
+    {
+        "scenario":  "S0",
+        "url":  "https://github.com/LucasEspitia/ColMaps/pull/7",
+        "branch":  "rq3/phase4c-official-s0",
+        "pr":  7,
+        "sha":  "69fe943daad7c8c7a5f7e93cc5ee2b072016fea3"
+    },
+    {
+        "scenario":  "S1",
+        "url":  "https://github.com/LucasEspitia/ColMaps/pull/8",
+        "branch":  "rq3/phase4c-official-s1",
+        "pr":  8,
+        "sha":  "4f67f4a44abe04d31b82bcbe0c69c3c3ded63a17"
+    },
+    {
+        "scenario":  "S2",
+        "url":  "https://github.com/LucasEspitia/ColMaps/pull/9",
+        "branch":  "rq3/phase4c-official-s2",
+        "pr":  9,
+        "sha":  "96e6e1f86f6d4cf927374400cd0449add8f596c7"
+    },
+    {
+        "scenario":  "S3",
+        "url":  "https://github.com/LucasEspitia/ColMaps/pull/10",
+        "branch":  "rq3/phase4c-official-s3",
+        "pr":  10,
+        "sha":  "a09b9c416a3713739e463a8ca783373158cb78d2"
+    },
+    {
+        "scenario":  "S4",
+        "url":  "https://github.com/LucasEspitia/ColMaps/pull/11",
+        "branch":  "rq3/phase4c-official-s4",
+        "pr":  11,
+        "sha":  "974138b7825c050dc382f991f7545e32e741bc63"
+    }
+]

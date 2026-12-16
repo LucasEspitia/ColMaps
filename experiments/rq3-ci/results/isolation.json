@@ -1,0 +1,48 @@
+{
+    "main":  "85cbb1bce71f99f888fc7da2022e142ee031f7ad",
+    "featureDraft":  true,
+    "featureMerged":  false,
+    "scenarios":  [
+                      {
+                          "merged":  false,
+                          "sha":  "69fe943daad7c8c7a5f7e93cc5ee2b072016fea3",
+                          "deploymentCount":  0,
+                          "pr":  7,
+                          "scenario":  "S0",
+                          "draft":  true
+                      },
+                      {
+                          "merged":  false,
+                          "sha":  "4f67f4a44abe04d31b82bcbe0c69c3c3ded63a17",
+                          "deploymentCount":  0,
+                          "pr":  8,
+                          "scenario":  "S1",
+                          "draft":  true
+                      },
+                      {
+                          "merged":  false,
+                          "sha":  "96e6e1f86f6d4cf927374400cd0449add8f596c7",
+                          "deploymentCount":  0,
+                          "pr":  9,
+                          "scenario":  "S2",
+                          "draft":  true
+                      },
+                      {
+                          "merged":  false,
+                          "sha":  "a09b9c416a3713739e463a8ca783373158cb78d2",
+                          "deploymentCount":  0,
+                          "pr":  10,
+                          "scenario":  "S3",
+                          "draft":  true
+                      },
+                      {
+                          "merged":  false,
+                          "sha":  "974138b7825c050dc382f991f7545e32e741bc63",
+                          "deploymentCount":  0,
+                          "pr":  11,
+                          "scenario":  "S4",
+                          "draft":  true
+                      }
+                  ],
+    "feature":  "69fe943daad7c8c7a5f7e93cc5ee2b072016fea3"
+}

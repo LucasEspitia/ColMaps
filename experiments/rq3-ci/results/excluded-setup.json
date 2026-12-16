@@ -1,0 +1,62 @@
+{
+    "S0":  {
+               "advanced":  {
+                                "setupOutcome":  "success",
+                                "runId":  49700508337,
+                                "lastAttempt":  1
+                            },
+               "baseline":  {
+                                "setupOutcome":  "success",
+                                "runId":  49700508262,
+                                "lastAttempt":  1
+                            }
+           },
+    "S1":  {
+               "advanced":  {
+                                "setupOutcome":  "failure",
+                                "runId":  49700679365,
+                                "lastAttempt":  1
+                            },
+               "baseline":  {
+                                "setupOutcome":  "failure",
+                                "runId":  49700679366,
+                                "lastAttempt":  1
+                            }
+           },
+    "S3":  {
+               "advanced":  {
+                                "setupOutcome":  "success",
+                                "runId":  49700706225,
+                                "lastAttempt":  1
+                            },
+               "baseline":  {
+                                "setupOutcome":  "success",
+                                "runId":  49700706472,
+                                "lastAttempt":  1
+                            }
+           },
+    "S4":  {
+               "advanced":  {
+                                "setupOutcome":  "failure",
+                                "runId":  49700720342,
+                                "lastAttempt":  1
+                            },
+               "baseline":  {
+                                "setupOutcome":  "success",
+                                "runId":  49700720404,
+                                "lastAttempt":  1
+                            }
+           },
+    "S2":  {
+               "advanced":  {
+                                "setupOutcome":  "failure",
+                                "runId":  49700691111,
+                                "lastAttempt":  1
+                            },
+               "baseline":  {
+                                "setupOutcome":  "success",
+                                "runId":  49700691132,
+                                "lastAttempt":  1
+                            }
+           }
+}
