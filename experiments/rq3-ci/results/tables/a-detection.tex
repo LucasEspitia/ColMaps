@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Regression detections. S0 counts false positives.}
+\label{tab:rq3-a-detection}
+\begin{tabular}{lllll}
+\hline
+Scenario & Baseline & Advanced & Detector & Outcome \\
+\hline
+S0 & 0/6 & 0/6 & None & Both passed \\
+S1 & 6/6 & 6/6 & Backend unit test & Both blocked \\
+S2 & 0/6 & 6/6 & Playwright & Advanced blocked \\
+S3 & 0/6 & 0/6 & None & Both missed \\
+S4 & 0/6 & 6/6 & Canvas readiness gate & Advanced blocked \\
+\hline
+\end{tabular}
+\end{table}

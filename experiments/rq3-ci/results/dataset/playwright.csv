@@ -1,0 +1,199 @@
+pair,scenario,runId,attempt,title,outcome,durationMs,error,report
+"block-01-S0","S0","49700508337","2","renders the home page on the server and navigates to discovery","passed","647","","raw/block-01-S0/advanced/playwright/test-results/results.json"
+"block-01-S0","S0","49700508337","2","loads the map, filters real viewport results, and opens a rendered POI","passed","5495","","raw/block-01-S0/advanced/playwright/test-results/results.json"
+"block-01-S2","S2","49700691111","2","renders the home page on the server and navigates to discovery","passed","574","","raw/block-01-S2/advanced/playwright/test-results/results.json"
+"block-01-S2","S2","49700691111","2","loads the map, filters real viewport results, and opens a rendered POI","failed","13696","Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+Expected: [32mtrue[39m
+Received: [31mfalse[39m
+
+Call Log:
+- Timeout 10000ms exceeded while waiting on the predicate
+
+   97 |   );
+   98 |   // The response arrives before MapLibre's worker updates the rendered POI layer.
+>  99 |   await expect.poll(async () => {
+      |   ^
+  100 |     if (await preview.isVisible()) return true;
+  101 |     await page.mouse.click(x, y);
+  102 |     return preview.isVisible();
+    at /home/runner/work/ColMaps/ColMaps/experiments/rq3-ci/e2e/colmaps.spec.mjs:99:3
+Error: page.waitForResponse: Test ended.
+
+  93 |
+  94 |   const preview = map.getByRole('article', { name: 'Selected point of interest' });
+> 95 |   const detailResponse = page.waitForResponse((result) =>
+     |                               ^
+  96 |     new URL(result.url()).pathname === `/api/poi/${museumId}`,
+  97 |   );
+  98 |   // The response arrives before MapLibre's worker updates the rendered POI layer.
+    at /home/runner/work/ColMaps/ColMaps/experiments/rq3-ci/e2e/colmaps.spec.mjs:95:31","raw/block-01-S2/advanced/playwright/test-results/results.json"
+"block-01-S3","S3","49700706225","2","renders the home page on the server and navigates to discovery","passed","552","","raw/block-01-S3/advanced/playwright/test-results/results.json"
+"block-01-S3","S3","49700706225","2","loads the map, filters real viewport results, and opens a rendered POI","passed","5085","","raw/block-01-S3/advanced/playwright/test-results/results.json"
+"block-01-S4","S4","49700720342","2","renders the home page on the server and navigates to discovery","passed","802","","raw/block-01-S4/advanced/playwright/test-results/results.json"
+"block-01-S4","S4","49700720342","2","loads the map, filters real viewport results, and opens a rendered POI","passed","14115","","raw/block-01-S4/advanced/playwright/test-results/results.json"
+"block-02-S2","S2","49700691111","3","renders the home page on the server and navigates to discovery","passed","665","","raw/block-02-S2/advanced/playwright/test-results/results.json"
+"block-02-S2","S2","49700691111","3","loads the map, filters real viewport results, and opens a rendered POI","failed","14129","Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+Expected: [32mtrue[39m
+Received: [31mfalse[39m
+
+Call Log:
+- Timeout 10000ms exceeded while waiting on the predicate
+
+   97 |   );
+   98 |   // The response arrives before MapLibre's worker updates the rendered POI layer.
+>  99 |   await expect.poll(async () => {
+      |   ^
+  100 |     if (await preview.isVisible()) return true;
+  101 |     await page.mouse.click(x, y);
+  102 |     return preview.isVisible();
+    at /home/runner/work/ColMaps/ColMaps/experiments/rq3-ci/e2e/colmaps.spec.mjs:99:3
+Error: page.waitForResponse: Test ended.
+
+  93 |
+  94 |   const preview = map.getByRole('article', { name: 'Selected point of interest' });
+> 95 |   const detailResponse = page.waitForResponse((result) =>
+     |                               ^
+  96 |     new URL(result.url()).pathname === `/api/poi/${museumId}`,
+  97 |   );
+  98 |   // The response arrives before MapLibre's worker updates the rendered POI layer.
+    at /home/runner/work/ColMaps/ColMaps/experiments/rq3-ci/e2e/colmaps.spec.mjs:95:31","raw/block-02-S2/advanced/playwright/test-results/results.json"
+"block-02-S3","S3","49700706225","3","renders the home page on the server and navigates to discovery","passed","629","","raw/block-02-S3/advanced/playwright/test-results/results.json"
+"block-02-S3","S3","49700706225","3","loads the map, filters real viewport results, and opens a rendered POI","passed","5104","","raw/block-02-S3/advanced/playwright/test-results/results.json"
+"block-02-S4","S4","49700720342","3","renders the home page on the server and navigates to discovery","passed","554","","raw/block-02-S4/advanced/playwright/test-results/results.json"
+"block-02-S4","S4","49700720342","3","loads the map, filters real viewport results, and opens a rendered POI","passed","12701","","raw/block-02-S4/advanced/playwright/test-results/results.json"
+"block-02-S0-replacement-1","S0","49700508337","4","renders the home page on the server and navigates to discovery","passed","719","","raw/block-02-S0-replacement-1/advanced/playwright/test-results/results.json"
+"block-02-S0-replacement-1","S0","49700508337","4","loads the map, filters real viewport results, and opens a rendered POI","passed","5375","","raw/block-02-S0-replacement-1/advanced/playwright/test-results/results.json"
+"block-03-S2","S2","49700691111","4","renders the home page on the server and navigates to discovery","passed","552","","raw/block-03-S2/advanced/playwright/test-results/results.json"
+"block-03-S2","S2","49700691111","4","loads the map, filters real viewport results, and opens a rendered POI","failed","13863","Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+Expected: [32mtrue[39m
+Received: [31mfalse[39m
+
+Call Log:
+- Timeout 10000ms exceeded while waiting on the predicate
+
+   97 |   );
+   98 |   // The response arrives before MapLibre's worker updates the rendered POI layer.
+>  99 |   await expect.poll(async () => {
+      |   ^
+  100 |     if (await preview.isVisible()) return true;
+  101 |     await page.mouse.click(x, y);
+  102 |     return preview.isVisible();
+    at /home/runner/work/ColMaps/ColMaps/experiments/rq3-ci/e2e/colmaps.spec.mjs:99:3
+Error: page.waitForResponse: Test ended.
+
+  93 |
+  94 |   const preview = map.getByRole('article', { name: 'Selected point of interest' });
+> 95 |   const detailResponse = page.waitForResponse((result) =>
+     |                               ^
+  96 |     new URL(result.url()).pathname === `/api/poi/${museumId}`,
+  97 |   );
+  98 |   // The response arrives before MapLibre's worker updates the rendered POI layer.
+    at /home/runner/work/ColMaps/ColMaps/experiments/rq3-ci/e2e/colmaps.spec.mjs:95:31","raw/block-03-S2/advanced/playwright/test-results/results.json"
+"block-03-S4","S4","49700720342","4","renders the home page on the server and navigates to discovery","passed","678","","raw/block-03-S4/advanced/playwright/test-results/results.json"
+"block-03-S4","S4","49700720342","4","loads the map, filters real viewport results, and opens a rendered POI","passed","13138","","raw/block-03-S4/advanced/playwright/test-results/results.json"
+"block-03-S0","S0","49700508337","5","renders the home page on the server and navigates to discovery","passed","548","","raw/block-03-S0/advanced/playwright/test-results/results.json"
+"block-03-S0","S0","49700508337","5","loads the map, filters real viewport results, and opens a rendered POI","passed","4678","","raw/block-03-S0/advanced/playwright/test-results/results.json"
+"block-03-S3-replacement-1","S3","49700706225","5","renders the home page on the server and navigates to discovery","passed","894","","raw/block-03-S3-replacement-1/advanced/playwright/test-results/results.json"
+"block-03-S3-replacement-1","S3","49700706225","5","loads the map, filters real viewport results, and opens a rendered POI","passed","6658","","raw/block-03-S3-replacement-1/advanced/playwright/test-results/results.json"
+"block-04-S3","S3","49700706225","6","renders the home page on the server and navigates to discovery","passed","855","","raw/block-04-S3/advanced/playwright/test-results/results.json"
+"block-04-S3","S3","49700706225","6","loads the map, filters real viewport results, and opens a rendered POI","passed","7914","","raw/block-04-S3/advanced/playwright/test-results/results.json"
+"block-04-S4","S4","49700720342","5","renders the home page on the server and navigates to discovery","passed","734","","raw/block-04-S4/advanced/playwright/test-results/results.json"
+"block-04-S4","S4","49700720342","5","loads the map, filters real viewport results, and opens a rendered POI","passed","13453","","raw/block-04-S4/advanced/playwright/test-results/results.json"
+"block-04-S0","S0","49700508337","6","renders the home page on the server and navigates to discovery","passed","553","","raw/block-04-S0/advanced/playwright/test-results/results.json"
+"block-04-S0","S0","49700508337","6","loads the map, filters real viewport results, and opens a rendered POI","passed","5032","","raw/block-04-S0/advanced/playwright/test-results/results.json"
+"block-04-S2","S2","49700691111","5","renders the home page on the server and navigates to discovery","passed","727","","raw/block-04-S2/advanced/playwright/test-results/results.json"
+"block-04-S2","S2","49700691111","5","loads the map, filters real viewport results, and opens a rendered POI","failed","13868","Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+Expected: [32mtrue[39m
+Received: [31mfalse[39m
+
+Call Log:
+- Timeout 10000ms exceeded while waiting on the predicate
+
+   97 |   );
+   98 |   // The response arrives before MapLibre's worker updates the rendered POI layer.
+>  99 |   await expect.poll(async () => {
+      |   ^
+  100 |     if (await preview.isVisible()) return true;
+  101 |     await page.mouse.click(x, y);
+  102 |     return preview.isVisible();
+    at /home/runner/work/ColMaps/ColMaps/experiments/rq3-ci/e2e/colmaps.spec.mjs:99:3
+Error: page.waitForResponse: Test ended.
+
+  93 |
+  94 |   const preview = map.getByRole('article', { name: 'Selected point of interest' });
+> 95 |   const detailResponse = page.waitForResponse((result) =>
+     |                               ^
+  96 |     new URL(result.url()).pathname === `/api/poi/${museumId}`,
+  97 |   );
+  98 |   // The response arrives before MapLibre's worker updates the rendered POI layer.
+    at /home/runner/work/ColMaps/ColMaps/experiments/rq3-ci/e2e/colmaps.spec.mjs:95:31","raw/block-04-S2/advanced/playwright/test-results/results.json"
+"block-05-S4","S4","49700720342","6","renders the home page on the server and navigates to discovery","passed","657","","raw/block-05-S4/advanced/playwright/test-results/results.json"
+"block-05-S4","S4","49700720342","6","loads the map, filters real viewport results, and opens a rendered POI","passed","12940","","raw/block-05-S4/advanced/playwright/test-results/results.json"
+"block-05-S0","S0","49700508337","7","renders the home page on the server and navigates to discovery","passed","530","","raw/block-05-S0/advanced/playwright/test-results/results.json"
+"block-05-S0","S0","49700508337","7","loads the map, filters real viewport results, and opens a rendered POI","passed","3799","","raw/block-05-S0/advanced/playwright/test-results/results.json"
+"block-05-S2","S2","49700691111","6","renders the home page on the server and navigates to discovery","passed","547","","raw/block-05-S2/advanced/playwright/test-results/results.json"
+"block-05-S2","S2","49700691111","6","loads the map, filters real viewport results, and opens a rendered POI","failed","13614","Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+Expected: [32mtrue[39m
+Received: [31mfalse[39m
+
+Call Log:
+- Timeout 10000ms exceeded while waiting on the predicate
+
+   97 |   );
+   98 |   // The response arrives before MapLibre's worker updates the rendered POI layer.
+>  99 |   await expect.poll(async () => {
+      |   ^
+  100 |     if (await preview.isVisible()) return true;
+  101 |     await page.mouse.click(x, y);
+  102 |     return preview.isVisible();
+    at /home/runner/work/ColMaps/ColMaps/experiments/rq3-ci/e2e/colmaps.spec.mjs:99:3
+Error: page.waitForResponse: Test ended.
+
+  93 |
+  94 |   const preview = map.getByRole('article', { name: 'Selected point of interest' });
+> 95 |   const detailResponse = page.waitForResponse((result) =>
+     |                               ^
+  96 |     new URL(result.url()).pathname === `/api/poi/${museumId}`,
+  97 |   );
+  98 |   // The response arrives before MapLibre's worker updates the rendered POI layer.
+    at /home/runner/work/ColMaps/ColMaps/experiments/rq3-ci/e2e/colmaps.spec.mjs:95:31","raw/block-05-S2/advanced/playwright/test-results/results.json"
+"block-05-S3","S3","49700706225","7","renders the home page on the server and navigates to discovery","passed","603","","raw/block-05-S3/advanced/playwright/test-results/results.json"
+"block-05-S3","S3","49700706225","7","loads the map, filters real viewport results, and opens a rendered POI","passed","4854","","raw/block-05-S3/advanced/playwright/test-results/results.json"
+"block-06-S0","S0","49700508337","8","renders the home page on the server and navigates to discovery","passed","573","","raw/block-06-S0/advanced/playwright/test-results/results.json"
+"block-06-S0","S0","49700508337","8","loads the map, filters real viewport results, and opens a rendered POI","passed","5161","","raw/block-06-S0/advanced/playwright/test-results/results.json"
+"block-06-S4","S4","49700720342","7","renders the home page on the server and navigates to discovery","passed","498","","raw/block-06-S4/advanced/playwright/test-results/results.json"
+"block-06-S4","S4","49700720342","7","loads the map, filters real viewport results, and opens a rendered POI","passed","11714","","raw/block-06-S4/advanced/playwright/test-results/results.json"
+"block-06-S3","S3","49700706225","8","renders the home page on the server and navigates to discovery","passed","633","","raw/block-06-S3/advanced/playwright/test-results/results.json"
+"block-06-S3","S3","49700706225","8","loads the map, filters real viewport results, and opens a rendered POI","passed","4703","","raw/block-06-S3/advanced/playwright/test-results/results.json"
+"block-06-S2","S2","49700691111","7","renders the home page on the server and navigates to discovery","passed","940","","raw/block-06-S2/advanced/playwright/test-results/results.json"
+"block-06-S2","S2","49700691111","7","loads the map, filters real viewport results, and opens a rendered POI","failed","16251","Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+Expected: [32mtrue[39m
+Received: [31mfalse[39m
+
+Call Log:
+- Timeout 10000ms exceeded while waiting on the predicate
+
+   97 |   );
+   98 |   // The response arrives before MapLibre's worker updates the rendered POI layer.
+>  99 |   await expect.poll(async () => {
+      |   ^
+  100 |     if (await preview.isVisible()) return true;
+  101 |     await page.mouse.click(x, y);
+  102 |     return preview.isVisible();
+    at /home/runner/work/ColMaps/ColMaps/experiments/rq3-ci/e2e/colmaps.spec.mjs:99:3
+Error: page.waitForResponse: Test ended.
+
+  93 |
+  94 |   const preview = map.getByRole('article', { name: 'Selected point of interest' });
+> 95 |   const detailResponse = page.waitForResponse((result) =>
+     |                               ^
+  96 |     new URL(result.url()).pathname === `/api/poi/${museumId}`,
+  97 |   );
+  98 |   // The response arrives before MapLibre's worker updates the rendered POI layer.
+    at /home/runner/work/ColMaps/ColMaps/experiments/rq3-ci/e2e/colmaps.spec.mjs:95:31","raw/block-06-S2/advanced/playwright/test-results/results.json"

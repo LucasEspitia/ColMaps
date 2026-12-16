@@ -1,0 +1,258 @@
+[
+    {
+        "pair":  "block-01-S0",
+        "retry":  0,
+        "canvasMedian":  4695.88,
+        "scenario":  "S0",
+        "block":  1,
+        "valid":  true
+    },
+    {
+        "pair":  "block-01-S1",
+        "retry":  0,
+        "canvasMedian":  null,
+        "scenario":  "S1",
+        "block":  1,
+        "valid":  true
+    },
+    {
+        "pair":  "block-01-S2",
+        "retry":  0,
+        "canvasMedian":  null,
+        "scenario":  "S2",
+        "block":  1,
+        "valid":  true
+    },
+    {
+        "pair":  "block-01-S3",
+        "retry":  0,
+        "canvasMedian":  3931.556,
+        "scenario":  "S3",
+        "block":  1,
+        "valid":  true
+    },
+    {
+        "pair":  "block-01-S4",
+        "retry":  0,
+        "canvasMedian":  12072.084,
+        "scenario":  "S4",
+        "block":  1,
+        "valid":  true
+    },
+    {
+        "pair":  "block-02-S1",
+        "retry":  0,
+        "canvasMedian":  null,
+        "scenario":  "S1",
+        "block":  2,
+        "valid":  true
+    },
+    {
+        "pair":  "block-02-S2",
+        "retry":  0,
+        "canvasMedian":  null,
+        "scenario":  "S2",
+        "block":  2,
+        "valid":  true
+    },
+    {
+        "pair":  "block-02-S3",
+        "retry":  0,
+        "canvasMedian":  4246.237,
+        "scenario":  "S3",
+        "block":  2,
+        "valid":  true
+    },
+    {
+        "pair":  "block-02-S4",
+        "retry":  0,
+        "canvasMedian":  10882.524,
+        "scenario":  "S4",
+        "block":  2,
+        "valid":  true
+    },
+    {
+        "pair":  "block-02-S0",
+        "retry":  0,
+        "canvasMedian":  null,
+        "scenario":  "S0",
+        "block":  2,
+        "valid":  false
+    },
+    {
+        "pair":  "block-02-S0-replacement-1",
+        "retry":  1,
+        "canvasMedian":  4847.785,
+        "scenario":  "S0",
+        "block":  2,
+        "valid":  true
+    },
+    {
+        "pair":  "block-03-S2",
+        "retry":  0,
+        "canvasMedian":  null,
+        "scenario":  "S2",
+        "block":  3,
+        "valid":  true
+    },
+    {
+        "pair":  "block-03-S3",
+        "retry":  0,
+        "canvasMedian":  null,
+        "scenario":  "S3",
+        "block":  3,
+        "valid":  false
+    },
+    {
+        "pair":  "block-03-S4",
+        "retry":  0,
+        "canvasMedian":  11091.455,
+        "scenario":  "S4",
+        "block":  3,
+        "valid":  true
+    },
+    {
+        "pair":  "block-03-S0",
+        "retry":  0,
+        "canvasMedian":  4075.017,
+        "scenario":  "S0",
+        "block":  3,
+        "valid":  true
+    },
+    {
+        "pair":  "block-03-S1",
+        "retry":  0,
+        "canvasMedian":  null,
+        "scenario":  "S1",
+        "block":  3,
+        "valid":  true
+    },
+    {
+        "pair":  "block-03-S3-replacement-1",
+        "retry":  1,
+        "canvasMedian":  7195.552,
+        "scenario":  "S3",
+        "block":  3,
+        "valid":  true
+    },
+    {
+        "pair":  "block-04-S3",
+        "retry":  0,
+        "canvasMedian":  6343.697,
+        "scenario":  "S3",
+        "block":  4,
+        "valid":  true
+    },
+    {
+        "pair":  "block-04-S4",
+        "retry":  0,
+        "canvasMedian":  11939.365,
+        "scenario":  "S4",
+        "block":  4,
+        "valid":  true
+    },
+    {
+        "pair":  "block-04-S0",
+        "retry":  0,
+        "canvasMedian":  4168.168,
+        "scenario":  "S0",
+        "block":  4,
+        "valid":  true
+    },
+    {
+        "pair":  "block-04-S1",
+        "retry":  0,
+        "canvasMedian":  null,
+        "scenario":  "S1",
+        "block":  4,
+        "valid":  true
+    },
+    {
+        "pair":  "block-04-S2",
+        "retry":  0,
+        "canvasMedian":  null,
+        "scenario":  "S2",
+        "block":  4,
+        "valid":  true
+    },
+    {
+        "pair":  "block-05-S4",
+        "retry":  0,
+        "canvasMedian":  10966.102,
+        "scenario":  "S4",
+        "block":  5,
+        "valid":  true
+    },
+    {
+        "pair":  "block-05-S0",
+        "retry":  0,
+        "canvasMedian":  3288.062,
+        "scenario":  "S0",
+        "block":  5,
+        "valid":  true
+    },
+    {
+        "pair":  "block-05-S1",
+        "retry":  0,
+        "canvasMedian":  null,
+        "scenario":  "S1",
+        "block":  5,
+        "valid":  true
+    },
+    {
+        "pair":  "block-05-S2",
+        "retry":  0,
+        "canvasMedian":  null,
+        "scenario":  "S2",
+        "block":  5,
+        "valid":  true
+    },
+    {
+        "pair":  "block-05-S3",
+        "retry":  0,
+        "canvasMedian":  3991.395,
+        "scenario":  "S3",
+        "block":  5,
+        "valid":  true
+    },
+    {
+        "pair":  "block-06-S0",
+        "retry":  0,
+        "canvasMedian":  4882.126,
+        "scenario":  "S0",
+        "block":  6,
+        "valid":  true
+    },
+    {
+        "pair":  "block-06-S4",
+        "retry":  0,
+        "canvasMedian":  10646.609,
+        "scenario":  "S4",
+        "block":  6,
+        "valid":  true
+    },
+    {
+        "pair":  "block-06-S3",
+        "retry":  0,
+        "canvasMedian":  3969.868,
+        "scenario":  "S3",
+        "block":  6,
+        "valid":  true
+    },
+    {
+        "pair":  "block-06-S2",
+        "retry":  0,
+        "canvasMedian":  null,
+        "scenario":  "S2",
+        "block":  6,
+        "valid":  true
+    },
+    {
+        "pair":  "block-06-S1",
+        "retry":  0,
+        "canvasMedian":  null,
+        "scenario":  "S1",
+        "block":  6,
+        "valid":  true
+    }
+]

@@ -1,0 +1,166 @@
+name: ColMaps Advanced CI
+
+on:
+  workflow_dispatch:
+    inputs:
+      include_home_reference:
+        description: Include the home page as a secondary Lighthouse reference
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Frontend — Angular
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test -- --watch=false
+
+      - name: Build
+        run: npm run build
+
+  backend:
+    name: Backend — NestJS
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      - name: HTTP tests
+        run: npm run test:e2e
+
+      - name: Build
+        run: npm run build
+
+  browser:
+    name: Playwright and Lighthouse CI
+    needs: [frontend, backend]
+    # Playwright 1.58.2 supports Ubuntu 24.04. ubuntu-latest now uses 26.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      COMPOSE_PROJECT_NAME: colmaps-rq3-${{ github.run_id }}-${{ github.run_attempt }}
+      RQ3_BASE_URL: http://127.0.0.1:18080
+      RQ3_LIGHTHOUSE_HOME: ${{ inputs.include_home_reference && '1' || '0' }}
+    defaults:
+      run:
+        working-directory: experiments/rq3-ci
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: experiments/rq3-ci/package-lock.json
+
+      - name: Install browser audit dependencies
+        run: npm ci
+
+      - name: Install Chromium and system dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Build production images
+        working-directory: .
+        run: docker compose -f experiments/rq3-ci/compose.yml build
+
+      - name: Start and verify the isolated stack
+        run: |
+          docker compose up --no-build --wait --wait-timeout 120
+          node smoke.mjs "$RQ3_BASE_URL"
+
+      - name: Run Playwright
+        run: npm run test:e2e
+
+      - name: Load deterministic Lighthouse map fixture
+        run: docker compose exec -T db psql -X -v ON_ERROR_STOP=1 -U rq3 -d colmaps_rq3 < map-audit-fixture.sql
+
+      - name: Collect Lighthouse samples
+        id: lighthouse_collect
+        run: npm run lighthouse:collect
+
+      - name: Assert Lighthouse scores
+        run: npm run lighthouse:assert
+
+      - name: Assert map canvas readiness
+        if: ${{ !cancelled() && steps.lighthouse_collect.outcome == 'success' }}
+        run: node assert-map-readiness.mjs
+
+      - name: Collect logs and remove the isolated stack
+        if: always()
+        run: |
+          docker compose ps --all > compose.log 2>&1 || true
+          docker compose logs --no-color >> compose.log 2>&1 || true
+          docker compose down --volumes
+
+      - name: Upload Playwright reports, traces, and Compose logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rq3-playwright-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            experiments/rq3-ci/playwright-report/
+            experiments/rq3-ci/test-results/
+            experiments/rq3-ci/compose.log
+          if-no-files-found: warn
+
+      - name: Upload Lighthouse reports and assertion results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rq3-lighthouse-${{ github.run_id }}-${{ github.run_attempt }}
+          path: experiments/rq3-ci/.lighthouseci/
+          include-hidden-files: true
+          if-no-files-found: warn

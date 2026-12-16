@@ -1,0 +1,1151 @@
+{
+  "runs": [
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-01-S0 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700508262; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+      "pair": "block-01-S0",
+      "attempt": 2,
+      "submittedAt": "2026-12-16T02:27:54.9173654+00:00",
+      "pipeline": "baseline",
+      "runId": 49700508262,
+      "scenario": "S0"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-01-S0 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700508337; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+      "pair": "block-01-S0",
+      "attempt": 2,
+      "submittedAt": "2026-12-16T02:29:44.5613686+00:00",
+      "pipeline": "advanced",
+      "runId": 49700508337,
+      "scenario": "S0",
+      "lighthouseDir": "raw/block-01-S0/advanced/lighthouse"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Unit tests",
+            "evidence": "baseline-unit in archived raw/block-01-S1/advanced/job-153105120248.log and diagnostic artifacts",
+            "job": "Backend — NestJS",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-01-S1 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700679365; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+      "pair": "block-01-S1",
+      "attempt": 2,
+      "submittedAt": "2026-12-16T02:37:27.1061415+00:00",
+      "pipeline": "advanced",
+      "runId": 49700679365,
+      "scenario": "S1"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Unit tests",
+            "evidence": "baseline-unit in archived raw/block-01-S1/baseline/job-153105966284.log and diagnostic artifacts",
+            "job": "Backend — NestJS",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-01-S1 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700679366; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+      "pair": "block-01-S1",
+      "attempt": 2,
+      "submittedAt": "2026-12-16T02:39:16.6381934+00:00",
+      "pipeline": "baseline",
+      "runId": 49700679366,
+      "scenario": "S1"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-01-S2 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700691132; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+      "pair": "block-01-S2",
+      "attempt": 2,
+      "submittedAt": "2026-12-16T02:40:46.8902885+00:00",
+      "pipeline": "baseline",
+      "runId": 49700691132,
+      "scenario": "S2"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Run Playwright",
+            "evidence": "playwright-map in archived raw/block-01-S2/advanced/job-153108252092.log and diagnostic artifacts",
+            "job": "Playwright and Lighthouse CI",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-01-S2 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700691111; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+      "pair": "block-01-S2",
+      "attempt": 2,
+      "submittedAt": "2026-12-16T02:42:37.5399221+00:00",
+      "pipeline": "advanced",
+      "runId": 49700691111,
+      "scenario": "S2"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-01-S3 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700706225; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+      "pair": "block-01-S3",
+      "attempt": 2,
+      "submittedAt": "2026-12-16T02:47:16.9471014+00:00",
+      "pipeline": "advanced",
+      "runId": 49700706225,
+      "scenario": "S3",
+      "lighthouseDir": "raw/block-01-S3/advanced/lighthouse"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-01-S3 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700706472; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+      "pair": "block-01-S3",
+      "attempt": 2,
+      "submittedAt": "2026-12-16T02:54:48.5895058+00:00",
+      "pipeline": "baseline",
+      "runId": 49700706472,
+      "scenario": "S3"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-01-S4 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700720404; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+      "pair": "block-01-S4",
+      "attempt": 2,
+      "submittedAt": "2026-12-16T02:57:00.9846175+00:00",
+      "pipeline": "baseline",
+      "runId": 49700720404,
+      "scenario": "S4"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Assert map canvas readiness",
+            "evidence": "canvas-readiness in archived raw/block-01-S4/advanced/job-153115857796.log and diagnostic artifacts",
+            "job": "Playwright and Lighthouse CI",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-01-S4 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700720342; ; canvas delta 7376.204ms against block-01-S0; canvas delta 7376.204ms against block-01-S0",
+        "measuredDegradation": true
+      },
+      "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+      "pair": "block-01-S4",
+      "attempt": 2,
+      "submittedAt": "2026-12-16T02:59:12.2742392+00:00",
+      "pipeline": "advanced",
+      "runId": 49700720342,
+      "scenario": "S4",
+      "lighthouseDir": "raw/block-01-S4/advanced/lighthouse"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Unit tests",
+            "evidence": "baseline-unit in archived raw/block-02-S1/baseline/job-153118826046.log and diagnostic artifacts",
+            "job": "Backend — NestJS",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-02-S1 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700679366; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+      "pair": "block-02-S1",
+      "attempt": 3,
+      "submittedAt": "2026-12-16T03:07:06.7721490+00:00",
+      "pipeline": "baseline",
+      "runId": 49700679366,
+      "scenario": "S1"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Unit tests",
+            "evidence": "baseline-unit in archived raw/block-02-S1/advanced/job-153119712428.log and diagnostic artifacts",
+            "job": "Backend — NestJS",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-02-S1 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700679365; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+      "pair": "block-02-S1",
+      "attempt": 3,
+      "submittedAt": "2026-12-16T03:08:57.7088662+00:00",
+      "pipeline": "advanced",
+      "runId": 49700679365,
+      "scenario": "S1"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Run Playwright",
+            "evidence": "playwright-map in archived raw/block-02-S2/advanced/job-153121538823.log and diagnostic artifacts",
+            "job": "Playwright and Lighthouse CI",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-02-S2 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700691111; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+      "pair": "block-02-S2",
+      "attempt": 3,
+      "submittedAt": "2026-12-16T03:10:49.3137566+00:00",
+      "pipeline": "advanced",
+      "runId": 49700691111,
+      "scenario": "S2"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-02-S2 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700691132; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+      "pair": "block-02-S2",
+      "attempt": 3,
+      "submittedAt": "2026-12-16T03:16:39.9217664+00:00",
+      "pipeline": "baseline",
+      "runId": 49700691132,
+      "scenario": "S2"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-02-S3 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700706472; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+      "pair": "block-02-S3",
+      "attempt": 3,
+      "submittedAt": "2026-12-16T03:18:51.4133516+00:00",
+      "pipeline": "baseline",
+      "runId": 49700706472,
+      "scenario": "S3"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-02-S3 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700706225; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+      "pair": "block-02-S3",
+      "attempt": 3,
+      "submittedAt": "2026-12-16T03:21:01.9106886+00:00",
+      "pipeline": "advanced",
+      "runId": 49700706225,
+      "scenario": "S3",
+      "lighthouseDir": "raw/block-02-S3/advanced/lighthouse"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Assert map canvas readiness",
+            "evidence": "canvas-readiness in archived raw/block-02-S4/advanced/job-153129614048.log and diagnostic artifacts",
+            "job": "Playwright and Lighthouse CI",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-02-S4 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700720342; ; canvas delta 6034.739ms against block-02-S0-replacement-1",
+        "measuredDegradation": true
+      },
+      "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+      "pair": "block-02-S4",
+      "attempt": 3,
+      "submittedAt": "2026-12-16T03:28:23.9421826+00:00",
+      "pipeline": "advanced",
+      "runId": 49700720342,
+      "scenario": "S4",
+      "lighthouseDir": "raw/block-02-S4/advanced/lighthouse"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-02-S4 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700720404; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+      "pair": "block-02-S4",
+      "attempt": 3,
+      "submittedAt": "2026-12-16T03:35:24.0114277+00:00",
+      "pipeline": "baseline",
+      "runId": 49700720404,
+      "scenario": "S4"
+    },
+    {
+      "assessment": {
+        "validity": "invalid",
+        "signals": [],
+        "evidence": "Official block-02-S0 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700508337; Unattributed errors: [{\"step\":\"Install Chromium and system dependencies\",\"job\":\"Playwright and Lighthouse CI\"}]; Manual adjudication: HTTP 403 returned by packages.microsoft.com for Ubuntu noble InRelease during apt update. Chromium installation exited 100 before browser checks. Infrastructure failure.",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+      "pair": "block-02-S0",
+      "attempt": 3,
+      "submittedAt": "2026-12-16T03:36:53.2976562+00:00",
+      "pipeline": "advanced",
+      "runId": 49700508337,
+      "scenario": "S0"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-02-S0 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700508262; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+      "pair": "block-02-S0",
+      "attempt": 3,
+      "submittedAt": "2026-12-16T03:40:44.4002617+00:00",
+      "pipeline": "baseline",
+      "runId": 49700508262,
+      "scenario": "S0"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-02-S0-replacement-1 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700508337; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+      "pair": "block-02-S0-replacement-1",
+      "attempt": 4,
+      "submittedAt": "2026-12-16T03:42:55.9033893+00:00",
+      "pipeline": "advanced",
+      "runId": 49700508337,
+      "scenario": "S0",
+      "lighthouseDir": "raw/block-02-S0-replacement-1/advanced/lighthouse"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-02-S0-replacement-1 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700508262; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+      "pair": "block-02-S0-replacement-1",
+      "attempt": 4,
+      "submittedAt": "2026-12-16T03:49:40.1085915+00:00",
+      "pipeline": "baseline",
+      "runId": 49700508262,
+      "scenario": "S0"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-03-S2 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700691132; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+      "pair": "block-03-S2",
+      "attempt": 4,
+      "submittedAt": "2026-12-16T03:51:31.1716251+00:00",
+      "pipeline": "baseline",
+      "runId": 49700691132,
+      "scenario": "S2"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Run Playwright",
+            "evidence": "playwright-map in archived raw/block-03-S2/advanced/job-153140870953.log and diagnostic artifacts",
+            "job": "Playwright and Lighthouse CI",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-03-S2 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700691111; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+      "pair": "block-03-S2",
+      "attempt": 4,
+      "submittedAt": "2026-12-16T03:53:21.8118373+00:00",
+      "pipeline": "advanced",
+      "runId": 49700691111,
+      "scenario": "S2"
+    },
+    {
+      "assessment": {
+        "validity": "invalid",
+        "signals": [],
+        "evidence": "Official block-03-S3 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700706225; Infrastructure: Microsoft Ubuntu package source returned HTTP 403 during apt update",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+      "pair": "block-03-S3",
+      "attempt": 4,
+      "submittedAt": "2026-12-16T03:58:21.7528518+00:00",
+      "pipeline": "advanced",
+      "runId": 49700706225,
+      "scenario": "S3"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-03-S3 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700706472; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+      "pair": "block-03-S3",
+      "attempt": 4,
+      "submittedAt": "2026-12-16T04:00:55.5756984+00:00",
+      "pipeline": "baseline",
+      "runId": 49700706472,
+      "scenario": "S3"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-03-S4 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700720404; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+      "pair": "block-03-S4",
+      "attempt": 4,
+      "submittedAt": "2026-12-16T04:03:07.8677898+00:00",
+      "pipeline": "baseline",
+      "runId": 49700720404,
+      "scenario": "S4"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Assert map canvas readiness",
+            "evidence": "canvas-readiness in archived raw/block-03-S4/advanced/job-153146251984.log and diagnostic artifacts",
+            "job": "Playwright and Lighthouse CI",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-03-S4 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700720342; ; canvas delta 7016.438ms against block-03-S0",
+        "measuredDegradation": true
+      },
+      "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+      "pair": "block-03-S4",
+      "attempt": 4,
+      "submittedAt": "2026-12-16T04:04:58.7710630+00:00",
+      "pipeline": "advanced",
+      "runId": 49700720342,
+      "scenario": "S4",
+      "lighthouseDir": "raw/block-03-S4/advanced/lighthouse"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-03-S0 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700508262; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+      "pair": "block-03-S0",
+      "attempt": 5,
+      "submittedAt": "2026-12-16T04:12:00.8204229+00:00",
+      "pipeline": "baseline",
+      "runId": 49700508262,
+      "scenario": "S0"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-03-S0 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700508337; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+      "pair": "block-03-S0",
+      "attempt": 5,
+      "submittedAt": "2026-12-16T04:13:31.7050578+00:00",
+      "pipeline": "advanced",
+      "runId": 49700508337,
+      "scenario": "S0",
+      "lighthouseDir": "raw/block-03-S0/advanced/lighthouse"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Unit tests",
+            "evidence": "baseline-unit in archived raw/block-03-S1/advanced/job-153152540176.log and diagnostic artifacts",
+            "job": "Backend — NestJS",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-03-S1 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700679365; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+      "pair": "block-03-S1",
+      "attempt": 4,
+      "submittedAt": "2026-12-16T04:20:34.5833181+00:00",
+      "pipeline": "advanced",
+      "runId": 49700679365,
+      "scenario": "S1"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Unit tests",
+            "evidence": "baseline-unit in archived raw/block-03-S1/baseline/job-153153528058.log and diagnostic artifacts",
+            "job": "Backend — NestJS",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-03-S1 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700679366; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+      "pair": "block-03-S1",
+      "attempt": 4,
+      "submittedAt": "2026-12-16T04:22:46.6857894+00:00",
+      "pipeline": "baseline",
+      "runId": 49700679366,
+      "scenario": "S1"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-03-S3-replacement-1 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700706225; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+      "pair": "block-03-S3-replacement-1",
+      "attempt": 5,
+      "submittedAt": "2026-12-16T04:24:38.6265160+00:00",
+      "pipeline": "advanced",
+      "runId": 49700706225,
+      "scenario": "S3",
+      "lighthouseDir": "raw/block-03-S3-replacement-1/advanced/lighthouse"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-03-S3-replacement-1 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700706472; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+      "pair": "block-03-S3-replacement-1",
+      "attempt": 5,
+      "submittedAt": "2026-12-16T04:31:21.5401724+00:00",
+      "pipeline": "baseline",
+      "runId": 49700706472,
+      "scenario": "S3"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-04-S3 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700706472; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+      "pair": "block-04-S3",
+      "attempt": 6,
+      "submittedAt": "2026-12-16T04:33:33.6604204+00:00",
+      "pipeline": "baseline",
+      "runId": 49700706472,
+      "scenario": "S3"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-04-S3 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700706225; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+      "pair": "block-04-S3",
+      "attempt": 6,
+      "submittedAt": "2026-12-16T04:35:44.4079254+00:00",
+      "pipeline": "advanced",
+      "runId": 49700706225,
+      "scenario": "S3",
+      "lighthouseDir": "raw/block-04-S3/advanced/lighthouse"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Assert map canvas readiness",
+            "evidence": "canvas-readiness in archived raw/block-04-S4/advanced/job-153163334474.log and diagnostic artifacts",
+            "job": "Playwright and Lighthouse CI",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-04-S4 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700720342; ; canvas delta 7771.197ms against block-04-S0",
+        "measuredDegradation": true
+      },
+      "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+      "pair": "block-04-S4",
+      "attempt": 5,
+      "submittedAt": "2026-12-16T04:42:47.9857640+00:00",
+      "pipeline": "advanced",
+      "runId": 49700720342,
+      "scenario": "S4",
+      "lighthouseDir": "raw/block-04-S4/advanced/lighthouse"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-04-S4 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700720404; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+      "pair": "block-04-S4",
+      "attempt": 5,
+      "submittedAt": "2026-12-16T04:50:29.6226001+00:00",
+      "pipeline": "baseline",
+      "runId": 49700720404,
+      "scenario": "S4"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-04-S0 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700508337; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+      "pair": "block-04-S0",
+      "attempt": 6,
+      "submittedAt": "2026-12-16T04:52:21.2878537+00:00",
+      "pipeline": "advanced",
+      "runId": 49700508337,
+      "scenario": "S0",
+      "lighthouseDir": "raw/block-04-S0/advanced/lighthouse"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-04-S0 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700508262; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+      "pair": "block-04-S0",
+      "attempt": 6,
+      "submittedAt": "2026-12-16T04:59:26.3601358+00:00",
+      "pipeline": "baseline",
+      "runId": 49700508262,
+      "scenario": "S0"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Unit tests",
+            "evidence": "baseline-unit in archived raw/block-04-S1/baseline/job-153170499997.log and diagnostic artifacts",
+            "job": "Backend — NestJS",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-04-S1 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700679366; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+      "pair": "block-04-S1",
+      "attempt": 5,
+      "submittedAt": "2026-12-16T05:01:17.8057042+00:00",
+      "pipeline": "baseline",
+      "runId": 49700679366,
+      "scenario": "S1"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Unit tests",
+            "evidence": "baseline-unit in archived raw/block-04-S1/advanced/job-153171371516.log and diagnostic artifacts",
+            "job": "Backend — NestJS",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-04-S1 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700679365; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+      "pair": "block-04-S1",
+      "attempt": 5,
+      "submittedAt": "2026-12-16T05:03:13.3004396+00:00",
+      "pipeline": "advanced",
+      "runId": 49700679365,
+      "scenario": "S1"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Run Playwright",
+            "evidence": "playwright-map in archived raw/block-04-S2/advanced/job-153173233996.log and diagnostic artifacts",
+            "job": "Playwright and Lighthouse CI",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-04-S2 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700691111; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+      "pair": "block-04-S2",
+      "attempt": 5,
+      "submittedAt": "2026-12-16T05:05:25.2487319+00:00",
+      "pipeline": "advanced",
+      "runId": 49700691111,
+      "scenario": "S2"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-04-S2 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700691132; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+      "pair": "block-04-S2",
+      "attempt": 5,
+      "submittedAt": "2026-12-16T05:11:05.0091991+00:00",
+      "pipeline": "baseline",
+      "runId": 49700691132,
+      "scenario": "S2"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-05-S4 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700720404; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+      "pair": "block-05-S4",
+      "attempt": 6,
+      "submittedAt": "2026-12-16T05:12:55.9680916+00:00",
+      "pipeline": "baseline",
+      "runId": 49700720404,
+      "scenario": "S4"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Assert map canvas readiness",
+            "evidence": "canvas-readiness in archived raw/block-05-S4/advanced/job-153177555391.log and diagnostic artifacts",
+            "job": "Playwright and Lighthouse CI",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-05-S4 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700720342; ; canvas delta 7678.04ms against block-05-S0",
+        "measuredDegradation": true
+      },
+      "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+      "pair": "block-05-S4",
+      "attempt": 6,
+      "submittedAt": "2026-12-16T05:15:06.9018241+00:00",
+      "pipeline": "advanced",
+      "runId": 49700720342,
+      "scenario": "S4",
+      "lighthouseDir": "raw/block-05-S4/advanced/lighthouse"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-05-S0 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700508262; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+      "pair": "block-05-S0",
+      "attempt": 7,
+      "submittedAt": "2026-12-16T05:22:08.7648063+00:00",
+      "pipeline": "baseline",
+      "runId": 49700508262,
+      "scenario": "S0"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-05-S0 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700508337; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+      "pair": "block-05-S0",
+      "attempt": 7,
+      "submittedAt": "2026-12-16T05:23:59.7771778+00:00",
+      "pipeline": "advanced",
+      "runId": 49700508337,
+      "scenario": "S0",
+      "lighthouseDir": "raw/block-05-S0/advanced/lighthouse"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Unit tests",
+            "evidence": "baseline-unit in archived raw/block-05-S1/advanced/job-153183787620.log and diagnostic artifacts",
+            "job": "Backend — NestJS",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-05-S1 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700679365; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+      "pair": "block-05-S1",
+      "attempt": 6,
+      "submittedAt": "2026-12-16T05:30:26.2679956+00:00",
+      "pipeline": "advanced",
+      "runId": 49700679365,
+      "scenario": "S1"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Unit tests",
+            "evidence": "baseline-unit in archived raw/block-05-S1/baseline/job-153184915397.log and diagnostic artifacts",
+            "job": "Backend — NestJS",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-05-S1 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700679366; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+      "pair": "block-05-S1",
+      "attempt": 6,
+      "submittedAt": "2026-12-16T05:32:57.7004461+00:00",
+      "pipeline": "baseline",
+      "runId": 49700679366,
+      "scenario": "S1"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-05-S2 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700691132; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+      "pair": "block-05-S2",
+      "attempt": 6,
+      "submittedAt": "2026-12-16T05:35:09.5098957+00:00",
+      "pipeline": "baseline",
+      "runId": 49700691132,
+      "scenario": "S2"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Run Playwright",
+            "evidence": "playwright-map in archived raw/block-05-S2/advanced/job-153187640159.log and diagnostic artifacts",
+            "job": "Playwright and Lighthouse CI",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-05-S2 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700691111; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+      "pair": "block-05-S2",
+      "attempt": 6,
+      "submittedAt": "2026-12-16T05:37:00.7059455+00:00",
+      "pipeline": "advanced",
+      "runId": 49700691111,
+      "scenario": "S2"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-05-S3 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700706225; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+      "pair": "block-05-S3",
+      "attempt": 7,
+      "submittedAt": "2026-12-16T05:42:41.5836111+00:00",
+      "pipeline": "advanced",
+      "runId": 49700706225,
+      "scenario": "S3",
+      "lighthouseDir": "raw/block-05-S3/advanced/lighthouse"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-05-S3 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700706472; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+      "pair": "block-05-S3",
+      "attempt": 7,
+      "submittedAt": "2026-12-16T05:49:23.4773795+00:00",
+      "pipeline": "baseline",
+      "runId": 49700706472,
+      "scenario": "S3"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-06-S0 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700508337; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+      "pair": "block-06-S0",
+      "attempt": 8,
+      "submittedAt": "2026-12-16T05:51:35.1376463+00:00",
+      "pipeline": "advanced",
+      "runId": 49700508337,
+      "scenario": "S0",
+      "lighthouseDir": "raw/block-06-S0/advanced/lighthouse"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-06-S0 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700508262; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6598e81742d9d5c33d5f5d9721498593198f733a",
+      "pair": "block-06-S0",
+      "attempt": 8,
+      "submittedAt": "2026-12-16T05:59:22.5533383+00:00",
+      "pipeline": "baseline",
+      "runId": 49700508262,
+      "scenario": "S0"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Assert map canvas readiness",
+            "evidence": "canvas-readiness in archived raw/block-06-S4/advanced/job-153198309864.log and diagnostic artifacts",
+            "job": "Playwright and Lighthouse CI",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-06-S4 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700720342; ; canvas delta 5764.483ms against block-06-S0",
+        "measuredDegradation": true
+      },
+      "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+      "pair": "block-06-S4",
+      "attempt": 7,
+      "submittedAt": "2026-12-16T06:01:34.2240176+00:00",
+      "pipeline": "advanced",
+      "runId": 49700720342,
+      "scenario": "S4",
+      "lighthouseDir": "raw/block-06-S4/advanced/lighthouse"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-06-S4 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700720404; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "db4b3970cd5a569d1750d65b2749cf7c1ac5ebcd",
+      "pair": "block-06-S4",
+      "attempt": 7,
+      "submittedAt": "2026-12-16T06:08:24.1699440+00:00",
+      "pipeline": "baseline",
+      "runId": 49700720404,
+      "scenario": "S4"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-06-S3 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700706472; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+      "pair": "block-06-S3",
+      "attempt": 8,
+      "submittedAt": "2026-12-16T06:10:56.4909346+00:00",
+      "pipeline": "baseline",
+      "runId": 49700706472,
+      "scenario": "S3"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-06-S3 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700706225; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "a110cd4c2b4a1dc05dddb4bc6f7e14fa2284a3c4",
+      "pair": "block-06-S3",
+      "attempt": 8,
+      "submittedAt": "2026-12-16T06:13:07.8410329+00:00",
+      "pipeline": "advanced",
+      "runId": 49700706225,
+      "scenario": "S3",
+      "lighthouseDir": "raw/block-06-S3/advanced/lighthouse"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Run Playwright",
+            "evidence": "playwright-map in archived raw/block-06-S2/advanced/job-153207181779.log and diagnostic artifacts",
+            "job": "Playwright and Lighthouse CI",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-06-S2 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700691111; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+      "pair": "block-06-S2",
+      "attempt": 7,
+      "submittedAt": "2026-12-16T06:19:54.2756086+00:00",
+      "pipeline": "advanced",
+      "runId": 49700691111,
+      "scenario": "S2"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [],
+        "evidence": "Official block-06-S2 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700691132; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "38f13da4d10660fc8729fb89d35cf5983638eba0",
+      "pair": "block-06-S2",
+      "attempt": 7,
+      "submittedAt": "2026-12-16T06:25:13.8730162+00:00",
+      "pipeline": "baseline",
+      "runId": 49700691132,
+      "scenario": "S2"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Unit tests",
+            "evidence": "baseline-unit in archived raw/block-06-S1/baseline/job-153209846217.log and diagnostic artifacts",
+            "job": "Backend — NestJS",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-06-S1 baseline, https://github.com/LucasEspitia/ColMaps/actions/runs/49700679366; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+      "pair": "block-06-S1",
+      "attempt": 7,
+      "submittedAt": "2026-12-16T06:27:25.7485637+00:00",
+      "pipeline": "baseline",
+      "runId": 49700679366,
+      "scenario": "S1"
+    },
+    {
+      "assessment": {
+        "validity": "valid",
+        "signals": [
+          {
+            "step": "Unit tests",
+            "evidence": "baseline-unit in archived raw/block-06-S1/advanced/job-153210707695.log and diagnostic artifacts",
+            "job": "Backend — NestJS",
+            "kind": "blocking"
+          }
+        ],
+        "evidence": "Official block-06-S1 advanced, https://github.com/LucasEspitia/ColMaps/actions/runs/49700679365; ",
+        "measuredDegradation": false
+      },
+      "checkoutSha": "6eac7f097fee030bd03b8f1061ac31f7989c6598",
+      "pair": "block-06-S1",
+      "attempt": 7,
+      "submittedAt": "2026-12-16T06:29:16.8021973+00:00",
+      "pipeline": "advanced",
+      "runId": 49700679365,
+      "scenario": "S1"
+    }
+  ],
+  "repository": "LucasEspitia/ColMaps"
+}

@@ -1,0 +1,14 @@
+{
+    "baseSha":  "85cbb1bce71f99f888fc7da2022e142ee031f7ad",
+    "protocolSha":  "69fe943daad7c8c7a5f7e93cc5ee2b072016fea3",
+    "repetitions":  6,
+    "recordedAt":  "2026-12-16T02:19:30.3324771+00:00",
+    "order":  [
+                  "01234",
+                  "12340",
+                  "23401",
+                  "34012",
+                  "40123",
+                  "04321"
+              ]
+}
