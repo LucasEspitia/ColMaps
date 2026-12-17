@@ -13,6 +13,7 @@ import type { FeatureCategory } from '../../../../shared/poi/feature-category';
   template: `
     <tui-root>
       <app-map-toolbar
+        [compact]="compact()"
         [islandsActive]="islandsActive()"
         [highContrast]="highContrast()"
         [basemap]="basemap()"
@@ -25,6 +26,7 @@ import type { FeatureCategory } from '../../../../shared/poi/feature-category';
   `,
 })
 class TestHost {
+  readonly compact = signal(false);
   readonly selected = signal<FeatureCategory[]>([]);
   readonly basemap = signal<import('../../config/basemaps').BasemapId>('liberty');
   readonly highContrast = signal(false);
@@ -53,6 +55,22 @@ describe('MapToolbar', () => {
   });
 
   afterEach(() => vi.unstubAllGlobals());
+
+  it('keeps quick filters in sync with multi-selection and removes them individually', async () => {
+    fixture.componentInstance.compact.set(true);
+    await fixture.whenStable();
+    const chips = element.querySelectorAll<HTMLButtonElement>('.category-rail button');
+    expect(chips.length).toBe(CATEGORY_OPTIONS.length);
+    chips[0].click();
+    await fixture.whenStable();
+    chips[1].click();
+    await fixture.whenStable();
+    expect(chips[0].getAttribute('aria-pressed')).toBe('true');
+    expect(chips[1].getAttribute('aria-pressed')).toBe('true');
+    chips[0].click();
+    await fixture.whenStable();
+    expect(fixture.componentInstance.selected()).toEqual([CATEGORY_OPTIONS[1].id]);
+  });
 
   async function open(): Promise<HTMLElement> {
     trigger.focus();

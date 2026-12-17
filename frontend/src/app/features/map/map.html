@@ -5,7 +5,10 @@
   <!-- Floating exploration controls -->
   <app-map-toolbar
     class="relative z-20 mx-3 mt-3 shrink-0 sm:mx-5 sm:mt-5 sm:self-start"
-    [class.short-map-hidden]="selectedPoi() !== null"
+    [class.mobile-toolbar]="compact()"
+    [compact]="compact()"
+    [previewOpen]="selectedPoi() !== null"
+    (panelOpened)="closePoiPreview()"
     [highContrast]="highContrast()"
     [basemap]="basemap()"
     [basemapLoading]="basemapLoading()"
@@ -32,6 +35,8 @@
   @if (selectedPoi(); as poi) {
     <app-poi-preview
       class="relative z-10 mx-4 mt-auto mb-4 flex min-h-0 flex-col pt-2 md:ml-auto md:w-96"
+      [class.compact-preview]="compact()"
+      [compact]="compact()"
       [poi]="poi"
       [detailState]="poiDetailState()"
       (closed)="closePoiPreview()"

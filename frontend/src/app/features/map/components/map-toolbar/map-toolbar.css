@@ -15,31 +15,104 @@
   min-block-size: 2.75rem;
 }
 
-/* On short screens the dock and a full panel cannot stack. */
-@media (max-height: 600px) {
-  :host(.short-map-hidden) {
-    display: none;
+.desktop-panel {
+  position: absolute;
+  inset: 100% auto auto 0;
+  z-index: 30;
+  margin-top: 0.5rem;
+  width: min(32rem, 100vw - 2rem);
+  max-height: min(52dvh, 30rem);
+}
+
+:host(.mobile-toolbar) {
+  align-self: stretch;
+  margin: 0.5rem max(0.75rem, env(safe-area-inset-right)) 0 max(0.75rem, env(safe-area-inset-left));
+}
+
+.category-rail {
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, black calc(100% - 1.25rem), transparent);
+  padding-right: 1.25rem;
+  touch-action: pan-x pinch-zoom;
+}
+
+.map-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 0.5rem;
+  padding-inline: 0.875rem;
+  min-height: max(44px, 2.75rem);
+  border: 1px solid var(--cm-border);
+  border-radius: 999px;
+  background: var(--cm-surface);
+  color: var(--cm-on-surface);
+  box-shadow: var(--cm-shadow-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.map-pill[aria-pressed='true'] {
+  background: var(--cm-primary);
+  color: var(--cm-on-primary);
+  border-color: var(--cm-primary);
+}
+
+.map-pill:focus-visible {
+  outline: 2px solid var(--cm-focus);
+  outline-offset: -3px;
+}
+
+.map-actions .map-pill {
+  width: max(48px, 2.75rem);
+  aspect-ratio: 1;
+  padding: 0;
+}
+
+.map-sheet {
+  position: fixed;
+  inset: auto 0 max(0.5rem, env(safe-area-inset-bottom));
+  margin: auto;
+  width: min(32rem, 100vw - 1rem);
+  max-width: none;
+  background: transparent;
+  border-radius: var(--cm-radius-lg, 1rem);
+}
+
+.map-sheet::backdrop {
+  background: rgb(0 0 0 / 35%);
+}
+
+.map-sheet section {
+  max-height: 75dvh;
+  overflow-wrap: anywhere;
+}
+
+@media (orientation: landscape) {
+  .map-sheet {
+    inset: 0 max(0.5rem, env(safe-area-inset-right)) 0 auto;
+    width: min(25rem, 78vw);
+    max-height: none;
   }
 
-  #poi-category-panel {
-    position: fixed;
-    inset: auto auto 0.4rem 0.5rem;
-    max-height: calc(100dvh - 6rem);
-    margin: 0;
-    padding: 0.5rem;
+  .map-sheet section {
+    max-height: calc(100dvh - 1rem);
+    padding: 0.625rem;
   }
 
-  header {
+  .map-sheet header {
+    margin-bottom: 0.25rem;
     align-items: center;
-    margin-bottom: 0;
   }
 
-  header p {
-    display: none;
-  }
-
-  footer {
+  .map-sheet footer {
     margin-top: 0;
     padding-top: 0.25rem;
+  }
+
+  .panel-description {
+    display: none;
   }
 }

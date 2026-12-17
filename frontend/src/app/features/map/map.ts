@@ -1,3 +1,4 @@
+import { BreakpointObserver } from '@angular/cdk/layout';
 import { Component, inject, signal, computed, effect, untracked } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { catchError, map, of, startWith, switchMap } from 'rxjs';
@@ -25,6 +26,13 @@ import { Accessibility } from '../../core/accessibility/accessibility.service';
   },
 })
 export class MapComponent {
+  protected readonly compact = toSignal(
+    inject(BreakpointObserver)
+      .observe('(width < 768px), (width < 1024px) and (height <= 600px)')
+      .pipe(map((state) => state.matches)),
+    { initialValue: false },
+  );
+
   private readonly poiService = inject(PoiService);
   private readonly accessibility = inject(Accessibility);
   private normalBasemap: BasemapId = DEFAULT_BASEMAP;

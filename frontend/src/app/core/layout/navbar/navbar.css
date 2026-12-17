@@ -12,3 +12,25 @@
     @apply hover:text-cm-primary;
   }
 }
+
+@media (width < 768px), (width < 1024px) and (height <= 600px) {
+  :host(.map-header) header {
+    min-height: 3.5rem;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  :host(.map-header) .desktop-nav,
+  :host(.map-header) .mobile-nav button span {
+    display: none;
+  }
+
+  :host(.map-header) .mobile-nav {
+    display: block;
+  }
+
+  :host(.map-header) .mobile-nav button {
+    min-width: 44px;
+    padding-inline: 0.625rem;
+    gap: 0;
+  }
+}

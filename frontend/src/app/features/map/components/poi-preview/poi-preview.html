@@ -5,6 +5,8 @@
   <div class="absolute right-4 top-4 z-10 rounded-full bg-cm-surface">
     <button
       tuiButtonX
+      [class.min-w-11]="compact()"
+      [class.min-h-11]="compact()"
       type="button"
       appearance="secondary"
       size="s"
@@ -12,191 +14,208 @@
       (click)="closed.emit()"
     ></button>
   </div>
-  <tui-scrollbar class="min-h-0 overscroll-contain">
-    <header class="flex shrink-0 items-start p-4 pr-16">
-      <div class="min-w-0 space-y-2">
-        <div class="flex flex-wrap items-center gap-2">
-          <span tuiChip size="s" appearance="neutral" class="capitalize">
-            {{ displayCategory() }}
-          </span>
-
-          @if (displaySubcategory(); as subcategory) {
-            <span class="text-xs capitalize text-cm-text-muted">
-              {{ subcategory }}
+  @if (compact() && !expanded()) {
+    <div class="overflow-y-auto overscroll-contain p-3 pr-16">
+      <p class="text-xs capitalize text-cm-text-muted">{{ displayCategory() }}</p>
+      <h2 class="line-clamp-2 text-base font-semibold">{{ displayName() }}</h2>
+      <button
+        tuiButton
+        type="button"
+        size="m"
+        appearance="secondary"
+        class="mt-1"
+        (click)="expanded.set(true)"
+      >
+        View details
+      </button>
+    </div>
+  } @else {
+    <tui-scrollbar class="min-h-0 overscroll-contain">
+      <header class="flex shrink-0 items-start p-4 pr-16">
+        <div class="min-w-0 space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span tuiChip size="s" appearance="neutral" class="capitalize">
+              {{ displayCategory() }}
             </span>
-          }
-        </div>
 
-        <h2 class="text-xl font-semibold leading-tight">
-          {{ displayName() }}
-        </h2>
-
-        @if (detail(); as poiDetail) {
-          @if (poiDetail.stars !== null || poiDetail.brand) {
-            <div class="flex flex-wrap items-center gap-2 text-sm">
-              @if (poiDetail.stars !== null) {
-                <span class="inline-flex items-center gap-1">
-                  <tui-icon icon="@tui.star" class="text-cm-accent" aria-hidden="true" />
-                  {{ poiDetail.stars }}-star classification
-                </span>
-              }
-
-              @if (poiDetail.brand) {
-                <span class="text-cm-text-muted">
-                  {{ poiDetail.brand }}
-                </span>
-              }
-            </div>
-          }
-        }
-      </div>
-    </header>
-
-    <div class="space-y-4 border-t border-cm-border p-4">
-      @switch (detailState().status) {
-        @case ('loading') {
-          <div class="flex items-center gap-3 py-4" role="status">
-            <tui-loader size="s" aria-hidden="true" />
-            <span class="text-sm text-cm-text-muted"> Loading place details... </span>
+            @if (displaySubcategory(); as subcategory) {
+              <span class="text-xs capitalize text-cm-text-muted">
+                {{ subcategory }}
+              </span>
+            }
           </div>
-        }
 
-        @case ('error') {
-          <p role="alert" class="text-sm text-cm-text-muted">
-            Additional information is unavailable.
-          </p>
-        }
+          <h2 class="text-xl font-semibold leading-tight">
+            {{ displayName() }}
+          </h2>
 
-        @case ('success') {
           @if (detail(); as poiDetail) {
-            <!-- Address -->
-            @if (poiDetail.address) {
-              <div class="flex items-start gap-3">
-                <tui-icon
-                  icon="@tui.map-pin"
-                  class="shrink-0 text-cm-text-muted"
-                  aria-hidden="true"
-                />
-                <p class="min-w-0 text-sm">
-                  {{ poiDetail.address }}
-                </p>
+            @if (poiDetail.stars !== null || poiDetail.brand) {
+              <div class="flex flex-wrap items-center gap-2 text-sm">
+                @if (poiDetail.stars !== null) {
+                  <span class="inline-flex items-center gap-1">
+                    <tui-icon icon="@tui.star" class="text-cm-accent" aria-hidden="true" />
+                    {{ poiDetail.stars }}-star classification
+                  </span>
+                }
+
+                @if (poiDetail.brand) {
+                  <span class="text-cm-text-muted">
+                    {{ poiDetail.brand }}
+                  </span>
+                }
               </div>
             }
+          }
+        </div>
+      </header>
 
-            <!-- Description -->
-            @if (poiDetail.description) {
-              <p class="text-sm leading-relaxed">
-                {{ poiDetail.description }}
-              </p>
-            }
+      <div class="space-y-4 border-t border-cm-border p-4">
+        @switch (detailState().status) {
+          @case ('loading') {
+            <div class="flex items-center gap-3 py-4" role="status">
+              <tui-loader size="s" aria-hidden="true" />
+              <span class="text-sm text-cm-text-muted"> Loading place details... </span>
+            </div>
+          }
 
-            <!-- Facilities -->
-            @if (chips().length) {
-              <section
-                class="space-y-3 border-t border-cm-border pt-4"
-                aria-labelledby="poi-facilities-heading"
-              >
-                <h3 id="poi-facilities-heading" class="text-sm font-semibold">
-                  Facilities & services
-                </h3>
+          @case ('error') {
+            <p role="alert" class="text-sm text-cm-text-muted">
+              Additional information is unavailable.
+            </p>
+          }
 
-                <ul class="flex flex-wrap gap-2">
-                  @for (chip of chips(); track chip.label) {
-                    <li>
-                      <span tuiChip size="s" appearance="neutral" [iconStart]="chip.icon">
-                        {{ chip.label }}
-                      </span>
-                    </li>
-                  }
-                </ul>
-              </section>
-            }
-
-            <!-- Opening hours -->
-            @if (poiDetail.openingHours) {
-              <section class="border-t border-cm-border pt-4">
-                <h3 class="mb-2 text-sm font-semibold">Opening hours</h3>
-
+          @case ('success') {
+            @if (detail(); as poiDetail) {
+              <!-- Address -->
+              @if (poiDetail.address) {
                 <div class="flex items-start gap-3">
                   <tui-icon
-                    icon="@tui.clock"
+                    icon="@tui.map-pin"
                     class="shrink-0 text-cm-text-muted"
                     aria-hidden="true"
                   />
-                  <p class="text-sm text-cm-text-muted">
-                    {{ poiDetail.openingHours }}
+                  <p class="min-w-0 text-sm">
+                    {{ poiDetail.address }}
                   </p>
                 </div>
-              </section>
-            }
+              }
 
-            <!-- Contact -->
-            @if (hasContact()) {
-              <section class="space-y-3 border-t border-cm-border pt-4">
-                <h3 class="text-sm font-semibold">Contact & links</h3>
+              <!-- Description -->
+              @if (poiDetail.description) {
+                <p class="text-sm leading-relaxed">
+                  {{ poiDetail.description }}
+                </p>
+              }
 
-                @if (poiDetail.phone) {
-                  <div class="flex items-center gap-3">
+              <!-- Facilities -->
+              @if (chips().length) {
+                <section
+                  class="space-y-3 border-t border-cm-border pt-4"
+                  aria-labelledby="poi-facilities-heading"
+                >
+                  <h3 id="poi-facilities-heading" class="text-sm font-semibold">
+                    Facilities & services
+                  </h3>
+
+                  <ul class="flex flex-wrap gap-2">
+                    @for (chip of chips(); track chip.label) {
+                      <li>
+                        <span tuiChip size="s" appearance="neutral" [iconStart]="chip.icon">
+                          {{ chip.label }}
+                        </span>
+                      </li>
+                    }
+                  </ul>
+                </section>
+              }
+
+              <!-- Opening hours -->
+              @if (poiDetail.openingHours) {
+                <section class="border-t border-cm-border pt-4">
+                  <h3 class="mb-2 text-sm font-semibold">Opening hours</h3>
+
+                  <div class="flex items-start gap-3">
                     <tui-icon
-                      icon="@tui.phone"
+                      icon="@tui.clock"
                       class="shrink-0 text-cm-text-muted"
                       aria-hidden="true"
                     />
-                    <span class="min-w-0 wrap-break-word text-sm">
-                      {{ poiDetail.phone }}
-                    </span>
+                    <p class="text-sm text-cm-text-muted">
+                      {{ poiDetail.openingHours }}
+                    </p>
                   </div>
-                }
+                </section>
+              }
 
-                @if (poiDetail.email) {
-                  <div class="flex items-center gap-3">
-                    <tui-icon
-                      icon="@tui.mail"
-                      class="shrink-0 text-cm-text-muted"
-                      aria-hidden="true"
-                    />
-                    <span class="min-w-0 break-all text-sm">
-                      {{ poiDetail.email }}
-                    </span>
-                  </div>
-                }
+              <!-- Contact -->
+              @if (hasContact()) {
+                <section class="space-y-3 border-t border-cm-border pt-4">
+                  <h3 class="text-sm font-semibold">Contact & links</h3>
 
-                <div class="flex flex-wrap gap-2 pt-1">
-                  @if (websiteUrl(); as url) {
-                    <a
-                      tuiButton
-                      appearance="secondary"
-                      size="s"
-                      iconStart="@tui.globe"
-                      [href]="url"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Visit website (opens in new tab)"
-                    >
-                      Website
-                    </a>
+                  @if (poiDetail.phone) {
+                    <div class="flex items-center gap-3">
+                      <tui-icon
+                        icon="@tui.phone"
+                        class="shrink-0 text-cm-text-muted"
+                        aria-hidden="true"
+                      />
+                      <span class="min-w-0 wrap-break-word text-sm">
+                        {{ poiDetail.phone }}
+                      </span>
+                    </div>
                   }
 
-                  @if (facebookUrl(); as url) {
-                    <a
-                      tuiButton
-                      appearance="secondary"
-                      size="s"
-                      iconStart="@tui.facebook"
-                      [href]="url"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Visit Facebook (opens in new tab)"
-                    >
-                      Facebook
-                    </a>
+                  @if (poiDetail.email) {
+                    <div class="flex items-center gap-3">
+                      <tui-icon
+                        icon="@tui.mail"
+                        class="shrink-0 text-cm-text-muted"
+                        aria-hidden="true"
+                      />
+                      <span class="min-w-0 break-all text-sm">
+                        {{ poiDetail.email }}
+                      </span>
+                    </div>
                   }
-                </div>
-              </section>
+
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    @if (websiteUrl(); as url) {
+                      <a
+                        tuiButton
+                        appearance="secondary"
+                        size="s"
+                        iconStart="@tui.globe"
+                        [href]="url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Visit website (opens in new tab)"
+                      >
+                        Website
+                      </a>
+                    }
+
+                    @if (facebookUrl(); as url) {
+                      <a
+                        tuiButton
+                        appearance="secondary"
+                        size="s"
+                        iconStart="@tui.facebook"
+                        [href]="url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Visit Facebook (opens in new tab)"
+                      >
+                        Facebook
+                      </a>
+                    }
+                  </div>
+                </section>
+              }
             }
           }
         }
-      }
-    </div>
-  </tui-scrollbar>
+      </div>
+    </tui-scrollbar>
+  }
 </article>

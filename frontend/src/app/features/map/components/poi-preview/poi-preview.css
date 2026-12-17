@@ -1,0 +1,11 @@
+:host(.compact-preview) {
+  margin-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@media (orientation: landscape) {
+  :host(.compact-preview) {
+    width: min(24rem, 55vw);
+    margin-left: auto;
+    margin-right: max(0.75rem, env(safe-area-inset-right));
+  }
+}

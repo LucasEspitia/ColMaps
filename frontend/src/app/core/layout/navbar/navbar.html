@@ -14,7 +14,7 @@
     </a>
 
     <!-- Desktop navigation and actions -->
-    <div class="hidden items-center gap-2 @min-[44rem]:flex">
+    <div class="desktop-nav hidden items-center gap-2 @min-[44rem]:flex">
       <nav aria-label="Main navigation" class="flex items-center gap-2">
         @for (item of navigationItems; track item.route) {
           <a
@@ -43,7 +43,7 @@
     </div>
 
     <!-- Mobile menu button -->
-    <div class="@min-[44rem]:hidden">
+    <div class="mobile-nav @min-[44rem]:hidden">
       <button
         #mobileMenuTrigger
         tuiButton
@@ -56,7 +56,7 @@
         [attr.aria-expanded]="menuOpen()"
         (click)="menuOpen.set(true)"
       >
-        Menu
+        <span>Menu</span>
       </button>
     </div>
   </div>

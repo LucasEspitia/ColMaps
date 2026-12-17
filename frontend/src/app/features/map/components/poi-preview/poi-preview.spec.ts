@@ -3,6 +3,23 @@ import { TestBed } from '@angular/core/testing';
 import { PoiPreview } from './poi-preview';
 
 describe('PoiPreview', () => {
+  it('starts compact and resets expanded details when a different marker is selected', () => {
+    const fixture = TestBed.createComponent(PoiPreview);
+    const poi = { id: 'N/1', name: 'Museo', category: 'attractions' };
+    fixture.componentRef.setInput('compact', true);
+    fixture.componentRef.setInput('poi', poi);
+    fixture.componentRef.setInput('detailState', { status: 'loading' });
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('tui-scrollbar')).toBeNull();
+    el.querySelector<HTMLButtonElement>('button[tuiButton]')!.click();
+    fixture.detectChanges();
+    expect(el.querySelector('tui-scrollbar')).not.toBeNull();
+    fixture.componentRef.setInput('poi', { ...poi, id: 'N/2' });
+    fixture.detectChanges();
+    expect(el.textContent).toContain('View details');
+  });
+
   it('should display the selected POI and emit when the close button is clicked', () => {
     TestBed.configureTestingModule({ imports: [PoiPreview] });
     const fixture = TestBed.createComponent(PoiPreview);

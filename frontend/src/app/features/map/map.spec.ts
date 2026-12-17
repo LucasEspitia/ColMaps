@@ -30,6 +30,9 @@ class MapCanvasStub {
 
 @Component({ selector: 'app-map-toolbar', template: '' })
 class MapToolbarStub {
+  readonly compact = input(false);
+  readonly previewOpen = input(false);
+  readonly panelOpened = output<void>();
   readonly islandsActive = input(false);
   readonly explorationAreaChanged = output<void>();
   readonly highContrast = input(false);
@@ -43,6 +46,7 @@ class MapToolbarStub {
 
 @Component({ selector: 'app-poi-preview', template: '' })
 class PoiPreviewStub {
+  readonly compact = input(false);
   readonly poi = input.required<PoiSelection>();
   readonly detailState = input.required<PoiDetailState>();
   readonly closed = output<void>();
