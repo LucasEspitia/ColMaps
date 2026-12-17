@@ -1,10 +1,11 @@
 <section
-  class="relative h-full min-h-0 w-full overflow-hidden"
+  class="relative flex h-full flex-col min-h-0 w-full overflow-hidden"
   aria-label="Explore places in Colombia"
 >
   <!-- Floating exploration controls -->
   <app-map-toolbar
-    class="absolute left-3 right-3 top-3 z-20 sm:left-5 sm:right-auto sm:top-5 sm:max-w-[calc(100%-2.5rem)]"
+    class="relative z-20 mx-3 mt-3 shrink-0 sm:mx-5 sm:mt-5 sm:self-start"
+    [class.short-map-hidden]="selectedPoi() !== null"
     [highContrast]="highContrast()"
     [basemap]="basemap()"
     [basemapLoading]="basemapLoading()"
@@ -20,7 +21,7 @@
   <app-map-canvas
     #mapCanvas
     [highContrast]="highContrast()"
-    class="block h-full w-full"
+    class="absolute inset-0 block h-full w-full"
     [basemap]="basemap()"
     (basemapSettled)="onBasemapSettled($event)"
     [categories]="selectedCategories()"
@@ -30,7 +31,7 @@
   <!-- Selected POI -->
   @if (selectedPoi(); as poi) {
     <app-poi-preview
-      class="absolute bottom-4 left-4 right-4 z-10 md:left-auto md:w-96"
+      class="relative z-10 mx-4 mt-auto mb-4 flex min-h-0 flex-col pt-2 md:ml-auto md:w-96"
       [poi]="poi"
       [detailState]="poiDetailState()"
       (closed)="closePoiPreview()"

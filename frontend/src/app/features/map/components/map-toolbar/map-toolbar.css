@@ -14,3 +14,32 @@
   min-inline-size: 2.75rem;
   min-block-size: 2.75rem;
 }
+
+/* On short screens the dock and a full panel cannot stack. */
+@media (max-height: 600px) {
+  :host(.short-map-hidden) {
+    display: none;
+  }
+
+  #poi-category-panel {
+    position: fixed;
+    inset: auto auto 0.4rem 0.5rem;
+    max-height: calc(100dvh - 6rem);
+    margin: 0;
+    padding: 0.5rem;
+  }
+
+  header {
+    align-items: center;
+    margin-bottom: 0;
+  }
+
+  header p {
+    display: none;
+  }
+
+  footer {
+    margin-top: 0;
+    padding-top: 0.25rem;
+  }
+}
