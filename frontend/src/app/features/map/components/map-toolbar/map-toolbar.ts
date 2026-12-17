@@ -1,4 +1,8 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
+  afterNextRender,
+  inject,
+  Injector,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -22,7 +26,19 @@ import type { FeatureCategory } from '../../../../shared/poi/feature-category';
 
 @Component({
   selector: 'app-map-toolbar',
-  imports: [FormsModule, TuiButton, TuiIcon, TuiChip, TuiActiveZone, TuiScrollbar, TuiTextfield, TuiChevron, TuiDataListWrapper, TuiSelect],
+  imports: [
+    NgTemplateOutlet,
+    FormsModule,
+    TuiButton,
+    TuiIcon,
+    TuiChip,
+    TuiActiveZone,
+    TuiScrollbar,
+    TuiTextfield,
+    TuiChevron,
+    TuiDataListWrapper,
+    TuiSelect,
+  ],
   templateUrl: './map-toolbar.html',
   styleUrl: './map-toolbar.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -32,6 +48,24 @@ import type { FeatureCategory } from '../../../../shared/poi/feature-category';
   },
 })
 export class MapToolbar {
+  readonly compact = input(false);
+  readonly previewOpen = input(false);
+  readonly panelOpened = output<void>();
+  protected readonly panel = signal<'categories' | 'styles'>('categories');
+  private readonly injector = inject(Injector);
+  private readonly sheet = viewChild<ElementRef<HTMLDialogElement>>('sheet');
+
+  protected showPanel(panel: 'categories' | 'styles'): void {
+    this.panel.set(panel);
+    this.panelOpened.emit();
+    // Render the requested controls before the dialog assigns initial focus.
+    afterNextRender(() => this.sheet()?.nativeElement.showModal(), { injector: this.injector });
+  }
+
+  protected dismissPanel(): void {
+    this.sheet()?.nativeElement.close();
+  }
+
   readonly highContrast = input(false);
   readonly basemap = input<BasemapId>(DEFAULT_BASEMAP);
   readonly basemapLoading = input(false);
@@ -40,7 +74,9 @@ export class MapToolbar {
   readonly islandsActive = input(false);
   readonly explorationAreaChanged = output<void>();
   protected readonly basemaps = computed(() =>
-    BASEMAPS.filter((style) => (style.id === 'dark') === this.highContrast()).map((style) => style.id),
+    BASEMAPS.filter((style) => (style.id === 'dark') === this.highContrast()).map(
+      (style) => style.id,
+    ),
   );
   protected readonly stringifyBasemap = (id: BasemapId): string =>
     BASEMAPS.find((style) => style.id === id)?.label ?? '';
@@ -86,6 +122,10 @@ export class MapToolbar {
   }
 
   protected closeDropdown(): void {
+    if (this.compact()) {
+      this.dismissPanel();
+      return;
+    }
     this.open.set(false);
     this.categoriesTrigger()?.nativeElement.focus({ preventScroll: true });
   }
@@ -122,5 +162,3 @@ export class MapToolbar {
     this.categoriesChanged.emit(this.selectedCategories().filter((item) => item !== category));
   }
 }
-
-

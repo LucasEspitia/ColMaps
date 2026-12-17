@@ -1,0 +1,38 @@
+/* Keep photography beside the copy on short phones. */
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 1023px) {
+  section {
+    padding-block: 2rem;
+  }
+
+  section > div {
+    padding-inline: 1rem;
+  }
+
+  section .grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  article[tuiCardLarge] {
+    display: contents;
+  }
+
+  article a[tuiCardLarge] {
+    display: grid;
+    grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    padding: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+
+  article a > div {
+    align-self: center;
+  }
+
+  article a > div:first-child {
+    width: 100%;
+    height: clamp(7rem, 36dvh, 10rem);
+    aspect-ratio: auto;
+  }
+}

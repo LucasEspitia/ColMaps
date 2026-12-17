@@ -1,5 +1,5 @@
-import { Component, input, output, computed } from '@angular/core';
-import { TuiButtonX, TuiIcon, TuiLoader, TuiScrollbar } from '@taiga-ui/core';
+import { Component, input, output, computed, linkedSignal } from '@angular/core';
+import { TuiButton, TuiButtonX, TuiIcon, TuiLoader, TuiScrollbar } from '@taiga-ui/core';
 import { TuiChip } from '@taiga-ui/kit';
 
 import { PoiSelection } from '../../models/poi-selection';
@@ -23,14 +23,20 @@ function safeHttpUrl(value: string | null): string | null {
 }
 @Component({
   selector: 'app-poi-preview',
-  imports: [TuiButtonX, TuiIcon, TuiLoader, TuiScrollbar, TuiChip],
+  imports: [TuiButton, TuiButtonX, TuiIcon, TuiLoader, TuiScrollbar, TuiChip],
   templateUrl: './poi-preview.html',
+  styleUrl: './poi-preview.css',
   host: {
     class: 'block',
   },
 })
 export class PoiPreview {
   readonly poi = input.required<PoiSelection>();
+  readonly compact = input(false);
+  protected readonly expanded = linkedSignal({
+    source: () => this.poi().id,
+    computation: () => false,
+  });
   readonly detailState = input.required<PoiDetailState>();
   readonly closed = output<void>();
 

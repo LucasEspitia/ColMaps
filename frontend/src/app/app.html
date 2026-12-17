@@ -4,7 +4,7 @@
     [class.h-dvh]="isFullscreen()"
     [class.overflow-hidden]="isFullscreen()"
   >
-    <app-navbar class="shrink-0" />
+    <app-navbar [class.map-header]="isFullscreen()" class="shrink-0" />
 
     <app-accessibility-panel />
 

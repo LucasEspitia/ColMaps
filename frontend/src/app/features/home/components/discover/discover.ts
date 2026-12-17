@@ -14,6 +14,7 @@ interface DiscoverCard {
 @Component({
   selector: 'app-discover',
   imports: [TuiCardLarge, RouterLink],
+  styleUrl: './discover.css',
   templateUrl: './discover.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -1,180 +1,310 @@
-<div
-  class="relative flex max-w-full flex-col items-start gap-2"
-  (tuiActiveZoneChange)="onActiveZoneChange($event)"
->
-  <!-- Floating control dock -->
-  <div
-    class="inline-flex max-w-full flex-wrap items-center gap-y-1 rounded-cm-lg border border-cm-border bg-cm-surface p-1.5 shadow-cm-md"
-  >
+@if (compact()) {
+  <div class="flex min-w-0 items-center gap-2">
     <button
-      #categoriesTrigger
-      tuiButton
       type="button"
+      tuiButton
       appearance="primary"
       size="m"
+      class="shrink-0 rounded-full!"
       iconStart="@tui.sliders-horizontal"
-      [attr.aria-expanded]="open()"
-      [attr.aria-controls]="open() ? 'poi-category-panel' : null"
+      aria-haspopup="dialog"
       [attr.aria-label]="
         'Categories: filter points of interest, ' + selectedCategories().length + ' selected'
       "
-      (click)="toggleDropdown()"
+      (click)="showPanel('categories')"
     >
-      Categories
-
-      @if (selectedCategories().length > 0) {
-        ({{ selectedCategories().length }})
-      }
+      {{ selectedCategories().length || 'Filters' }}
     </button>
-    <div class="ml-2 flex min-w-0 items-center gap-1 text-cm-on-surface">
-      <tui-icon icon="@tui.layers" aria-hidden="true" />
-      <tui-textfield class="w-36 max-w-full" tuiChevron tuiTextfieldSize="m" [tuiTextfieldCleaner]="false" [stringify]="stringifyBasemap">
-        <input tuiSelect aria-label="Basemap style" [ngModel]="basemap()"
-          [disabled]="basemapLoading()" (ngModelChange)="selectBasemap($event)" />
-        <tui-data-list-wrapper *tuiDropdown [items]="basemaps()" />
-      </tui-textfield>
-    </div>
-    <button tuiButton type="button" appearance="secondary" size="m" iconStart="@tui.map-pin"
-      class="ml-2" (click)="explorationAreaChanged.emit()">{{ islandsActive() ? 'Back to Colombia' : 'Explore the islands' }}</button>
-  </div>
-
-  <!-- Inline disclosure panel -->
-  @if (open()) {
-    <section
-      id="poi-category-panel"
-      role="region"
-      aria-labelledby="poi-category-heading"
-      class="@container absolute left-0 top-full z-30 mt-2 flex w-[min(32rem,calc(100vw-2rem))] max-h-[min(52dvh,30rem)] flex-col overflow-hidden rounded-cm-lg border border-cm-border bg-cm-surface p-4 text-cm-on-surface shadow-cm-md"
+    <div
+      class="category-rail flex min-w-0 gap-2 overflow-x-auto overscroll-x-contain py-1"
+      role="group"
+      aria-label="Quick category filters"
     >
-      <!-- Header -->
-      <header class="mb-4 flex shrink-0 items-start justify-between gap-3">
-        <div class="space-y-1">
-          <h1 id="poi-category-heading" class="text-base font-semibold">Explore by category</h1>
-
-          <p class="text-xs text-cm-text-muted">Choose the places you want to discover</p>
-        </div>
-
+      @for (category of categories; track category.id) {
         <button
           type="button"
-          class="min-h-11 shrink-0 rounded-cm-sm px-2 py-1 text-xs font-medium text-cm-primary hover:bg-cm-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cm-focus disabled:opacity-50"
-          [disabled]="selectedCategories().length === 0"
-          (click)="clearFilters()"
+          class="map-pill"
+          [attr.aria-pressed]="isSelected(category.id)"
+          (click)="toggleCategory(category.id)"
         >
-          Clear all
+          <tui-icon [icon]="category.icon" aria-hidden="true" />
+          {{ category.label }}
+          @if (isSelected(category.id)) {
+            <tui-icon icon="@tui.check" aria-hidden="true" />
+          }
         </button>
-      </header>
-
-      <!-- Scrollable categories -->
-      <tui-scrollbar class="min-h-0 flex-1 overscroll-contain" role="group" aria-label="Categories">
-        <div class="grid grid-cols-1 gap-2 py-1 pl-1 pr-3 @min-[23.5rem]:grid-cols-2">
-          @for (category of categories; track category.id) {
+      }
+    </div>
+  </div>
+  @if (!previewOpen()) {
+    <div class="map-actions absolute right-0 top-full mt-2 grid gap-2">
+      <button
+        class="map-pill"
+        type="button"
+        aria-haspopup="dialog"
+        aria-label="Map style"
+        title="Map style"
+        (click)="showPanel('styles')"
+      >
+        <tui-icon icon="@tui.layers" aria-hidden="true" />
+      </button>
+      <button
+        class="map-pill"
+        type="button"
+        [attr.aria-pressed]="islandsActive()"
+        [attr.aria-label]="islandsActive() ? 'Back to Colombia' : 'Explore the islands'"
+        [title]="islandsActive() ? 'Back to Colombia' : 'Explore the islands'"
+        (click)="explorationAreaChanged.emit()"
+      >
+        <tui-icon [icon]="islandsActive() ? '@tui.map' : '@tui.tree-palm'" aria-hidden="true" />
+      </button>
+    </div>
+  }
+  <dialog
+    #sheet
+    class="map-sheet"
+    [attr.aria-label]="panel() === 'categories' ? 'Categories' : 'Map style'"
+    closedby="any"
+  >
+    @if (panel() === 'categories') {
+      <ng-container [ngTemplateOutlet]="filters" />
+    } @else {
+      <section class="flex min-h-0 flex-col rounded-cm-lg bg-cm-surface p-4 text-cm-on-surface">
+        <header class="mb-3 flex items-center justify-between gap-2">
+          <h2 class="font-semibold">Map style</h2>
+          <button type="button" tuiButton appearance="secondary" size="m" (click)="dismissPanel()">
+            Done
+          </button>
+        </header>
+        <div class="grid gap-2 overflow-y-auto overscroll-contain">
+          @for (style of basemaps(); track style) {
             <button
               type="button"
-              class="flex min-h-14 w-full items-center gap-2 rounded-cm-md border p-2.5 text-left transition-colors hover:bg-cm-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cm-focus"
-              [class.border-cm-primary]="isSelected(category.id)"
-              [class.bg-cm-surface-pressed]="isSelected(category.id)"
-              [class.border-cm-border]="!isSelected(category.id)"
-              [class.bg-cm-surface]="!isSelected(category.id)"
-              [attr.aria-pressed]="isSelected(category.id)"
-              (click)="toggleCategory(category.id)"
+              class="map-pill"
+              [attr.aria-pressed]="style === basemap()"
+              [disabled]="basemapLoading()"
+              (click)="selectBasemap(style); dismissPanel()"
             >
-              <!-- Icon -->
-              <span
-                class="grid size-9 shrink-0 place-items-center rounded-cm-sm"
-                [class.bg-cm-primary]="isSelected(category.id)"
-                [class.text-cm-on-primary]="isSelected(category.id)"
-                [class.bg-cm-surface-hover]="!isSelected(category.id)"
-                [class.text-cm-text-muted]="!isSelected(category.id)"
-              >
-                <tui-icon [icon]="category.icon" aria-hidden="true" />
-              </span>
-
-              <!-- Label -->
-              <span class="min-w-0 flex-1 text-xs font-medium">
-                {{ category.label }}
-              </span>
-
-              <!-- Selected indicator -->
-              @if (isSelected(category.id)) {
-                <tui-icon
-                  icon="@tui.check-circle-2"
-                  class="shrink-0 text-cm-primary"
-                  aria-hidden="true"
-                />
+              {{ stringifyBasemap(style) }}
+              @if (style === basemap()) {
+                <tui-icon icon="@tui.check" aria-hidden="true" />
               }
             </button>
           }
         </div>
-      </tui-scrollbar>
-
-      <!-- Footer -->
-      <footer
-        class="mt-4 flex shrink-0 items-center justify-between gap-3 border-t border-cm-border pt-3"
-      >
-        <span class="text-xs text-cm-text-muted"> {{ selectedCategories().length }} selected </span>
-
-        <button tuiButton type="button" appearance="primary" size="m" (click)="closeDropdown()">
-          Done
-        </button>
-      </footer>
-    </section>
-  }
-
-  <span role="status" class="sr-only">{{ basemapLoading() ? 'Loading basemap' : basemapError() ? 'Basemap could not be loaded; previous style restored' : 'Basemap: ' + basemap() }}</span>
-
-  @if (basemapError()) {
-    <p class="rounded-cm-sm bg-cm-surface px-2 py-1 text-sm text-cm-on-surface shadow-cm-sm">Basemap could not be loaded. Previous style restored.</p>
-  }
-
-  <!-- Screen reader announcement -->
-  <span class="sr-only" role="status">
-    {{ selectedCategories().length }} category filters selected
-  </span>
-
-  <!-- Active filters -->
-  @if (!open() && activeCategories().length > 0) {
+      </section>
+    }
+  </dialog>
+} @else {
+  <div
+    class="relative flex max-w-full flex-col items-start gap-2"
+    (tuiActiveZoneChange)="onActiveZoneChange($event)"
+  >
+    <!-- Floating control dock -->
     <div
-      class="flex max-w-full flex-wrap items-center gap-1.5"
-      role="group"
-      aria-label="Active category filters"
+      class="inline-flex max-w-full flex-wrap items-center gap-y-1 rounded-cm-lg border border-cm-border bg-cm-surface p-1.5 shadow-cm-md"
     >
-      @for (category of visibleCategories(); track category.id) {
-        <span tuiChip size="s" appearance="custom" class="cm-filter-chip max-w-full">
-          <span class="inline-flex min-w-0 items-center gap-2">
-            <tui-icon [icon]="category.icon" class="shrink-0" aria-hidden="true" />
+      <button
+        #categoriesTrigger
+        tuiButton
+        type="button"
+        appearance="primary"
+        size="m"
+        iconStart="@tui.sliders-horizontal"
+        [attr.aria-expanded]="open()"
+        [attr.aria-controls]="open() ? 'poi-category-panel' : null"
+        [attr.aria-label]="
+          'Categories: filter points of interest, ' + selectedCategories().length + ' selected'
+        "
+        (click)="toggleDropdown()"
+      >
+        Categories
 
-            <span class="truncate text-xs font-medium">
+        @if (selectedCategories().length > 0) {
+          ({{ selectedCategories().length }})
+        }
+      </button>
+      <div class="ml-2 flex min-w-0 items-center gap-1 text-cm-on-surface">
+        <tui-icon icon="@tui.layers" aria-hidden="true" />
+        <tui-textfield
+          class="w-36 max-w-full"
+          tuiChevron
+          tuiTextfieldSize="m"
+          [tuiTextfieldCleaner]="false"
+          [stringify]="stringifyBasemap"
+        >
+          <input
+            tuiSelect
+            aria-label="Basemap style"
+            [ngModel]="basemap()"
+            [disabled]="basemapLoading()"
+            (ngModelChange)="selectBasemap($event)"
+          />
+          <tui-data-list-wrapper *tuiDropdown [items]="basemaps()" />
+        </tui-textfield>
+      </div>
+      <button
+        tuiButton
+        type="button"
+        appearance="secondary"
+        size="m"
+        [iconStart]="islandsActive() ? '@tui.map' : '@tui.tree-palm'"
+        class="ml-2"
+        (click)="explorationAreaChanged.emit()"
+      >
+        {{ islandsActive() ? 'Back to Colombia' : 'Explore the islands' }}
+      </button>
+    </div>
+
+    <!-- Inline disclosure panel -->
+    @if (open()) {
+      <ng-container [ngTemplateOutlet]="filters" />
+    }
+
+    <!-- Active filters -->
+    @if (!open() && activeCategories().length > 0) {
+      <div
+        class="flex max-w-full flex-wrap items-center gap-1.5"
+        role="group"
+        aria-label="Active category filters"
+      >
+        @for (category of visibleCategories(); track category.id) {
+          <span tuiChip size="s" appearance="custom" class="cm-filter-chip max-w-full">
+            <span class="inline-flex min-w-0 items-center gap-2">
+              <tui-icon [icon]="category.icon" class="shrink-0" aria-hidden="true" />
+
+              <span class="truncate text-xs font-medium">
+                {{ category.label }}
+              </span>
+            </span>
+
+            <button
+              tuiIconButton
+              type="button"
+              iconStart="@tui.x"
+              appearance="icon"
+              class="cm-remove-filter"
+              [attr.aria-label]="'Remove ' + category.label + ' filter'"
+              (click.stop)="removeCategory(category.id)"
+            >
+              Remove {{ category.label }} filter
+            </button>
+          </span>
+        }
+
+        @if (hiddenCategoryCount() > 0) {
+          <button
+            type="button"
+            class="min-h-11 rounded-full border border-cm-border bg-cm-surface px-3 text-xs font-medium text-cm-on-surface shadow-cm-sm hover:bg-cm-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cm-focus"
+            [attr.aria-label]="'Show all ' + activeCategories().length + ' selected categories'"
+            (click)="showAllCategories()"
+          >
+            +{{ hiddenCategoryCount() }} more
+          </button>
+        }
+      </div>
+    }
+  </div>
+}
+<span role="status" class="sr-only">{{
+  basemapLoading()
+    ? 'Loading basemap'
+    : basemapError()
+      ? 'Basemap could not be loaded; previous style restored'
+      : 'Basemap: ' + basemap()
+}}</span>
+
+@if (basemapError()) {
+  <p class="rounded-cm-sm bg-cm-surface px-2 py-1 text-sm text-cm-on-surface shadow-cm-sm">
+    Basemap could not be loaded. Previous style restored.
+  </p>
+}
+
+<!-- Screen reader announcement -->
+<span class="sr-only" role="status">
+  {{ selectedCategories().length }} category filters selected
+</span>
+
+<ng-template #filters>
+  <section
+    id="poi-category-panel"
+    [class.desktop-panel]="!compact()"
+    role="region"
+    aria-labelledby="poi-category-heading"
+    class="@container flex flex-col overflow-hidden rounded-cm-lg border border-cm-border bg-cm-surface p-4 text-cm-on-surface shadow-cm-md"
+  >
+    <!-- Header -->
+    <header class="mb-4 flex shrink-0 items-start justify-between gap-3">
+      <div class="min-w-0 space-y-1">
+        <h1 id="poi-category-heading" class="text-base font-semibold">Explore by category</h1>
+
+        <p class="panel-description text-xs text-cm-text-muted">
+          Choose the places you want to discover
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="min-h-11 shrink-0 rounded-cm-sm px-2 py-1 text-xs font-medium text-cm-primary hover:bg-cm-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cm-focus disabled:opacity-50"
+        [disabled]="selectedCategories().length === 0"
+        (click)="clearFilters()"
+      >
+        Clear all
+      </button>
+    </header>
+
+    <!-- Scrollable categories -->
+    <tui-scrollbar class="min-h-0 flex-1 overscroll-contain" role="group" aria-label="Categories">
+      <div class="grid grid-cols-1 gap-2 py-1 pl-1 pr-3 @min-[23.5rem]:grid-cols-2">
+        @for (category of categories; track category.id) {
+          <button
+            type="button"
+            class="flex min-h-14 w-full items-center gap-2 rounded-cm-md border p-2.5 text-left transition-colors hover:bg-cm-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cm-focus"
+            [class.border-cm-primary]="isSelected(category.id)"
+            [class.bg-cm-surface-pressed]="isSelected(category.id)"
+            [class.border-cm-border]="!isSelected(category.id)"
+            [class.bg-cm-surface]="!isSelected(category.id)"
+            [attr.aria-pressed]="isSelected(category.id)"
+            (click)="toggleCategory(category.id)"
+          >
+            <!-- Icon -->
+            <span
+              class="grid size-9 shrink-0 place-items-center rounded-cm-sm"
+              [class.bg-cm-primary]="isSelected(category.id)"
+              [class.text-cm-on-primary]="isSelected(category.id)"
+              [class.bg-cm-surface-hover]="!isSelected(category.id)"
+              [class.text-cm-text-muted]="!isSelected(category.id)"
+            >
+              <tui-icon [icon]="category.icon" aria-hidden="true" />
+            </span>
+
+            <!-- Label -->
+            <span class="min-w-0 flex-1 text-xs font-medium">
               {{ category.label }}
             </span>
-          </span>
 
-          <button
-            tuiIconButton
-            type="button"
-            iconStart="@tui.x"
-            appearance="icon"
-            class="cm-remove-filter"
-            [attr.aria-label]="'Remove ' + category.label + ' filter'"
-            (click.stop)="removeCategory(category.id)"
-          >
-            Remove {{ category.label }} filter
+            <!-- Selected indicator -->
+            @if (isSelected(category.id)) {
+              <tui-icon
+                icon="@tui.check-circle-2"
+                class="shrink-0 text-cm-primary"
+                aria-hidden="true"
+              />
+            }
           </button>
-        </span>
-      }
+        }
+      </div>
+    </tui-scrollbar>
 
-      @if (hiddenCategoryCount() > 0) {
-        <button
-          type="button"
-          class="min-h-11 rounded-full border border-cm-border bg-cm-surface px-3 text-xs font-medium text-cm-on-surface shadow-cm-sm hover:bg-cm-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cm-focus"
-          [attr.aria-label]="'Show all ' + activeCategories().length + ' selected categories'"
-          (click)="showAllCategories()"
-        >
-          +{{ hiddenCategoryCount() }} more
-        </button>
-      }
-    </div>
-  }
-</div>
+    <!-- Footer -->
+    <footer
+      class="mt-4 flex shrink-0 items-center justify-between gap-3 border-t border-cm-border pt-3"
+    >
+      <span class="text-xs text-cm-text-muted"> {{ selectedCategories().length }} selected </span>
 
-
-
+      <button tuiButton type="button" appearance="primary" size="m" (click)="closeDropdown()">
+        Done
+      </button>
+    </footer>
+  </section>
+</ng-template>
