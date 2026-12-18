@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   frontend:
-    name: Frontend — Angular
+    name: CI — Angular
     runs-on: ubuntu-latest
 
     defaults:
@@ -42,7 +42,7 @@ jobs:
         run: npm run build
 
   backend:
-    name: Backend — NestJS
+    name: CI — NestJS
     runs-on: ubuntu-latest
 
     defaults:
