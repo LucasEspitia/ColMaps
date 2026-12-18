@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: colmaps-production
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   deploy:
@@ -49,14 +49,30 @@ jobs:
           test -s "$RUNNER_TEMP/colmaps-ssh/id_ed25519"
           test -s "$RUNNER_TEMP/colmaps-ssh/known_hosts"
 
+      - name: Recheck main after queue and environment approval
+        id: latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          latest="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq '.sha')"
+          [[ "$latest" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          if [[ "$TARGET_SHA" != "$latest" ]]; then
+            echo "::notice::Skipping superseded commit $TARGET_SHA"
+            echo "Deployment skipped. Main advanced to $latest." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "deploy=true" >> "$GITHUB_OUTPUT"
+
       - name: Deploy approved commit
+        if: steps.latest.outputs.deploy == 'true'
         env:
           SSH_HOST: ${{ secrets.COLMAPS_CD_HOST }}
           TARGET_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
-
-          [[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
 
           ssh -T \
             -o BatchMode=yes \
@@ -67,17 +83,11 @@ jobs:
             -i "$RUNNER_TEMP/colmaps-ssh/id_ed25519" \
             "colmaps-cd@$SSH_HOST" "$TARGET_SHA"
 
-      - name: Verify production website
+      - name: Verify production website and database health
+        if: steps.latest.outputs.deploy == 'true'
         run: |
-          curl \
-            --fail \
-            --silent \
-            --show-error \
-            --location \
-            --retry 5 \
-            --retry-delay 3 \
-            --max-time 30 \
-            https://colmaps.com/ \
-            -o /dev/null
-
-          echo "Production website is reachable"
+          set -euo pipefail
+          options=(--fail --silent --show-error --retry 5 --retry-delay 3 --max-time 30)
+          curl "${options[@]}" --location --output /dev/null https://colmaps.com/
+          curl "${options[@]}" https://colmaps.com/api/health |
+            jq -e '.status == "ok" and .database == "connected" and (.postgis | strings | length > 0)'
