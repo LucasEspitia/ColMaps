@@ -1,0 +1,9 @@
+﻿# RQ1 source inventory
+
+Run `node experiments/rq1/scripts/inventory.mjs` from the repository root with Git history available. [Machine-readable inventory](../../experiments/rq1/results/inventory.json) lists the baseline and changed or added files.
+
+Baseline 1a2b9d06a9065a1f7728083e84626fe9e8d40381 includes the responsive work, so D1–D6 and the mobile map design are not counted as Capacitor changes. The unit is a source file, not lines, effort or a runtime coverage estimate. Denominator = 71 baseline tracked TS, CSS and HTML files in frontend/src excluding tests, server entries, server-only configuration and environment.dev.ts. Numerator = 69 matching working files after CRLF and trailing whitespace at EOF normalization. Unchanged share = 69 / 71 × 100 = **97.18%**.
+
+Components are identified by @Component in the baseline. Their same-stem external HTML and CSS must also be unchanged. All 17/17 match. All 4/4 @Service or @Injectable service files match. These ratios each use their own denominators. app.config.ts and environment.ts changed to gate hydration. The added environment.mobile.ts is a shared mobile adaptation outside the baseline denominator. Workspace, build script and Capacitor config are build configuration.
+
+There is one Android-specific application adaptation in MainActivity.java. An AndroidX Back callback traverses WebView history before delegating root Back to Android. There are no custom iOS runtime files or extra native plugins. The rest of the generated BridgeActivity subclass, manifest, resources and Gradle wiring are scaffolding. The wrapper download settings and corrected example instrumented test package are configuration and test adjustments. iOS scaffolding is pending. Dependencies, generated native files, copied output, tests and measurement scripts are excluded from application reuse. These are source comparisons only. Consult the validation matrix for actual platform functionality.

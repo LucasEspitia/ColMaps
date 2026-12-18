@@ -1,0 +1,380 @@
+{
+  "base": "1a2b9d06a9065a1f7728083e84626fe9e8d40381",
+  "summary": {
+    "all": {
+      "unchanged": 69,
+      "baseline": 71,
+      "percent": 97.18
+    },
+    "component": {
+      "unchanged": 17,
+      "baseline": 17,
+      "percent": 100
+    },
+    "service": {
+      "unchanged": 4,
+      "baseline": 4,
+      "percent": 100
+    }
+  },
+  "added": [
+    "frontend/src/environments/environment.mobile.ts"
+  ],
+  "rows": [
+    {
+      "file": "app/app.config.ts",
+      "category": "support",
+      "unchanged": false
+    },
+    {
+      "file": "app/app.css",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/app.html",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/app.routes.ts",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/app.ts",
+      "category": "component",
+      "unchanged": true
+    },
+    {
+      "file": "app/core/accessibility/accessibility-storage.ts",
+      "category": "service",
+      "unchanged": true
+    },
+    {
+      "file": "app/core/accessibility/accessibility.model.ts",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/core/accessibility/accessibility.service.ts",
+      "category": "service",
+      "unchanged": true
+    },
+    {
+      "file": "app/core/config/api.config.ts",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/core/layout/accessibility-panel/accessibility-panel.css",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/core/layout/accessibility-panel/accessibility-panel.html",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/core/layout/accessibility-panel/accessibility-panel.ts",
+      "category": "component",
+      "unchanged": true
+    },
+    {
+      "file": "app/core/layout/footer/footer.css",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/core/layout/footer/footer.html",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/core/layout/footer/footer.ts",
+      "category": "component",
+      "unchanged": true
+    },
+    {
+      "file": "app/core/layout/navbar/navbar.css",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/core/layout/navbar/navbar.html",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/core/layout/navbar/navbar.ts",
+      "category": "component",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/about/about.html",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/about/about.ts",
+      "category": "component",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/home/components/discover/discover.css",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/home/components/discover/discover.html",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/home/components/discover/discover.ts",
+      "category": "component",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/home/components/explore/explore.html",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/home/components/explore/explore.ts",
+      "category": "component",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/home/components/hero/hero.css",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/home/components/hero/hero.html",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/home/components/hero/hero.ts",
+      "category": "component",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/home/components/highlights/highlights.html",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/home/components/highlights/highlights.ts",
+      "category": "component",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/home/home.css",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/home/home.html",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/home/home.ts",
+      "category": "component",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/map/components/map-canvas/map-canvas.html",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/map/components/map-canvas/map-canvas.ts",
+      "category": "component",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/map/components/map-toolbar/map-toolbar.css",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/map/components/map-toolbar/map-toolbar.html",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/map/components/map-toolbar/map-toolbar.ts",
+      "category": "component",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/map/components/poi-preview/poi-preview.css",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/map/components/poi-preview/poi-preview.html",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/map/components/poi-preview/poi-preview.ts",
+      "category": "component",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/map/config/basemaps.ts",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/map/config/colombia-label-area.ts",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/map/config/map-config.ts",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/map/data-access/poi.service.ts",
+      "category": "service",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/map/data-access/poi.types.ts",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/map/map.html",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/map/map.ts",
+      "category": "component",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/map/models/poi-detail-state.ts",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/map/models/poi-selection.ts",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/quality/components/quality-history-chart/quality-history-chart.css",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/quality/components/quality-history-chart/quality-history-chart.html",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/quality/components/quality-history-chart/quality-history-chart.ts",
+      "category": "component",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/quality/data-access/quality.service.ts",
+      "category": "service",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/quality/data-access/quality.types.ts",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/quality/models/quality-summary-state.ts",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/quality/quality-controls.css",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/quality/quality-select-keyboard.ts",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/quality/quality.css",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/quality/quality.html",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/quality/quality.ts",
+      "category": "component",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/search/search.css",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/search/search.html",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/features/search/search.ts",
+      "category": "component",
+      "unchanged": true
+    },
+    {
+      "file": "app/shared/poi/category-options.ts",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/shared/poi/category-query.ts",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "app/shared/poi/feature-category.ts",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "environments/environment.ts",
+      "category": "support",
+      "unchanged": false
+    },
+    {
+      "file": "index.html",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "main.ts",
+      "category": "support",
+      "unchanged": true
+    },
+    {
+      "file": "styles.css",
+      "category": "support",
+      "unchanged": true
+    }
+  ]
+}

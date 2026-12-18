@@ -42,3 +42,13 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Local native signing files and IDE state
+*.p12
+*.mobileprovision
+*.p8
+*.keystore
+*.jks
+*.xcuserstate
+xcuserdata/
+DerivedData/
