@@ -48,7 +48,6 @@
               "src/styles.css"
             ],
             "server": "src/main.server.ts",
-            "outputMode": "server",
             "security": {
               "allowedHosts": []
             },
@@ -58,6 +57,7 @@
           },
           "configurations": {
             "production": {
+              "outputMode": "server",
               "budgets": [
                 {
                   "type": "initial",
@@ -72,7 +72,29 @@
               ],
               "outputHashing": "all"
             },
+            "mobile": {
+              "outputPath": "dist/mobile",
+              "server": false,
+              "ssr": false,
+              "prerender": false,
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.mobile.ts"
+                }
+              ]
+            },
+            "emulator": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.mobile-dev.ts"
+                }
+              ]
+            },
             "development": {
+              "outputMode": "server",
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true

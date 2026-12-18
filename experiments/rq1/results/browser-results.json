@@ -1,0 +1,154 @@
+{
+  "chrome": "158.0.8127.108",
+  "cases": [
+    {
+      "name": "Packaged browser files without SSR",
+      "status": "PASS",
+      "evidence": "Static startup, menu, canvas, query parameters. No assertion on API results."
+    },
+    {
+      "name": "SSR default /",
+      "status": "PASS",
+      "evidence": [
+        360,
+        390,
+        430,
+        768,
+        1024,
+        1440,
+        800
+      ]
+    },
+    {
+      "name": "SSR default /about",
+      "status": "PASS",
+      "evidence": [
+        360,
+        390,
+        430,
+        768,
+        1024,
+        1440,
+        800
+      ]
+    },
+    {
+      "name": "SSR default /search",
+      "status": "PASS",
+      "evidence": [
+        360,
+        390,
+        430,
+        768,
+        1024,
+        1440,
+        800
+      ]
+    },
+    {
+      "name": "SSR default /quality",
+      "status": "PASS",
+      "evidence": [
+        360,
+        390,
+        430,
+        768,
+        1024,
+        1440,
+        800
+      ]
+    },
+    {
+      "name": "SSR default /map",
+      "status": "PASS",
+      "evidence": [
+        360,
+        390,
+        430,
+        768,
+        1024,
+        1440,
+        800
+      ]
+    },
+    {
+      "name": "SSR enlarged /",
+      "status": "PASS",
+      "evidence": [
+        360,
+        390,
+        430,
+        768,
+        1024,
+        1440,
+        800
+      ]
+    },
+    {
+      "name": "SSR enlarged /about",
+      "status": "PASS",
+      "evidence": [
+        360,
+        390,
+        430,
+        768,
+        1024,
+        1440,
+        800
+      ]
+    },
+    {
+      "name": "SSR enlarged /search",
+      "status": "PASS",
+      "evidence": [
+        360,
+        390,
+        430,
+        768,
+        1024,
+        1440,
+        800
+      ]
+    },
+    {
+      "name": "SSR enlarged /quality",
+      "status": "PASS",
+      "evidence": [
+        360,
+        390,
+        430,
+        768,
+        1024,
+        1440,
+        800
+      ]
+    },
+    {
+      "name": "SSR enlarged /map",
+      "status": "PASS",
+      "evidence": [
+        360,
+        390,
+        430,
+        768,
+        1024,
+        1440,
+        800
+      ]
+    },
+    {
+      "name": "Live PostGIS viewport, marker and detail",
+      "status": "PASS",
+      "evidence": 200
+    },
+    {
+      "name": "Touch pan and filter refresh",
+      "status": "PASS",
+      "evidence": 200
+    },
+    {
+      "name": "Injected 429 and real retry",
+      "status": "PASS"
+    }
+  ]
+}
