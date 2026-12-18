@@ -1,0 +1,127 @@
+name: ColMaps Infrastructure Deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: colmaps-production
+  queue: max
+
+jobs:
+  verify:
+    name: Verify approved commit
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+
+    timeout-minutes: 5
+    outputs:
+      sha: ${{ steps.check.outputs.sha }}
+
+    steps:
+      - name: Verify latest main and successful CI
+        id: check
+        env:
+          TARGET_SHA: ${{ github.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          LATEST="$(gh api \
+            "repos/$GITHUB_REPOSITORY/commits/main" \
+            --jq '.sha')"
+
+          [[ "$TARGET_SHA" == "$LATEST" ]] || {
+            echo "Commit is no longer latest main"
+            exit 1
+          }
+
+          PASSED="$(gh api \
+            "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$TARGET_SHA&branch=main&event=push&per_page=100" \
+            --jq '[.workflow_runs[] |
+              select(
+                .name == "ColMaps CI" and
+                .conclusion == "success"
+              )
+            ] | length')"
+
+          [[ "$PASSED" -gt 0 ]] || {
+            echo "No successful CI found"
+            exit 1
+          }
+
+          echo "sha=$TARGET_SHA" >> "$GITHUB_OUTPUT"
+          echo "Commit verified successfully"
+
+  deploy:
+    name: Approved deployment to Contabo
+    needs: verify
+    runs-on: ubuntu-24.04
+    environment: production-infra
+    timeout-minutes: 30
+
+    steps:
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.COLMAPS_INFRA_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.COLMAPS_INFRA_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+
+          umask 077
+          mkdir -p "$RUNNER_TEMP/colmaps-infra"
+
+          printf '%s\n' "$SSH_PRIVATE_KEY" \
+            > "$RUNNER_TEMP/colmaps-infra/id_ed25519"
+
+          printf '%s\n' "$SSH_KNOWN_HOSTS" \
+            > "$RUNNER_TEMP/colmaps-infra/known_hosts"
+
+          test -s "$RUNNER_TEMP/colmaps-infra/id_ed25519"
+          test -s "$RUNNER_TEMP/colmaps-infra/known_hosts"
+
+      - name: Recheck main after queue and environment approval
+        id: latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_SHA: ${{ needs.verify.outputs.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          latest="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq '.sha')"
+          [[ "$latest" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          if [[ "$TARGET_SHA" != "$latest" ]]; then
+            echo "::notice::Skipping superseded commit $TARGET_SHA"
+            echo "Deployment skipped. Main advanced to $latest." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "deploy=true" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy approved commit
+        if: steps.latest.outputs.deploy == 'true'
+        env:
+          SSH_HOST: ${{ secrets.COLMAPS_INFRA_HOST }}
+          TARGET_SHA: ${{ needs.verify.outputs.sha }}
+        run: |
+          set -euo pipefail
+
+          ssh -T \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=20 \
+            -o UserKnownHostsFile="$RUNNER_TEMP/colmaps-infra/known_hosts" \
+            -i "$RUNNER_TEMP/colmaps-infra/id_ed25519" \
+            "colmaps-infra@$SSH_HOST" "$TARGET_SHA"
+
+      - name: Verify production website and database health
+        if: steps.latest.outputs.deploy == 'true'
+        run: |
+          set -euo pipefail
+          options=(--fail --silent --show-error --retry 5 --retry-delay 3 --max-time 30)
+          curl "${options[@]}" --location --output /dev/null https://colmaps.com/
+          curl "${options[@]}" https://colmaps.com/api/health |
+            jq -e '.status == "ok" and .database == "connected" and (.postgis | strings | length > 0)'
