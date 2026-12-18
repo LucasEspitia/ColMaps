@@ -7,10 +7,6 @@ on:
         description: Include the home page as a secondary Lighthouse reference
         type: boolean
         default: false
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
 
 permissions:
   contents: read
