@@ -1,0 +1,83 @@
+name: ColMaps Deploy
+
+on:
+  workflow_run:
+    workflows: ["ColMaps CI"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: colmaps-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to Contabo
+
+    if: >-
+      ${{
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_branch == 'main' &&
+        github.event.workflow_run.head_repository.full_name == github.repository
+      }}
+
+    runs-on: ubuntu-24.04
+    environment: production
+    timeout-minutes: 30
+
+    steps:
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.COLMAPS_CD_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.COLMAPS_CD_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+
+          umask 077
+          mkdir -p "$RUNNER_TEMP/colmaps-ssh"
+
+          printf '%s\n' "$SSH_PRIVATE_KEY" \
+            > "$RUNNER_TEMP/colmaps-ssh/id_ed25519"
+
+          printf '%s\n' "$SSH_KNOWN_HOSTS" \
+            > "$RUNNER_TEMP/colmaps-ssh/known_hosts"
+
+          test -s "$RUNNER_TEMP/colmaps-ssh/id_ed25519"
+          test -s "$RUNNER_TEMP/colmaps-ssh/known_hosts"
+
+      - name: Deploy approved commit
+        env:
+          SSH_HOST: ${{ secrets.COLMAPS_CD_HOST }}
+          TARGET_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+
+          [[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
+
+          ssh -T \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=20 \
+            -o UserKnownHostsFile="$RUNNER_TEMP/colmaps-ssh/known_hosts" \
+            -i "$RUNNER_TEMP/colmaps-ssh/id_ed25519" \
+            "colmaps-cd@$SSH_HOST" "$TARGET_SHA"
+
+      - name: Verify production website
+        run: |
+          curl \
+            --fail \
+            --silent \
+            --show-error \
+            --location \
+            --retry 5 \
+            --retry-delay 3 \
+            --max-time 30 \
+            https://colmaps.com/ \
+            -o /dev/null
+
+          echo "Production website is reachable"
