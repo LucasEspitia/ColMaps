@@ -1,15 +1,10 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
-const args = ['build', '--configuration', 'mobile'];
-const value = process.env.COLMAPS_API_URL;
-if (value !== undefined) {
-  const api = new URL(value);
-  if (api.protocol !== 'https:' || api.username || api.password || /[?#]/.test(value)) {
-    throw new Error('COLMAPS_API_URL must be HTTPS without credentials, query or fragment');
-  }
-  args.push('--define=COLMAPS_API_URL=' + JSON.stringify(api.href.replace(/\/+$/, '')));
-}
+const emulator = process.argv.includes('--emulator');
+const configuration = emulator ? 'mobile,emulator' : 'mobile';
+const args = ['build', '--configuration', configuration];
+
 execFileSync(process.execPath, ['node_modules/@angular/cli/bin/ng.js', ...args], {
   stdio: 'inherit',
 });
@@ -22,3 +17,19 @@ for (const file of [
   if (!existsSync('dist/mobile/browser/' + file)) throw new Error('Missing mobile asset ' + file);
 }
 if (existsSync('dist/mobile/server')) throw new Error('Unexpected mobile SSR output');
+
+const { environment } = await import(
+  emulator ? '../src/environments/environment.mobile-dev.ts' : '../src/environments/environment.mobile.ts'
+);
+const output = 'dist/mobile/browser';
+const bundled = readdirSync(output).some(
+  file => file.endsWith('.js') && readFileSync(output + '/' + file, 'utf8').includes(environment.apiUrl),
+);
+if (!bundled) throw new Error('Expected API missing from mobile bundle');
+
+// This file travels with the web assets, including through a separate cap sync.
+writeFileSync(
+  'dist/mobile/browser/api-target.json',
+  JSON.stringify({ apiUrl: environment.apiUrl, emulator }) + '\n',
+);
+console.log('Mobile API:', environment.apiUrl);

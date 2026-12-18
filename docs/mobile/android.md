@@ -1,10 +1,12 @@
 ﻿# Android setup and validation
 
-Use the [official Android environment](https://capacitorjs.com/docs/android). This Windows run used Node 24.22.1, npm 11.19.1, JDK 21.0.2 via JAVA_HOME (the java on PATH was JDK 11), API 37.0, Build Tools 36.0.0, AGP 9.4.1 and Gradle 9.8.2. Android Studio and standalone Gradle were not found in the checked locations. Gradle provisioned the missing platform and build tools using previously accepted SDK licenses. The generated project targets 37 and supports API 26+. The wrapper uses the smaller official bin archive, its published SHA-256 and a 120s timeout after the all archive timed out.
+Use the [official Android environment](https://capacitorjs.com/docs/android). The Android build uses Gradle 9.8.2, AGP 9.4.1, SDK 37.0 and Build Tools 36.0.0. The generated project targets 37 and supports API 26+. The wrapper uses the smaller official bin archive, its published SHA-256 and a 120s timeout after the all archive timed out.
 
-From frontend on Windows, set JAVA_HOME to a JDK 21 installation and ANDROID_HOME to the SDK directory. Confirm with:
+The checked-in `android/gradle/gradle-daemon-jvm.properties` selects JDK 25 for the Gradle daemon. Capacitor keeps Java source and bytecode compatibility at 21. From `frontend/` on Windows, use a JDK 25 installation and your SDK directory. The example uses the JDK bundled with Android Studio. Adjust the paths if needed.
 
 ```powershell
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
 & "$env:JAVA_HOME/bin/java.exe" -version
 & "$env:ANDROID_HOME/platform-tools/adb.exe" devices
 & "$env:ANDROID_HOME/emulator/emulator.exe" -list-avds
@@ -12,6 +14,7 @@ npm ci
 npm run sync:android
 npx cap doctor android
 Set-Location android
+.\gradlew.bat --version
 .\gradlew.bat assembleDebug --no-daemon
 Set-Location ..
 ```

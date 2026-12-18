@@ -49,6 +49,7 @@ services:
       DB_USER: colmaps_app
       DB_PASSWORD: "${COLMAPS_DB_PASSWORD:?Set COLMAPS_DB_PASSWORD}"
       TRUST_PROXY: "1"
+      CORS_ALLOWED_ORIGINS: "${CORS_ALLOWED_ORIGINS:-}"
     restart: unless-stopped
     logging: *logs
     networks: [web, database]

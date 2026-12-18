@@ -25,7 +25,7 @@ Windows x64, Node 24.22.1, Angular 22, Chrome 158.0.8127.108, local NestJS/PostG
 
 ## Browser evidence
 
-[Run output](../../experiments/rq1/results/browser-results.json). From frontend run `npm run lint`, `npm test -- --watch=false`, `npm run build` and `npm run build:mobile`. Lint passed, 189/189 tests passed in 20 files, both builds passed. npm ci --dry-run --offline validated the lockfile. npm warned about four dependency install scripts, Vitest reported Taiga chart source map warnings, and Gradle warned about future deprecations. No script approval policy was changed. An override build with COLMAPS_API_URL=https://mobile-test.invalid/api/ placed that URL in the mobile JS. Sync then rebuilt the default bundle.
+[Run output](../../experiments/rq1/results/browser-results.json). From frontend run `npm run lint`, `npm test -- --watch=false`, `npm run build` and `npm run build:mobile`. Lint passed, 189/189 tests passed in 20 files, both builds passed. npm ci --dry-run --offline validated the lockfile. npm warned about four dependency install scripts, Vitest reported Taiga chart source map warnings, and Gradle warned about future deprecations. No script approval policy was changed. Before the explicit API targets replaced the override, a build with COLMAPS_API_URL=https://mobile-test.invalid/api/ placed that URL in the mobile JS. Sync then rebuilt the default bundle.
 
 Start the production SSR output locally from frontend in PowerShell:
 

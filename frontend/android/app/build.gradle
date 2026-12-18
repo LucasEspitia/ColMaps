@@ -7,7 +7,14 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
+def mobileTarget = file('src/main/assets/public/api-target.json')
+def emulatorAssets = mobileTarget.exists() && new groovy.json.JsonSlurper().parse(mobileTarget).emulator
+
 android {
+    if (emulatorAssets) {
+        sourceSets.debug.manifest.srcFile 'src/emulator/AndroidManifest.xml'
+        sourceSets.debug.res.srcDir 'src/emulator/res'
+    }
     namespace = "com.colmaps.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
@@ -50,4 +57,13 @@ try {
     }
 } catch(Exception e) {
     logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}
+
+// Refuse a release with stale or development assets, even after a separate cap sync.
+tasks.matching { it.name == 'preReleaseBuild' }.configureEach {
+    doFirst {
+        if (!mobileTarget.exists() || emulatorAssets) {
+            throw new GradleException('Run npm run sync:android with production assets before release.')
+        }
+    }
 }

@@ -1,26 +1,78 @@
-﻿# One Angular application, two builds
+﻿# One Angular Application, Two Build Targets
 
-The Angular application builder uses the same main.ts, five lazy routes, shared components, HttpClient services, Taiga UI, Tailwind styles, icons, public images and MapLibre worker modules for both targets. The existing SSR entry, request-based route rendering, cookie preferences and web hydration remain enabled for production and development. The server output mode is set on those configurations so it never enters the mobile build.
+ColMaps uses a single Angular application to support web, Android, and iOS platforms.
 
-`npm run build:mobile` selects the mobile configuration. It disables server entry, SSR and prerendering, substitutes environment.mobile.ts and omits hydration providers. The build checks index.html and both MapLibre modules. Capacitor serves the browser directory at the local root. There is no remote server.url or Node runtime in the app. Map initialization still uses afterNextRender. Check WebGL and worker loading on each device. Cookie storage, insets, backgrounding and the WebView history stack require device tests.
+Both build targets share the same application entry point, routing configuration, Angular components, HTTP services, domain models, Taiga UI components, Tailwind CSS styles, static assets, and MapLibre GL JS integration.
 
-## API boundary
+The architecture separates platform-specific build requirements without duplicating application functionality.
 
-Web uses relative /api, routed through the existing development proxy or production reverse proxy. Native builds default to https://colmaps.com/api. To target a different HTTPS installation, set the public URL including the API prefix before building or syncing:
+## Web and Mobile Builds
 
-```powershell
-$env:COLMAPS_API_URL = 'https://staging.example.org/api'
-npm run sync:android
-Remove-Item Env:COLMAPS_API_URL
-```
+### Web Build
 
-The example host is a placeholder. The script rejects plaintext, credentials, query strings and fragments. Never put secrets in the bundle. The endpoint must be reachable with a trusted certificate from the device. Device localhost denotes the WebView origin. Neither the POI nor the quality service changes HTTP client, errors or backend.
+The web application preserves its existing Angular Server-Side Rendering (SSR) architecture, including:
 
-The inspected Nest bootstrap and nginx routes do not configure cross-origin access. GET probes to the public POI endpoint returned 200 without Access-Control-Allow-Origin for both default Capacitor origins. A successful curl response alone does not grant WebView access. Recheck both origins after any separately reviewed API change:
+- Request-based route rendering.
+- Server-side entry points.
+- Cookie-based accessibility preferences.
+- Client hydration.
+- Existing API routing through the development proxy or production reverse proxy.
 
-```sh
-curl -sS -D - -o /dev/null -H 'Origin: https://localhost' 'https://colmaps.com/api/poi?bbox=-74.09,4.58,-74.08,4.6'
-curl -sS -D - -o /dev/null -H 'Origin: capacitor://localhost' 'https://colmaps.com/api/poi?bbox=-74.09,4.58,-74.08,4.6'
-```
+These capabilities remain available in the corresponding web build configurations.
 
-For browser HTTP, authorize only the exact tested origins on the required public read endpoints in **one** layer. Return the matching origin and Vary: Origin on allowed responses, including errors. Support OPTIONS only where needed. Keep existing validation, rate limits and authentication. Avoid wildcard origins, arbitrary reflection and credentialed requests. Origins are not identity. Verify a disallowed origin receives no permission. No production changes were made.
+### Mobile Build
+
+The mobile build produces a browser-only Angular application suitable for packaging with Capacitor.
+
+It:
+
+- Disables SSR and prerendering.
+- Excludes server-side entry points.
+- Uses the mobile environment configuration.
+- Excludes server-specific hydration providers.
+- Preserves shared Angular components, routing, services, and application logic.
+- Packages the required static assets and MapLibre modules.
+
+Capacitor loads the compiled application from its local WebView origin. No Node.js runtime or remotely hosted frontend is required.
+
+Map initialization continues to use Angular's `afterNextRender` lifecycle mechanism.
+
+Platform-specific behaviors, including WebGL rendering, map gestures, WebView navigation, storage persistence, screen insets, and application lifecycle transitions, require validation on supported devices.
+
+## API Configuration
+
+Angular supplies environment.apiUrl through API_BASE_URL to the shared PoiService and QualityService. Web keeps /api and SSR. The dev proxy uses BACKEND_URL (default http://127.0.0.1:3000, http://backend:3000 in Compose). Mobile disables SSR only for its own browser output. The mobile configuration selects environment.mobile.ts. The additional emulator configuration replaces it with environment.mobile-dev.ts. The [build commands](README.md) check the selected URL in compiled JS and record it with the assets. COLMAPS_API_URL is retired. Client settings are public.
+
+## Cross-Origin Resource Sharing
+
+Local CORS_ALLOWED_ORIGINS=http://localhost:4200,http://localhost allows the Angular origin and the HTTP Android debug origin. The deployment example uses https://localhost,capacitor://localhost for Android and iOS. Web uses the same origin in production. Verify the actual iOS origin in Safari and check the running VPS environment and response headers separately. Examples do not establish live configuration. CORS controls browser access and provides no authentication. Rate limits still apply.
+
+For the [Android emulator](https://developer.android.com/studio/run/emulator-networking-address), Capacitor uses an HTTP local origin for emulator assets to avoid HTTPS mixed content. Gradle includes src/emulator only in debug with those assets. The [network security configuration](https://developer.android.com/privacy-and-security/security-config) allows cleartext only to 10.0.2.2 (host level, all ports). Release preparation rejects emulator or missing target metadata. Rebuild and sync production before release. Changing schemes separates WebView origin storage.
+
+Physical devices and iOS do not use this emulator alias. For future iOS development verify Mac loopback reachability from Simulator or use a trusted HTTPS endpoint reachable over the LAN on hardware. Validate ATS, certificates and CORS on macOS before adding a local target.
+
+## Shared Application Logic
+
+The web and native builds reuse the same:
+
+- POI retrieval and filtering logic.
+- Angular HTTP services.
+- Domain models and API response contracts.
+- GeoJSON processing.
+- MapLibre integration.
+- Shared application components.
+- Error-handling mechanisms.
+
+Platform-specific adaptations should be introduced only when required by functional compatibility or mobile usability.
+
+This separation supports the RQ1 evaluation by enabling the identification and measurement of shared, adapted, and platform-specific application code.
+
+## Validation Requirements
+
+Both builds must be verified independently.
+
+Web validation includes SSR compilation, route rendering, hydration, API connectivity, and existing regression tests.
+
+Mobile validation includes browser-bundle generation, Capacitor synchronization, native compilation where supported, network connectivity, map interactions, and device-specific behavior.
+
+Successful compilation does not establish native functional compatibility. Android and iOS behavior must be reported according to the environments actually tested.
