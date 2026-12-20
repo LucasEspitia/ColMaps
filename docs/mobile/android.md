@@ -23,6 +23,10 @@ The initial scaffold used `npm run build:mobile` and `npx cap add android` once.
 
 ## Emulator
 
+For the local Docker API, run `npm run build:mobile:dev` followed by `npx cap sync android` in frontend and run the debug variant again from Android Studio. A web asset refresh alone cannot update Android permissions.
+
+On Android 17 (API 37) and later, allow local network access when the emulator build prompts you. The WebView inherits the app permission. Only the emulator debug manifest declares ACCESS_LOCAL_NETWORK. If previously denied, check ColMaps permissions in Android Settings and reopen the map. A WebView error of ERR_LOCAL_NETWORK_PERMISSION_MISSING indicates that Android blocked the request before NestJS could respond. See [Android local network protections](https://developer.android.com/privacy-and-security/local-network-permission).
+
 The host had a Google APIs x86_64 API 35 image, WHPX and no AVD. Google's command-line tools were extracted under the SDK's cmdline-tools/latest after checksum verification. The test used a temporary AVD directory. Set the same ANDROID_AVD_HOME in both terminals if overriding the default. Use a fresh name, a free port and an isolated emulator.
 
 ```powershell

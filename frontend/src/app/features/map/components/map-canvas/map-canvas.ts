@@ -1,3 +1,4 @@
+import { PlatformService } from '../../../../core/platform/platform.service';
 import {
   afterNextRender,
   Component,
@@ -45,6 +46,7 @@ import { Accessibility } from '../../../../core/accessibility/accessibility.serv
   },
 })
 export class MapCanvas {
+  private readonly native = inject(PlatformService).native;
   private readonly destroyRef = inject(DestroyRef);
   private readonly zone = inject(NgZone);
   private readonly poiService = inject(PoiService);
@@ -148,6 +150,7 @@ export class MapCanvas {
       fitBoundsOptions: { padding: 32 },
       maxBounds: COLOMBIA_MAX_BOUNDS,
       renderWorldCopies: false,
+      ...(this.native && { attributionControl: { compact: true } }),
     });
 
     this.map.on('sourcedata', (event) => {
@@ -157,6 +160,12 @@ export class MapCanvas {
     this.startMaskLoading();
 
     this.map.on('load', () => {
+      // MapLibre initially expands compact credits. Toggle once, preserving user changes.
+      if (this.native) {
+        this.mapContainer().nativeElement
+          .querySelector<HTMLElement>('.maplibregl-compact-show .maplibregl-ctrl-attrib-button')
+          ?.click();
+      }
       this.styleReady = true;
       this.initializeGeographicLayers();
       this.initializePoiLayer();
@@ -172,6 +181,15 @@ export class MapCanvas {
 
         const selection = this.getPoiSelectionFromProperties(properties);
 
+        if (this.native && this.map) {
+          const { clientWidth, clientHeight } = this.map.getContainer();
+          const landscape = window.matchMedia('(orientation: landscape)').matches;
+          this.map.easeTo({
+            center: event.lngLat,
+            offset: landscape ? [-clientWidth * 0.25, 22] : [0, -clientHeight * 0.18],
+            duration: 220,
+          });
+        }
         this.zone.run(() => {
           this.poiSelected.emit(selection);
         });

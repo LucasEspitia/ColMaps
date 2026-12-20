@@ -1,3 +1,4 @@
+import { PlatformService } from '../../platform/platform.service';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TuiDropdown, TuiLabel, TuiTextfield, TuiButton, TuiPopup } from '@taiga-ui/core';
@@ -30,6 +31,7 @@ import { ColorVisionMode, TextScale, TextSpacing } from '../../accessibility/acc
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccessibilityPanel {
+  protected readonly native = inject(PlatformService).native;
   readonly accessibility = inject(Accessibility);
 
   readonly textScales: readonly TextScale[] = [100, 110, 120, 130];

@@ -1,0 +1,32 @@
+.native-shell {
+  background: var(--cm-surface);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  overflow-wrap: anywhere;
+}
+.native-shell main { background: var(--cm-background); min-width: 0; }
+.native-shell > header { position: sticky; top: env(safe-area-inset-top); z-index: 3; }
+app-native-navigation {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  padding-bottom: env(safe-area-inset-bottom);
+  flex-shrink: 0;
+}
+@media (orientation: landscape) {
+  .native-shell {
+    display: grid;
+    grid-template-columns: clamp(4rem, 10vw, 5rem) minmax(0,1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .native-shell > header, .native-shell main { grid-column: 2; }
+  .native-shell main { grid-row: 2; }
+  app-native-navigation {
+    grid-area: 1 / 1 / 3 / 2;
+    top: env(safe-area-inset-top);
+    height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    padding: 0;
+  }
+}
+
+.native-shell app-accessibility-panel { display: contents; }

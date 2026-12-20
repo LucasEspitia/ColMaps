@@ -67,7 +67,7 @@ describe('Footer', () => {
 
   it.each([
     ['Home', '/'],
-    ['Try It', '/search'],
+    ['Search', '/search'],
     ['General Map', '/map'],
     ['About ColMaps', '/about'],
   ])('should navigate using the %s link', async (label, destination) => {

@@ -74,13 +74,13 @@ describe('HeroComponent', () => {
     const links = Array.from(element.querySelectorAll('a'));
 
     expect(links.map((link) => [link.textContent?.trim(), link.getAttribute('href')])).toEqual([
-      ['Try It', '/search'],
+      ['Search', '/search'],
       ['Explore Map', '/map'],
     ]);
   });
 
   it.each([
-    ['Try It', '/search'],
+    ['Search', '/search'],
     ['Explore Map', '/map'],
   ])('should navigate to %s', async (label, destination) => {
     const link = Array.from(element.querySelectorAll('a')).find(

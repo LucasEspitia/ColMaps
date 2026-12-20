@@ -8,7 +8,7 @@ export const routes: Routes = [
   },
   {
     path: 'search',
-    title: 'Try it | ColMaps',
+    title: 'Search | ColMaps',
     loadComponent: () => import('./features/search/search').then((m) => m.Search),
   },
   {

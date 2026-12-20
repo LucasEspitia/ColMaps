@@ -7,13 +7,13 @@
   aria-describedby="accessibility-description"
   direction="end"
   [overlay]="true"
-  class="w-[min(26rem,100vw)]"
+  class="w-[min(26rem,100vw)]" [class.native-settings]="native"
   (tuiClose)="close()"
 >
   <!-- Panel heading -->
   <header class="flex w-full min-w-0 flex-col">
     <div class="flex w-full flex-wrap items-center justify-between gap-2 [overflow-wrap:anywhere]">
-      <h1 id="accessibility-title" class="max-w-full text-2xl font-bold text-cm-text">Accessibility</h1>
+      <h1 id="accessibility-title" class="max-w-full text-2xl font-bold text-cm-text">{{ native ? 'Settings' : 'Accessibility' }}</h1>
 
       <button
         id="accessibility-close"
@@ -230,7 +230,7 @@
     </div>
 
     <p class="text-sm leading-relaxed text-cm-text-muted">
-      These preferences are stored in your browser. You can change or reset them at any time.
+      These preferences are stored {{ native ? 'on this device' : 'in your browser' }}. You can change or reset them at any time.
     </p>
   </div>
 </tui-drawer>

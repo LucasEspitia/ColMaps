@@ -32,6 +32,14 @@ function safeHttpUrl(value: string | null): string | null {
 })
 export class PoiPreview {
   readonly poi = input.required<PoiSelection>();
+  readonly native = input(false);
+  protected startY = 0;
+  protected onDrag(event: TouchEvent): void {
+    const delta = event.changedTouches[0].clientY - this.startY;
+    if (delta > 32 && !this.expanded()) this.closed.emit();
+    else if (Math.abs(delta) > 32) this.expanded.set(delta < 0);
+  }
+
   readonly compact = input(false);
   protected readonly expanded = linkedSignal({
     source: () => this.poi().id,

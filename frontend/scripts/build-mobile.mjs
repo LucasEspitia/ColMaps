@@ -22,6 +22,8 @@ const { environment } = await import(
   emulator ? '../src/environments/environment.mobile-dev.ts' : '../src/environments/environment.mobile.ts'
 );
 const output = 'dist/mobile/browser';
+const index = output + '/index.html';
+writeFileSync(index, readFileSync(index, 'utf8').replace('initial-scale=1"', 'initial-scale=1, viewport-fit=cover"'));
 const bundled = readdirSync(output).some(
   file => file.endsWith('.js') && readFileSync(output + '/' + file, 'utf8').includes(environment.apiUrl),
 );

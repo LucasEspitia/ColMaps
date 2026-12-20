@@ -1,3 +1,4 @@
+import { PlatformService } from '../../core/platform/platform.service';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { Component, inject, signal, computed, effect, untracked } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
@@ -22,11 +23,13 @@ import { Accessibility } from '../../core/accessibility/accessibility.service';
   imports: [MapCanvas, PoiPreview, MapToolbar],
   templateUrl: './map.html',
   host: {
+    '(window:colmapsback)': 'onBack($event)',
     class: 'block h-full min-h-0 w-full',
   },
 })
 export class MapComponent {
-  protected readonly compact = toSignal(
+  protected readonly native = inject(PlatformService).native;
+  protected readonly compact = this.native ? () => true : toSignal(
     inject(BreakpointObserver)
       .observe('(width < 768px), (width < 1024px) and (height <= 600px)')
       .pipe(map((state) => state.matches)),
@@ -34,7 +37,7 @@ export class MapComponent {
   );
 
   private readonly poiService = inject(PoiService);
-  private readonly accessibility = inject(Accessibility);
+  protected readonly accessibility = inject(Accessibility);
   private normalBasemap: BasemapId = DEFAULT_BASEMAP;
   protected readonly highContrast = computed(() => this.accessibility.preferences().highContrast);
   private readonly route = inject(ActivatedRoute);
@@ -103,6 +106,15 @@ export class MapComponent {
     const desired = this.highContrast() ? 'dark' : this.normalBasemap;
     // Apply a preference changed during loading, without repeatedly retrying failures.
     if (desired !== requested) this.requestBasemap(desired);
+  }
+
+  protected onBack(event: Event): void {
+    if (event.defaultPrevented || !this.native || this.accessibility.panelOpen()) return;
+    const dialog = document.querySelector<HTMLDialogElement>('dialog.map-sheet[open]');
+    if (dialog) dialog.close();
+    else if (this.selectedPoi()) this.closePoiPreview();
+    else return;
+    event.preventDefault();
   }
 
   protected onPoiSelected(poi: PoiSelection): void {

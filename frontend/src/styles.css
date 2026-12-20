@@ -542,3 +542,139 @@ html[data-reduced-motion='true'] *::after {
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+
+/* Capacitor shell. Shared pages retain their web layout outside this scope. */
+.native-shell {
+  app-hero section { min-height: 0; margin: .75rem; border-radius: 1.25rem; }
+  app-hero section > .mx-auto { padding: 1.5rem 1rem; }
+  app-hero p.mt-6, app-search header > div { display: none; }
+  app-hero .mt-9 { margin-top: 1rem; gap: .5rem; }
+  app-hero a { flex: 1 1 auto; }
+  app-hero a:last-child { order: -1; }
+  app-home section:not([aria-labelledby="hero-title"]),
+  app-about > div, app-search > section > div { padding-block: 1rem; }
+  app-home section > .mx-auto { padding-inline: 1rem; }
+  app-home .mb-12, app-search header { margin-bottom: 1rem; }
+  app-home h1, app-about h1, app-search h1 { font-size: 1.8rem; }
+  app-home h2 { font-size: 1.45rem; }
+  app-discover .grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: .75rem;
+  }
+  app-discover [tuiCardLarge] { padding: .5rem; }
+  app-discover .aspect-4\/5 { aspect-ratio: 4 / 3; }
+  app-discover h3 { font-size: 1rem; }
+  app-discover .grid p { display: none; }
+  app-explore .grid > * { padding: 1rem; gap: 1rem; }
+  app-about [aria-labelledby="about-title"], app-about header { padding: 1.25rem; }
+  app-search section .shadow-cm-sm { padding: .875rem; }
+  app-search [aria-labelledby="future-features-heading"] {
+    &, span.rounded-full {
+      border-color: transparent;
+      box-shadow: inset 0 0 0 1px var(--cm-border);
+      background-clip: padding-box;
+    }
+    /* Taiga resets shadows on disabled fields. Keep focus outlines on enabled inputs. */
+    tui-textfield:has(input:disabled) {
+      outline: none;
+      box-shadow: 0 0 0 1px var(--cm-border) !important;
+    }
+  }
+  /* Paint the rounded edge as one inset stroke on Android WebView. */
+  app-search button[aria-pressed], #poi-category-panel button[aria-pressed] {
+    border: 0;
+    box-shadow: inset 0 0 0 1px var(--cm-border);
+  }
+  app-search button[aria-pressed="true"], #poi-category-panel button[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 2px var(--cm-primary);
+  }
+  app-map-toolbar.mobile-toolbar { margin-inline: .625rem; }
+  .map-actions { max-height: calc(100dvh - 10rem); overflow-y: auto; }
+  .sheet-grip {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 44px;
+    touch-action: none;
+    background: var(--cm-surface);
+    color: var(--cm-text-muted);
+  }
+  .sheet-grip::before {
+    content: '';
+    width: 3rem;
+    height: 5px;
+    background: currentColor;
+    border-radius: 1rem;
+  }
+  .map-sheet { background: var(--cm-surface); }
+  .map-sheet[open] {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 1.5rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+  .map-sheet .sheet-grip { flex: none; }
+  .map-sheet #poi-category-panel {
+    min-height: 0;
+    tui-scrollbar { min-width: 0; }
+    tui-scrollbar > .grid { grid-template-columns: minmax(0, 1fr); }
+    button[aria-pressed] { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+  }
+  .map-sheet section { max-height: min(75dvh, 100dvh - 5rem - env(safe-area-inset-bottom)); }
+  app-poi-preview.compact-preview {
+    margin: auto 0 0;
+    width: 100%;
+    padding-top: 0;
+    max-height: 56%;
+  }
+  app-map:has(app-poi-preview) .maplibregl-ctrl-bottom-right {
+    top: 4.5rem;
+    bottom: auto;
+  }
+  app-poi-preview article { border-radius: 1.25rem 1.25rem 0 0; }
+  app-poi-preview article > .absolute { top: .25rem; right: .5rem; }
+  @media (orientation: landscape) {
+    /* Put map actions beside the category rail on short screens. */
+    app-map-toolbar.mobile-toolbar {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      margin-top: .25rem;
+    }
+    app-map-toolbar.mobile-toolbar > div:first-child { flex: 1 1 0; }
+    .map-actions {
+      position: static;
+      display: flex;
+      flex-shrink: 0;
+      margin: 0;
+      max-height: none;
+      overflow: visible;
+      gap: .25rem;
+    }
+    .map-actions .map-pill { width: 44px; height: 44px; min-height: 44px; }
+    .map-sheet[open] {
+      inset: env(safe-area-inset-top) max(.5rem,env(safe-area-inset-right))
+        env(safe-area-inset-bottom) auto;
+      width: min(24rem, 75vw);
+      max-height: calc(100dvh - 1rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    }
+    .map-sheet .sheet-grip { display: none; }
+    .map-sheet section { max-height: inherit; }
+    .map-sheet #poi-category-panel header, .map-sheet #poi-category-panel footer {
+      padding-block: 0;
+      margin-block: .125rem;
+    }
+    app-map:has(app-poi-preview) .maplibregl-ctrl-bottom-right {
+      inset: auto auto 0 .5rem;
+    }
+    app-poi-preview.compact-preview { width: min(24rem, 50%); margin-left: auto; max-height: 100%; }
+    app-poi-preview article { max-height: 100%; border-radius: 1rem 0 0; }
+  }
+}
+tui-drawer.native-settings {
+  width: 100vw !important;
+  max-width: none !important;
+  padding: calc(1rem + env(safe-area-inset-top)) calc(1rem + env(safe-area-inset-right))
+    calc(1rem + env(safe-area-inset-bottom)) calc(1rem + env(safe-area-inset-left));
+  overflow-y: auto;
+}

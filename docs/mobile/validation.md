@@ -58,3 +58,22 @@ The debug-only relay delivered local PostGIS data and an explicit response origi
 ## Remaining work
 
 Do not treat the relay results as end-to-end public API success. Resolve and retest [API access](architecture.md) without interception. Test real Android hardware, cutouts, system keyboard with an editable field, offline cold start, additional WebView versions, and the entire matrix on iOS. The current search destination fields are disabled. No iOS compatibility is inferred.
+
+## Scenario B device protocol
+
+Repeat on A and B with the same device, OS, WebView, backend snapshot and preferences. Record revision, viewport, orientation, task completion, taps, errors and screenshots separately.
+
+- Check web navigation, footer, SSR and Search at phone and desktop widths.
+- On Android and iOS check four destinations, rotation, insets and enlarged text with spacing and contrast enabled.
+- Enter Settings from Home and Map. Change a preference, close and verify map position and persistence after relaunch.
+- Filter categories, switch styles, select a POI and expand and collapse details by touch and button. Check marker visibility and attribution.
+- Check Android Back with each overlay and at the root. Test iOS dismissal separately.
+
+Browser simulations do not establish device success.
+
+### Preliminary local checks, 20 December 2026
+
+Chrome ran the mobile bundle with a simulated Android bridge and external HTTPS requests blocked. Home, Search and About were checked for horizontal overflow at widths 360, 390, 430, 768, 844, 1024 and 1440 with default and 130% root font size. Navigation switched from bottom to side, and Settings filled 390 ? 844. Map layout and filter opening were exercised without live tile or POI validation. Unit tests cover the POI gesture and accessible toggle. Android debug Java compilation used JDK 25. Physical devices, actual WebView gestures, Back, system insets, live marker positioning and iOS remain pending.
+### Android emulator follow-up, 20 December 2026
+
+On API 37 with target SDK 37, Docker returned 200 POIs over HTTP from the emulator shell while the installed WebView reported ERR_LOCAL_NETWORK_PERMISSION_MISSING. After installing the updated emulator debug build and accepting the local network permission, the WebView returned 200 features for the test bounding box and the map issued successful HTTP 200 requests to 10.0.2.2:3000. This verifies local API access only. At 411 × 914 the category sheet displayed all 12 choices and Done. Chrome simulation checked Search and Filters at 360, 411, 430, 768 and 844 px with 100% and 130% root font sizes. These checks do not establish physical-device, production API or iOS behavior.
