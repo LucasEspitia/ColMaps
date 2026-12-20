@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { InteractivityChecker } from '@angular/cdk/a11y';
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
@@ -42,6 +43,23 @@ describe('App', () => {
     }).compileComponents();
     // jsdom does not calculate element dimensions.
     vi.spyOn(TestBed.inject(InteractivityChecker), 'isVisible').mockReturnValue(true);
+  });
+
+  it('uses four native destinations and closes settings before navigating back', () => {
+    const platform = vi.spyOn(Capacitor, 'isNativePlatform').mockReturnValue(true);
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    expect(root.querySelector('app-navbar, app-footer')).toBeNull();
+    expect(Array.from(root.querySelectorAll('app-native-navigation a'), a => a.textContent.trim()))
+      .toEqual(['Home', 'Search', 'Map', 'About']);
+    root.querySelector<HTMLButtonElement>('header button')!.click();
+    fixture.detectChanges();
+    const settings = TestBed.inject(Accessibility);
+    expect(settings.panelOpen()).toBe(true);
+    expect(window.dispatchEvent(new Event('colmapsback', { cancelable: true }))).toBe(false);
+    expect(settings.panelOpen()).toBe(false);
+    platform.mockRestore();
   });
 
   it('opens the shared accessibility panel from the footer', async () => {

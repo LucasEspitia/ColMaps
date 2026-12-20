@@ -1,4 +1,7 @@
-import { TuiRoot } from '@taiga-ui/core';
+import { PlatformService } from './core/platform/platform.service';
+import { NativeNavigation } from './core/layout/native-navigation/native-navigation';
+import { Accessibility } from './core/accessibility/accessibility.service';
+import { TuiButton, TuiRoot } from '@taiga-ui/core';
 import { Component, inject, computed } from '@angular/core';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -10,11 +13,20 @@ import { AccessibilityPanel } from './core/layout/accessibility-panel/accessibil
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, TuiRoot, Navbar, Footer, AccessibilityPanel],
+  host: { '(window:colmapsback)': 'onBack($event)' },
+  imports: [RouterOutlet, TuiRoot, TuiButton, NativeNavigation, Navbar, Footer, AccessibilityPanel],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
+  protected readonly native = inject(PlatformService).native;
+  protected readonly accessibility = inject(Accessibility);
+  protected onBack(event: Event): void {
+    if (this.native && this.accessibility.panelOpen()) {
+      this.accessibility.closePanel();
+      event.preventDefault();
+    }
+  }
   private readonly router = inject(Router);
 
   private readonly routeFullscreen = toSignal(

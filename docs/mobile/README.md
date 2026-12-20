@@ -2,6 +2,10 @@
 
 [Architecture and API](architecture.md) · [Android](android.md) · [iOS](ios.md) · [Validation](validation.md) · [Reuse inventory](code-reuse.md)
 
+## RQ1 comparison
+
+Both scenarios start at 2ef6988c69f346ccd6a1368ac3318f61a927ff40. Keep u/espitia/mobile/only-responsive-ui unchanged for A. Use u/espitia/mobile/native-ui for B. Both run Angular in Capacitor WebViews. Use the same API and dataset. See [comparison method](code-reuse.md) and [device checks](validation.md).
+
 ## Select the API
 
 From the repository root, configure the local .env from .env.example and start Docker Desktop with a populated PostGIS database. Run `docker compose up -d db backend`. Check `docker compose port backend 3000` and `docker compose exec backend printenv CORS_ALLOWED_ORIGINS`. Restart with `docker compose up -d backend` after editing .env. PostgreSQL is published on host loopback only. NestJS listens on 0.0.0.0:3000 inside Docker. Keep the host API port behind your development firewall.

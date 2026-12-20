@@ -3,6 +3,23 @@ import { TestBed } from '@angular/core/testing';
 import { PoiPreview } from './poi-preview';
 
 describe('PoiPreview', () => {
+  it('supports a swipe and an accessible collapse button on native', () => {
+    const fixture = TestBed.createComponent(PoiPreview);
+    fixture.componentRef.setInput('native', true);
+    fixture.componentRef.setInput('compact', true);
+    fixture.componentRef.setInput('poi', { id: 'N/1', name: 'Museo', category: 'attractions' });
+    fixture.componentRef.setInput('detailState', { status: 'loading' });
+    fixture.detectChanges();
+    const grip: HTMLButtonElement = fixture.nativeElement.querySelector('.sheet-grip');
+    grip.dispatchEvent(Object.assign(new Event('touchstart'), { touches: [{ clientY: 100 }] }));
+    grip.dispatchEvent(Object.assign(new Event('touchend'), { changedTouches: [{ clientY: 30 }] }));
+    fixture.detectChanges();
+    expect(grip.getAttribute('aria-expanded')).toBe('true');
+    grip.click();
+    fixture.detectChanges();
+    expect(grip.getAttribute('aria-expanded')).toBe('false');
+  });
+
   it('starts compact and resets expanded details when a different marker is selected', () => {
     const fixture = TestBed.createComponent(PoiPreview);
     const poi = { id: 'N/1', name: 'Museo', category: 'attractions' };

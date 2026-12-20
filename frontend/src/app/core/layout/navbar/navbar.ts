@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TuiButton, TuiIcon, TuiPopup, TuiClose } from '@taiga-ui/core';
 import { TuiDrawer } from '@taiga-ui/kit';
+import { NAVIGATION } from '../navigation';
 import { Accessibility } from '../../accessibility/accessibility.service';
 
 @Component({
@@ -26,12 +27,7 @@ export class Navbar {
 
   readonly menuOpen = signal(false);
 
-  readonly navigationItems = [
-    { label: 'Home', route: '/', icon: '@tui.house' },
-    { label: 'Try It', route: '/search', icon: '@tui.search' },
-    { label: 'General Map', route: '/map', icon: '@tui.map' },
-    { label: 'About', route: '/about', icon: '@tui.info' },
-  ];
+  readonly navigationItems = NAVIGATION;
 
   closeMenu(): void {
     this.menuOpen.set(false);

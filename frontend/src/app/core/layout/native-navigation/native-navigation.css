@@ -1,0 +1,39 @@
+:host {
+  background: var(--cm-surface);
+  color: var(--cm-on-surface);
+  border-top: 1px solid var(--cm-border);
+}
+nav {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  padding: 4px;
+}
+a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 5px 0;
+  min-height: 52px;
+  font-size: .75rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-align: center;
+  border-radius: 1rem;
+}
+tui-icon { font-size: 1.25rem; }
+.active {
+  color: var(--cm-on-primary);
+  background: var(--cm-primary);
+  font-weight: 700;
+}
+@media (orientation: landscape) {
+  :host { border: 0; border-right: 1px solid var(--cm-border); overflow-y: auto; }
+  nav { grid-template-columns: 1fr; gap: 4px; min-height: 100%; align-content: safe center; }
+}
+
+@media (orientation: landscape) and (max-height: 480px) {
+  nav { gap: 0; padding: 2px; }
+  a { padding: 3px 0; min-height: 44px; font-size: .6875rem; }
+}

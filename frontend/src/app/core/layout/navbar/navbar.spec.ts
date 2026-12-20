@@ -120,7 +120,7 @@ describe('Navbar', () => {
     expect(links.map((link) => [link.textContent?.trim(), link.getAttribute('href')])).toEqual([
       ['ColMaps', '/'],
       ['Home', '/'],
-      ['Try It', '/search'],
+      ['Search', '/search'],
       ['General Map', '/map'],
       ['About', '/about'],
     ]);
@@ -138,7 +138,7 @@ describe('Navbar', () => {
   });
 
   it.each([
-    ['Try It', '/search'],
+    ['Search', '/search'],
     ['General Map', '/map'],
     ['About', '/about'],
   ])('should navigate to %s and update the active link', async (label, url) => {
@@ -192,7 +192,7 @@ describe('Navbar', () => {
       ]),
     ).toEqual([
       ['Home', '/'],
-      ['Try It', '/search'],
+      ['Search', '/search'],
       ['General Map', '/map'],
       ['About', '/about'],
     ]);
@@ -201,7 +201,7 @@ describe('Navbar', () => {
 
   it.each([
     ['Home', '/'],
-    ['Try It', '/search'],
+    ['Search', '/search'],
     ['General Map', '/map'],
     ['About', '/about'],
   ])('should navigate through the mobile %s link and close the drawer', async (label, url) => {

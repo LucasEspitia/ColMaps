@@ -60,7 +60,7 @@ describe('ExploreComponent', () => {
       const searchLink = nativeElement.querySelector('a[href="/search"]');
 
       expect(searchLink).not.toBeNull();
-      expect(searchLink?.textContent?.trim()).toBe('Try It');
+      expect(searchLink?.textContent?.trim()).toBe('Search');
     });
 
     it('should provide a link to the general map', () => {

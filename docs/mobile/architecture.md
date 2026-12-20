@@ -76,3 +76,11 @@ Web validation includes SSR compilation, route rendering, hydration, API connect
 Mobile validation includes browser-bundle generation, Capacitor synchronization, native compilation where supported, network connectivity, map interactions, and device-specific behavior.
 
 Successful compilation does not establish native functional compatibility. Android and iOS behavior must be reported according to the environments actually tested.
+
+## Adaptive presentation in scenario B
+
+PlatformService checks the browser platform before calling Capacitor.isNativePlatform(). Browser width alone never activates the native shell. The shared navigation model uses Search on web and mobile. The /search route is unchanged. Quality remains unlinked.
+
+The native Angular shell replaces the navbar and footer with four destinations in a bottom bar or landscape rail. Settings reuses the accessibility drawer at full width to preserve the active route and map. The existing compact toolbar also serves tablets. Native handles add touch and button actions to category and style dialogs and the two-state POI preview. Mobile HTML opts into viewport-fit=cover.
+
+Android MainActivity sends a cancelable colmapsback event before navigating WebView history. Settings, map dialogs and selected places can consume Back. iOS uses Angular controls without the Android callback. No new plugin, GPS or notifications are required.

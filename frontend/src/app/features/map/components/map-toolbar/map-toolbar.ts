@@ -48,6 +48,8 @@ import type { FeatureCategory } from '../../../../shared/poi/feature-category';
   },
 })
 export class MapToolbar {
+  readonly native = input(false);
+  readonly settings = output<void>();
   readonly compact = input(false);
   readonly previewOpen = input(false);
   readonly panelOpened = output<void>();
@@ -60,6 +62,11 @@ export class MapToolbar {
     this.panelOpened.emit();
     // Render the requested controls before the dialog assigns initial focus.
     afterNextRender(() => this.sheet()?.nativeElement.showModal(), { injector: this.injector });
+  }
+
+  protected startY = 0;
+  protected onDrag(event: TouchEvent): void {
+    if (event.changedTouches[0].clientY - this.startY > 32) this.dismissPanel();
   }
 
   protected dismissPanel(): void {
