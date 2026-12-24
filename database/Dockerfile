@@ -32,6 +32,7 @@ CMD ["sh", "-ec", "\
          PGPASSWORD=\"$DB_PASSWORD\" && \
   psql -X -v ON_ERROR_STOP=1 -f migrations/001_create_pois.sql && \
   psql -X -v ON_ERROR_STOP=1 -f migrations/002_pois_marker_4326.sql && \
+  psql -X -v ON_ERROR_STOP=1 -f migrations/003_osm_features_identity.sql && \
   python scripts/build_pois.py --direct && \
   if [ -n \"${POST_IMPORT_SQL:-}\" ]; then psql -X -v ON_ERROR_STOP=1 -f \"$POST_IMPORT_SQL\"; fi \
 "]
