@@ -4,3 +4,4 @@
 .venv/
 raw/
 filtered/
+!reference/colombia-colmaps.osm.pbf

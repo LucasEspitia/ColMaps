@@ -18,6 +18,19 @@ Rather than developing new routing or geospatial algorithms, the project focuses
 
 The architecture and technology sections below include project goals and planned capabilities; the implemented architecture guide distinguishes their current status.
 
+## Prepare the data from a fresh clone
+
+From the repository root, run `make data` with Docker Compose v2 and GNU Make
+(`mingw32-make data` on Windows). Without Make, run
+`docker compose up --build data-import`. Docker downloads the required images
+and packages. The data target uses Compose defaults without a local .env file.
+Allow port 5432 or set DB_PORT to an unused host port.
+
+A fresh clone includes the [filtered Colombia extract](data-pipeline/reference/colombia-colmaps.osm.pbf)
+used in RQ2. Expect 209,195 OSM features and 187,787 POIs on an empty database.
+See [data preparation](docs/reproducibility/data-pipeline.md) for source
+provenance, optional raw filtering and database reuse.
+
 ## Local Docker builds
 
 Copy `.env.example` to `.env` when configuring a fresh checkout. The example sets
