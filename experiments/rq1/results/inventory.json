@@ -1,5 +1,6 @@
 {
   "base": "1a2b9d06a9065a1f7728083e84626fe9e8d40381",
+  "target": "b307de641d11f2bc4d8798b4f9fa2f37e89a2941",
   "summary": {
     "all": {
       "unchanged": 69,
@@ -376,5 +377,3028 @@
       "category": "support",
       "unchanged": true
     }
-  ]
+  ],
+  "revisions": {
+    "W": "1a2b9d06a9065a1f7728083e84626fe9e8d40381",
+    "A": "2ef6988c69f346ccd6a1368ac3318f61a927ff40",
+    "B": "ecae2f27dc266e92a94ebb1691e37aa77eaafe84"
+  },
+  "formulas": {
+    "shared": "source - deleted = target - added",
+    "sourceRetainedPct": "100 * shared / source",
+    "targetReusedPct": "100 * shared / target"
+  },
+  "comparisons": {
+    "WA": {
+      "base": "1a2b9d06a9065a1f7728083e84626fe9e8d40381",
+      "target": "2ef6988c69f346ccd6a1368ac3318f61a927ff40",
+      "summary": {
+        "all": {
+          "unchanged": 69,
+          "baseline": 71,
+          "percent": 97.18
+        },
+        "component": {
+          "unchanged": 17,
+          "baseline": 17,
+          "percent": 100
+        },
+        "service": {
+          "unchanged": 4,
+          "baseline": 4,
+          "percent": 100
+        }
+      },
+      "added": [
+        "frontend/src/environments/environment.mobile-dev.ts",
+        "frontend/src/environments/environment.mobile.ts"
+      ],
+      "rows": [
+        {
+          "file": "app/app.config.ts",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/app.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/app.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/app.routes.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/app.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/accessibility/accessibility-storage.ts",
+          "category": "service",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/accessibility/accessibility.model.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/accessibility/accessibility.service.ts",
+          "category": "service",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/config/api.config.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/accessibility-panel/accessibility-panel.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/accessibility-panel/accessibility-panel.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/accessibility-panel/accessibility-panel.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/footer/footer.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/footer/footer.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/footer/footer.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/navbar/navbar.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/navbar/navbar.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/navbar/navbar.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/about/about.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/about/about.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/discover/discover.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/discover/discover.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/discover/discover.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/explore/explore.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/explore/explore.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/hero/hero.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/hero/hero.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/hero/hero.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/highlights/highlights.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/highlights/highlights.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/home.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/home.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/home.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/components/map-canvas/map-canvas.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/components/map-canvas/map-canvas.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/components/map-toolbar/map-toolbar.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/components/map-toolbar/map-toolbar.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/components/map-toolbar/map-toolbar.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/components/poi-preview/poi-preview.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/components/poi-preview/poi-preview.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/components/poi-preview/poi-preview.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/config/basemaps.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/config/colombia-label-area.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/config/map-config.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/data-access/poi.service.ts",
+          "category": "service",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/data-access/poi.types.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/map.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/map.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/models/poi-detail-state.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/models/poi-selection.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/components/quality-history-chart/quality-history-chart.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/components/quality-history-chart/quality-history-chart.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/components/quality-history-chart/quality-history-chart.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/data-access/quality.service.ts",
+          "category": "service",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/data-access/quality.types.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/models/quality-summary-state.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/quality-controls.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/quality-select-keyboard.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/quality.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/quality.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/quality.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/search/search.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/search/search.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/search/search.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/shared/poi/category-options.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/shared/poi/category-query.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/shared/poi/feature-category.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "environments/environment.ts",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "index.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "main.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "styles.css",
+          "category": "support",
+          "unchanged": true
+        }
+      ],
+      "lines": {
+        "source": 5388,
+        "target": 5401,
+        "added": 14,
+        "deleted": 1,
+        "shared": 5387,
+        "sourceRetainedPct": 99.98144,
+        "targetReusedPct": 99.740789,
+        "files": [
+          {
+            "file": "app/app.config.ts",
+            "source": 23,
+            "target": 24,
+            "added": 2,
+            "deleted": 1,
+            "shared": 22
+          },
+          {
+            "file": "app/app.css",
+            "source": 0,
+            "target": 0,
+            "added": 0,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "app/app.html",
+            "source": 19,
+            "target": 19,
+            "added": 0,
+            "deleted": 0,
+            "shared": 19
+          },
+          {
+            "file": "app/app.routes.ts",
+            "source": 37,
+            "target": 37,
+            "added": 0,
+            "deleted": 0,
+            "shared": 37
+          },
+          {
+            "file": "app/app.ts",
+            "source": 38,
+            "target": 38,
+            "added": 0,
+            "deleted": 0,
+            "shared": 38
+          },
+          {
+            "file": "app/core/accessibility/accessibility-storage.ts",
+            "source": 49,
+            "target": 49,
+            "added": 0,
+            "deleted": 0,
+            "shared": 49
+          },
+          {
+            "file": "app/core/accessibility/accessibility.model.ts",
+            "source": 23,
+            "target": 23,
+            "added": 0,
+            "deleted": 0,
+            "shared": 23
+          },
+          {
+            "file": "app/core/accessibility/accessibility.service.ts",
+            "source": 207,
+            "target": 207,
+            "added": 0,
+            "deleted": 0,
+            "shared": 207
+          },
+          {
+            "file": "app/core/config/api.config.ts",
+            "source": 7,
+            "target": 7,
+            "added": 0,
+            "deleted": 0,
+            "shared": 7
+          },
+          {
+            "file": "app/core/layout/accessibility-panel/accessibility-panel.css",
+            "source": 0,
+            "target": 0,
+            "added": 0,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "app/core/layout/accessibility-panel/accessibility-panel.html",
+            "source": 236,
+            "target": 236,
+            "added": 0,
+            "deleted": 0,
+            "shared": 236
+          },
+          {
+            "file": "app/core/layout/accessibility-panel/accessibility-panel.ts",
+            "source": 87,
+            "target": 87,
+            "added": 0,
+            "deleted": 0,
+            "shared": 87
+          },
+          {
+            "file": "app/core/layout/footer/footer.css",
+            "source": 13,
+            "target": 13,
+            "added": 0,
+            "deleted": 0,
+            "shared": 13
+          },
+          {
+            "file": "app/core/layout/footer/footer.html",
+            "source": 76,
+            "target": 76,
+            "added": 0,
+            "deleted": 0,
+            "shared": 76
+          },
+          {
+            "file": "app/core/layout/footer/footer.ts",
+            "source": 29,
+            "target": 29,
+            "added": 0,
+            "deleted": 0,
+            "shared": 29
+          },
+          {
+            "file": "app/core/layout/navbar/navbar.css",
+            "source": 36,
+            "target": 36,
+            "added": 0,
+            "deleted": 0,
+            "shared": 36
+          },
+          {
+            "file": "app/core/layout/navbar/navbar.html",
+            "source": 133,
+            "target": 133,
+            "added": 0,
+            "deleted": 0,
+            "shared": 133
+          },
+          {
+            "file": "app/core/layout/navbar/navbar.ts",
+            "source": 48,
+            "target": 48,
+            "added": 0,
+            "deleted": 0,
+            "shared": 48
+          },
+          {
+            "file": "app/features/about/about.html",
+            "source": 150,
+            "target": 150,
+            "added": 0,
+            "deleted": 0,
+            "shared": 150
+          },
+          {
+            "file": "app/features/about/about.ts",
+            "source": 11,
+            "target": 11,
+            "added": 0,
+            "deleted": 0,
+            "shared": 11
+          },
+          {
+            "file": "app/features/home/components/discover/discover.css",
+            "source": 38,
+            "target": 38,
+            "added": 0,
+            "deleted": 0,
+            "shared": 38
+          },
+          {
+            "file": "app/features/home/components/discover/discover.html",
+            "source": 71,
+            "target": 71,
+            "added": 0,
+            "deleted": 0,
+            "shared": 71
+          },
+          {
+            "file": "app/features/home/components/discover/discover.ts",
+            "source": 56,
+            "target": 56,
+            "added": 0,
+            "deleted": 0,
+            "shared": 56
+          },
+          {
+            "file": "app/features/home/components/explore/explore.html",
+            "source": 91,
+            "target": 91,
+            "added": 0,
+            "deleted": 0,
+            "shared": 91
+          },
+          {
+            "file": "app/features/home/components/explore/explore.ts",
+            "source": 11,
+            "target": 11,
+            "added": 0,
+            "deleted": 0,
+            "shared": 11
+          },
+          {
+            "file": "app/features/home/components/hero/hero.css",
+            "source": 6,
+            "target": 6,
+            "added": 0,
+            "deleted": 0,
+            "shared": 6
+          },
+          {
+            "file": "app/features/home/components/hero/hero.html",
+            "source": 66,
+            "target": 66,
+            "added": 0,
+            "deleted": 0,
+            "shared": 66
+          },
+          {
+            "file": "app/features/home/components/hero/hero.ts",
+            "source": 12,
+            "target": 12,
+            "added": 0,
+            "deleted": 0,
+            "shared": 12
+          },
+          {
+            "file": "app/features/home/components/highlights/highlights.html",
+            "source": 53,
+            "target": 53,
+            "added": 0,
+            "deleted": 0,
+            "shared": 53
+          },
+          {
+            "file": "app/features/home/components/highlights/highlights.ts",
+            "source": 30,
+            "target": 30,
+            "added": 0,
+            "deleted": 0,
+            "shared": 30
+          },
+          {
+            "file": "app/features/home/home.css",
+            "source": 0,
+            "target": 0,
+            "added": 0,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "app/features/home/home.html",
+            "source": 4,
+            "target": 4,
+            "added": 0,
+            "deleted": 0,
+            "shared": 4
+          },
+          {
+            "file": "app/features/home/home.ts",
+            "source": 14,
+            "target": 14,
+            "added": 0,
+            "deleted": 0,
+            "shared": 14
+          },
+          {
+            "file": "app/features/map/components/map-canvas/map-canvas.html",
+            "source": 20,
+            "target": 20,
+            "added": 0,
+            "deleted": 0,
+            "shared": 20
+          },
+          {
+            "file": "app/features/map/components/map-canvas/map-canvas.ts",
+            "source": 446,
+            "target": 446,
+            "added": 0,
+            "deleted": 0,
+            "shared": 446
+          },
+          {
+            "file": "app/features/map/components/map-toolbar/map-toolbar.css",
+            "source": 118,
+            "target": 118,
+            "added": 0,
+            "deleted": 0,
+            "shared": 118
+          },
+          {
+            "file": "app/features/map/components/map-toolbar/map-toolbar.html",
+            "source": 310,
+            "target": 310,
+            "added": 0,
+            "deleted": 0,
+            "shared": 310
+          },
+          {
+            "file": "app/features/map/components/map-toolbar/map-toolbar.ts",
+            "source": 164,
+            "target": 164,
+            "added": 0,
+            "deleted": 0,
+            "shared": 164
+          },
+          {
+            "file": "app/features/map/components/poi-preview/poi-preview.css",
+            "source": 11,
+            "target": 11,
+            "added": 0,
+            "deleted": 0,
+            "shared": 11
+          },
+          {
+            "file": "app/features/map/components/poi-preview/poi-preview.html",
+            "source": 221,
+            "target": 221,
+            "added": 0,
+            "deleted": 0,
+            "shared": 221
+          },
+          {
+            "file": "app/features/map/components/poi-preview/poi-preview.ts",
+            "source": 135,
+            "target": 135,
+            "added": 0,
+            "deleted": 0,
+            "shared": 135
+          },
+          {
+            "file": "app/features/map/config/basemaps.ts",
+            "source": 14,
+            "target": 14,
+            "added": 0,
+            "deleted": 0,
+            "shared": 14
+          },
+          {
+            "file": "app/features/map/config/colombia-label-area.ts",
+            "source": 4,
+            "target": 4,
+            "added": 0,
+            "deleted": 0,
+            "shared": 4
+          },
+          {
+            "file": "app/features/map/config/map-config.ts",
+            "source": 48,
+            "target": 48,
+            "added": 0,
+            "deleted": 0,
+            "shared": 48
+          },
+          {
+            "file": "app/features/map/data-access/poi.service.ts",
+            "source": 38,
+            "target": 38,
+            "added": 0,
+            "deleted": 0,
+            "shared": 38
+          },
+          {
+            "file": "app/features/map/data-access/poi.types.ts",
+            "source": 63,
+            "target": 63,
+            "added": 0,
+            "deleted": 0,
+            "shared": 63
+          },
+          {
+            "file": "app/features/map/map.html",
+            "source": 46,
+            "target": 46,
+            "added": 0,
+            "deleted": 0,
+            "shared": 46
+          },
+          {
+            "file": "app/features/map/map.ts",
+            "source": 127,
+            "target": 127,
+            "added": 0,
+            "deleted": 0,
+            "shared": 127
+          },
+          {
+            "file": "app/features/map/models/poi-detail-state.ts",
+            "source": 7,
+            "target": 7,
+            "added": 0,
+            "deleted": 0,
+            "shared": 7
+          },
+          {
+            "file": "app/features/map/models/poi-selection.ts",
+            "source": 5,
+            "target": 5,
+            "added": 0,
+            "deleted": 0,
+            "shared": 5
+          },
+          {
+            "file": "app/features/quality/components/quality-history-chart/quality-history-chart.css",
+            "source": 1,
+            "target": 1,
+            "added": 0,
+            "deleted": 0,
+            "shared": 1
+          },
+          {
+            "file": "app/features/quality/components/quality-history-chart/quality-history-chart.html",
+            "source": 89,
+            "target": 89,
+            "added": 0,
+            "deleted": 0,
+            "shared": 89
+          },
+          {
+            "file": "app/features/quality/components/quality-history-chart/quality-history-chart.ts",
+            "source": 165,
+            "target": 165,
+            "added": 0,
+            "deleted": 0,
+            "shared": 165
+          },
+          {
+            "file": "app/features/quality/data-access/quality.service.ts",
+            "source": 48,
+            "target": 48,
+            "added": 0,
+            "deleted": 0,
+            "shared": 48
+          },
+          {
+            "file": "app/features/quality/data-access/quality.types.ts",
+            "source": 76,
+            "target": 76,
+            "added": 0,
+            "deleted": 0,
+            "shared": 76
+          },
+          {
+            "file": "app/features/quality/models/quality-summary-state.ts",
+            "source": 3,
+            "target": 3,
+            "added": 0,
+            "deleted": 0,
+            "shared": 3
+          },
+          {
+            "file": "app/features/quality/quality-controls.css",
+            "source": 14,
+            "target": 14,
+            "added": 0,
+            "deleted": 0,
+            "shared": 14
+          },
+          {
+            "file": "app/features/quality/quality-select-keyboard.ts",
+            "source": 17,
+            "target": 17,
+            "added": 0,
+            "deleted": 0,
+            "shared": 17
+          },
+          {
+            "file": "app/features/quality/quality.css",
+            "source": 6,
+            "target": 6,
+            "added": 0,
+            "deleted": 0,
+            "shared": 6
+          },
+          {
+            "file": "app/features/quality/quality.html",
+            "source": 438,
+            "target": 438,
+            "added": 0,
+            "deleted": 0,
+            "shared": 438
+          },
+          {
+            "file": "app/features/quality/quality.ts",
+            "source": 133,
+            "target": 133,
+            "added": 0,
+            "deleted": 0,
+            "shared": 133
+          },
+          {
+            "file": "app/features/search/search.css",
+            "source": 0,
+            "target": 0,
+            "added": 0,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "app/features/search/search.html",
+            "source": 239,
+            "target": 239,
+            "added": 0,
+            "deleted": 0,
+            "shared": 239
+          },
+          {
+            "file": "app/features/search/search.ts",
+            "source": 40,
+            "target": 40,
+            "added": 0,
+            "deleted": 0,
+            "shared": 40
+          },
+          {
+            "file": "app/shared/poi/category-options.ts",
+            "source": 70,
+            "target": 70,
+            "added": 0,
+            "deleted": 0,
+            "shared": 70
+          },
+          {
+            "file": "app/shared/poi/category-query.ts",
+            "source": 16,
+            "target": 16,
+            "added": 0,
+            "deleted": 0,
+            "shared": 16
+          },
+          {
+            "file": "app/shared/poi/feature-category.ts",
+            "source": 16,
+            "target": 16,
+            "added": 0,
+            "deleted": 0,
+            "shared": 16
+          },
+          {
+            "file": "environments/environment.ts",
+            "source": 4,
+            "target": 5,
+            "added": 1,
+            "deleted": 0,
+            "shared": 4
+          },
+          {
+            "file": "index.html",
+            "source": 13,
+            "target": 13,
+            "added": 0,
+            "deleted": 0,
+            "shared": 13
+          },
+          {
+            "file": "main.ts",
+            "source": 5,
+            "target": 5,
+            "added": 0,
+            "deleted": 0,
+            "shared": 5
+          },
+          {
+            "file": "styles.css",
+            "source": 544,
+            "target": 544,
+            "added": 0,
+            "deleted": 0,
+            "shared": 544
+          },
+          {
+            "file": "environments/environment.mobile-dev.ts",
+            "source": 0,
+            "target": 6,
+            "added": 6,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "environments/environment.mobile.ts",
+            "source": 0,
+            "target": 5,
+            "added": 5,
+            "deleted": 0,
+            "shared": 0
+          }
+        ]
+      }
+    },
+    "WB": {
+      "base": "1a2b9d06a9065a1f7728083e84626fe9e8d40381",
+      "target": "ecae2f27dc266e92a94ebb1691e37aa77eaafe84",
+      "summary": {
+        "all": {
+          "unchanged": 51,
+          "baseline": 71,
+          "percent": 71.83
+        },
+        "component": {
+          "unchanged": 7,
+          "baseline": 17,
+          "percent": 41.18
+        },
+        "service": {
+          "unchanged": 4,
+          "baseline": 4,
+          "percent": 100
+        }
+      },
+      "added": [
+        "frontend/src/app/core/layout/native-navigation/native-navigation.css",
+        "frontend/src/app/core/layout/native-navigation/native-navigation.ts",
+        "frontend/src/app/core/layout/navigation.ts",
+        "frontend/src/app/core/platform/platform.service.ts",
+        "frontend/src/environments/environment.mobile-dev.ts",
+        "frontend/src/environments/environment.mobile.ts"
+      ],
+      "rows": [
+        {
+          "file": "app/app.config.ts",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/app.css",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/app.html",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/app.routes.ts",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/app.ts",
+          "category": "component",
+          "unchanged": false
+        },
+        {
+          "file": "app/core/accessibility/accessibility-storage.ts",
+          "category": "service",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/accessibility/accessibility.model.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/accessibility/accessibility.service.ts",
+          "category": "service",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/config/api.config.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/accessibility-panel/accessibility-panel.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/accessibility-panel/accessibility-panel.html",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/core/layout/accessibility-panel/accessibility-panel.ts",
+          "category": "component",
+          "unchanged": false
+        },
+        {
+          "file": "app/core/layout/footer/footer.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/footer/footer.html",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/core/layout/footer/footer.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/navbar/navbar.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/navbar/navbar.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/navbar/navbar.ts",
+          "category": "component",
+          "unchanged": false
+        },
+        {
+          "file": "app/features/about/about.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/about/about.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/discover/discover.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/discover/discover.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/discover/discover.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/explore/explore.html",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/features/home/components/explore/explore.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/hero/hero.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/hero/hero.html",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/features/home/components/hero/hero.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/highlights/highlights.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/highlights/highlights.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/home.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/home.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/home.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/components/map-canvas/map-canvas.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/components/map-canvas/map-canvas.ts",
+          "category": "component",
+          "unchanged": false
+        },
+        {
+          "file": "app/features/map/components/map-toolbar/map-toolbar.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/components/map-toolbar/map-toolbar.html",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/features/map/components/map-toolbar/map-toolbar.ts",
+          "category": "component",
+          "unchanged": false
+        },
+        {
+          "file": "app/features/map/components/poi-preview/poi-preview.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/components/poi-preview/poi-preview.html",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/features/map/components/poi-preview/poi-preview.ts",
+          "category": "component",
+          "unchanged": false
+        },
+        {
+          "file": "app/features/map/config/basemaps.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/config/colombia-label-area.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/config/map-config.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/data-access/poi.service.ts",
+          "category": "service",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/data-access/poi.types.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/map.html",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/features/map/map.ts",
+          "category": "component",
+          "unchanged": false
+        },
+        {
+          "file": "app/features/map/models/poi-detail-state.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/models/poi-selection.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/components/quality-history-chart/quality-history-chart.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/components/quality-history-chart/quality-history-chart.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/components/quality-history-chart/quality-history-chart.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/data-access/quality.service.ts",
+          "category": "service",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/data-access/quality.types.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/models/quality-summary-state.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/quality-controls.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/quality-select-keyboard.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/quality.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/quality.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/quality.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/search/search.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/search/search.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/search/search.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/shared/poi/category-options.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/shared/poi/category-query.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/shared/poi/feature-category.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "environments/environment.ts",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "index.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "main.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "styles.css",
+          "category": "support",
+          "unchanged": false
+        }
+      ],
+      "lines": {
+        "source": 5388,
+        "target": 5734,
+        "added": 366,
+        "deleted": 20,
+        "shared": 5368,
+        "sourceRetainedPct": 99.628805,
+        "targetReusedPct": 93.617021,
+        "files": [
+          {
+            "file": "app/app.config.ts",
+            "source": 23,
+            "target": 24,
+            "added": 2,
+            "deleted": 1,
+            "shared": 22
+          },
+          {
+            "file": "app/app.css",
+            "source": 0,
+            "target": 32,
+            "added": 32,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "app/app.html",
+            "source": 19,
+            "target": 32,
+            "added": 15,
+            "deleted": 2,
+            "shared": 17
+          },
+          {
+            "file": "app/app.routes.ts",
+            "source": 37,
+            "target": 37,
+            "added": 1,
+            "deleted": 1,
+            "shared": 36
+          },
+          {
+            "file": "app/app.ts",
+            "source": 38,
+            "target": 50,
+            "added": 14,
+            "deleted": 2,
+            "shared": 36
+          },
+          {
+            "file": "app/core/accessibility/accessibility-storage.ts",
+            "source": 49,
+            "target": 49,
+            "added": 0,
+            "deleted": 0,
+            "shared": 49
+          },
+          {
+            "file": "app/core/accessibility/accessibility.model.ts",
+            "source": 23,
+            "target": 23,
+            "added": 0,
+            "deleted": 0,
+            "shared": 23
+          },
+          {
+            "file": "app/core/accessibility/accessibility.service.ts",
+            "source": 207,
+            "target": 207,
+            "added": 0,
+            "deleted": 0,
+            "shared": 207
+          },
+          {
+            "file": "app/core/config/api.config.ts",
+            "source": 7,
+            "target": 7,
+            "added": 0,
+            "deleted": 0,
+            "shared": 7
+          },
+          {
+            "file": "app/core/layout/accessibility-panel/accessibility-panel.css",
+            "source": 0,
+            "target": 0,
+            "added": 0,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "app/core/layout/accessibility-panel/accessibility-panel.html",
+            "source": 236,
+            "target": 236,
+            "added": 3,
+            "deleted": 3,
+            "shared": 233
+          },
+          {
+            "file": "app/core/layout/accessibility-panel/accessibility-panel.ts",
+            "source": 87,
+            "target": 89,
+            "added": 2,
+            "deleted": 0,
+            "shared": 87
+          },
+          {
+            "file": "app/core/layout/footer/footer.css",
+            "source": 13,
+            "target": 13,
+            "added": 0,
+            "deleted": 0,
+            "shared": 13
+          },
+          {
+            "file": "app/core/layout/footer/footer.html",
+            "source": 76,
+            "target": 76,
+            "added": 1,
+            "deleted": 1,
+            "shared": 75
+          },
+          {
+            "file": "app/core/layout/footer/footer.ts",
+            "source": 29,
+            "target": 29,
+            "added": 0,
+            "deleted": 0,
+            "shared": 29
+          },
+          {
+            "file": "app/core/layout/navbar/navbar.css",
+            "source": 36,
+            "target": 36,
+            "added": 0,
+            "deleted": 0,
+            "shared": 36
+          },
+          {
+            "file": "app/core/layout/navbar/navbar.html",
+            "source": 133,
+            "target": 133,
+            "added": 0,
+            "deleted": 0,
+            "shared": 133
+          },
+          {
+            "file": "app/core/layout/navbar/navbar.ts",
+            "source": 48,
+            "target": 44,
+            "added": 2,
+            "deleted": 6,
+            "shared": 42
+          },
+          {
+            "file": "app/features/about/about.html",
+            "source": 150,
+            "target": 150,
+            "added": 0,
+            "deleted": 0,
+            "shared": 150
+          },
+          {
+            "file": "app/features/about/about.ts",
+            "source": 11,
+            "target": 11,
+            "added": 0,
+            "deleted": 0,
+            "shared": 11
+          },
+          {
+            "file": "app/features/home/components/discover/discover.css",
+            "source": 38,
+            "target": 38,
+            "added": 0,
+            "deleted": 0,
+            "shared": 38
+          },
+          {
+            "file": "app/features/home/components/discover/discover.html",
+            "source": 71,
+            "target": 71,
+            "added": 0,
+            "deleted": 0,
+            "shared": 71
+          },
+          {
+            "file": "app/features/home/components/discover/discover.ts",
+            "source": 56,
+            "target": 56,
+            "added": 0,
+            "deleted": 0,
+            "shared": 56
+          },
+          {
+            "file": "app/features/home/components/explore/explore.html",
+            "source": 91,
+            "target": 91,
+            "added": 1,
+            "deleted": 1,
+            "shared": 90
+          },
+          {
+            "file": "app/features/home/components/explore/explore.ts",
+            "source": 11,
+            "target": 11,
+            "added": 0,
+            "deleted": 0,
+            "shared": 11
+          },
+          {
+            "file": "app/features/home/components/hero/hero.css",
+            "source": 6,
+            "target": 6,
+            "added": 0,
+            "deleted": 0,
+            "shared": 6
+          },
+          {
+            "file": "app/features/home/components/hero/hero.html",
+            "source": 66,
+            "target": 66,
+            "added": 1,
+            "deleted": 1,
+            "shared": 65
+          },
+          {
+            "file": "app/features/home/components/hero/hero.ts",
+            "source": 12,
+            "target": 12,
+            "added": 0,
+            "deleted": 0,
+            "shared": 12
+          },
+          {
+            "file": "app/features/home/components/highlights/highlights.html",
+            "source": 53,
+            "target": 53,
+            "added": 0,
+            "deleted": 0,
+            "shared": 53
+          },
+          {
+            "file": "app/features/home/components/highlights/highlights.ts",
+            "source": 30,
+            "target": 30,
+            "added": 0,
+            "deleted": 0,
+            "shared": 30
+          },
+          {
+            "file": "app/features/home/home.css",
+            "source": 0,
+            "target": 0,
+            "added": 0,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "app/features/home/home.html",
+            "source": 4,
+            "target": 4,
+            "added": 0,
+            "deleted": 0,
+            "shared": 4
+          },
+          {
+            "file": "app/features/home/home.ts",
+            "source": 14,
+            "target": 14,
+            "added": 0,
+            "deleted": 0,
+            "shared": 14
+          },
+          {
+            "file": "app/features/map/components/map-canvas/map-canvas.html",
+            "source": 20,
+            "target": 20,
+            "added": 0,
+            "deleted": 0,
+            "shared": 20
+          },
+          {
+            "file": "app/features/map/components/map-canvas/map-canvas.ts",
+            "source": 446,
+            "target": 464,
+            "added": 18,
+            "deleted": 0,
+            "shared": 446
+          },
+          {
+            "file": "app/features/map/components/map-toolbar/map-toolbar.css",
+            "source": 118,
+            "target": 118,
+            "added": 0,
+            "deleted": 0,
+            "shared": 118
+          },
+          {
+            "file": "app/features/map/components/map-toolbar/map-toolbar.html",
+            "source": 310,
+            "target": 320,
+            "added": 10,
+            "deleted": 0,
+            "shared": 310
+          },
+          {
+            "file": "app/features/map/components/map-toolbar/map-toolbar.ts",
+            "source": 164,
+            "target": 171,
+            "added": 7,
+            "deleted": 0,
+            "shared": 164
+          },
+          {
+            "file": "app/features/map/components/poi-preview/poi-preview.css",
+            "source": 11,
+            "target": 11,
+            "added": 0,
+            "deleted": 0,
+            "shared": 11
+          },
+          {
+            "file": "app/features/map/components/poi-preview/poi-preview.html",
+            "source": 221,
+            "target": 227,
+            "added": 6,
+            "deleted": 0,
+            "shared": 221
+          },
+          {
+            "file": "app/features/map/components/poi-preview/poi-preview.ts",
+            "source": 135,
+            "target": 143,
+            "added": 8,
+            "deleted": 0,
+            "shared": 135
+          },
+          {
+            "file": "app/features/map/config/basemaps.ts",
+            "source": 14,
+            "target": 14,
+            "added": 0,
+            "deleted": 0,
+            "shared": 14
+          },
+          {
+            "file": "app/features/map/config/colombia-label-area.ts",
+            "source": 4,
+            "target": 4,
+            "added": 0,
+            "deleted": 0,
+            "shared": 4
+          },
+          {
+            "file": "app/features/map/config/map-config.ts",
+            "source": 48,
+            "target": 48,
+            "added": 0,
+            "deleted": 0,
+            "shared": 48
+          },
+          {
+            "file": "app/features/map/data-access/poi.service.ts",
+            "source": 38,
+            "target": 38,
+            "added": 0,
+            "deleted": 0,
+            "shared": 38
+          },
+          {
+            "file": "app/features/map/data-access/poi.types.ts",
+            "source": 63,
+            "target": 63,
+            "added": 0,
+            "deleted": 0,
+            "shared": 63
+          },
+          {
+            "file": "app/features/map/map.html",
+            "source": 46,
+            "target": 49,
+            "added": 3,
+            "deleted": 0,
+            "shared": 46
+          },
+          {
+            "file": "app/features/map/map.ts",
+            "source": 127,
+            "target": 139,
+            "added": 14,
+            "deleted": 2,
+            "shared": 125
+          },
+          {
+            "file": "app/features/map/models/poi-detail-state.ts",
+            "source": 7,
+            "target": 7,
+            "added": 0,
+            "deleted": 0,
+            "shared": 7
+          },
+          {
+            "file": "app/features/map/models/poi-selection.ts",
+            "source": 5,
+            "target": 5,
+            "added": 0,
+            "deleted": 0,
+            "shared": 5
+          },
+          {
+            "file": "app/features/quality/components/quality-history-chart/quality-history-chart.css",
+            "source": 1,
+            "target": 1,
+            "added": 0,
+            "deleted": 0,
+            "shared": 1
+          },
+          {
+            "file": "app/features/quality/components/quality-history-chart/quality-history-chart.html",
+            "source": 89,
+            "target": 89,
+            "added": 0,
+            "deleted": 0,
+            "shared": 89
+          },
+          {
+            "file": "app/features/quality/components/quality-history-chart/quality-history-chart.ts",
+            "source": 165,
+            "target": 165,
+            "added": 0,
+            "deleted": 0,
+            "shared": 165
+          },
+          {
+            "file": "app/features/quality/data-access/quality.service.ts",
+            "source": 48,
+            "target": 48,
+            "added": 0,
+            "deleted": 0,
+            "shared": 48
+          },
+          {
+            "file": "app/features/quality/data-access/quality.types.ts",
+            "source": 76,
+            "target": 76,
+            "added": 0,
+            "deleted": 0,
+            "shared": 76
+          },
+          {
+            "file": "app/features/quality/models/quality-summary-state.ts",
+            "source": 3,
+            "target": 3,
+            "added": 0,
+            "deleted": 0,
+            "shared": 3
+          },
+          {
+            "file": "app/features/quality/quality-controls.css",
+            "source": 14,
+            "target": 14,
+            "added": 0,
+            "deleted": 0,
+            "shared": 14
+          },
+          {
+            "file": "app/features/quality/quality-select-keyboard.ts",
+            "source": 17,
+            "target": 17,
+            "added": 0,
+            "deleted": 0,
+            "shared": 17
+          },
+          {
+            "file": "app/features/quality/quality.css",
+            "source": 6,
+            "target": 6,
+            "added": 0,
+            "deleted": 0,
+            "shared": 6
+          },
+          {
+            "file": "app/features/quality/quality.html",
+            "source": 438,
+            "target": 438,
+            "added": 0,
+            "deleted": 0,
+            "shared": 438
+          },
+          {
+            "file": "app/features/quality/quality.ts",
+            "source": 133,
+            "target": 133,
+            "added": 0,
+            "deleted": 0,
+            "shared": 133
+          },
+          {
+            "file": "app/features/search/search.css",
+            "source": 0,
+            "target": 0,
+            "added": 0,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "app/features/search/search.html",
+            "source": 239,
+            "target": 239,
+            "added": 0,
+            "deleted": 0,
+            "shared": 239
+          },
+          {
+            "file": "app/features/search/search.ts",
+            "source": 40,
+            "target": 40,
+            "added": 0,
+            "deleted": 0,
+            "shared": 40
+          },
+          {
+            "file": "app/shared/poi/category-options.ts",
+            "source": 70,
+            "target": 70,
+            "added": 0,
+            "deleted": 0,
+            "shared": 70
+          },
+          {
+            "file": "app/shared/poi/category-query.ts",
+            "source": 16,
+            "target": 16,
+            "added": 0,
+            "deleted": 0,
+            "shared": 16
+          },
+          {
+            "file": "app/shared/poi/feature-category.ts",
+            "source": 16,
+            "target": 16,
+            "added": 0,
+            "deleted": 0,
+            "shared": 16
+          },
+          {
+            "file": "environments/environment.ts",
+            "source": 4,
+            "target": 5,
+            "added": 1,
+            "deleted": 0,
+            "shared": 4
+          },
+          {
+            "file": "index.html",
+            "source": 13,
+            "target": 13,
+            "added": 0,
+            "deleted": 0,
+            "shared": 13
+          },
+          {
+            "file": "main.ts",
+            "source": 5,
+            "target": 5,
+            "added": 0,
+            "deleted": 0,
+            "shared": 5
+          },
+          {
+            "file": "styles.css",
+            "source": 544,
+            "target": 680,
+            "added": 136,
+            "deleted": 0,
+            "shared": 544
+          },
+          {
+            "file": "app/core/layout/native-navigation/native-navigation.css",
+            "source": 0,
+            "target": 39,
+            "added": 39,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "app/core/layout/native-navigation/native-navigation.ts",
+            "source": 0,
+            "target": 25,
+            "added": 25,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "app/core/layout/navigation.ts",
+            "source": 0,
+            "target": 6,
+            "added": 6,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "app/core/platform/platform.service.ts",
+            "source": 0,
+            "target": 8,
+            "added": 8,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "environments/environment.mobile-dev.ts",
+            "source": 0,
+            "target": 6,
+            "added": 6,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "environments/environment.mobile.ts",
+            "source": 0,
+            "target": 5,
+            "added": 5,
+            "deleted": 0,
+            "shared": 0
+          }
+        ]
+      }
+    },
+    "AB": {
+      "base": "2ef6988c69f346ccd6a1368ac3318f61a927ff40",
+      "target": "ecae2f27dc266e92a94ebb1691e37aa77eaafe84",
+      "summary": {
+        "all": {
+          "unchanged": 55,
+          "baseline": 73,
+          "percent": 75.34
+        },
+        "component": {
+          "unchanged": 7,
+          "baseline": 17,
+          "percent": 41.18
+        },
+        "service": {
+          "unchanged": 4,
+          "baseline": 4,
+          "percent": 100
+        }
+      },
+      "added": [
+        "frontend/src/app/core/layout/native-navigation/native-navigation.css",
+        "frontend/src/app/core/layout/native-navigation/native-navigation.ts",
+        "frontend/src/app/core/layout/navigation.ts",
+        "frontend/src/app/core/platform/platform.service.ts"
+      ],
+      "rows": [
+        {
+          "file": "app/app.config.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/app.css",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/app.html",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/app.routes.ts",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/app.ts",
+          "category": "component",
+          "unchanged": false
+        },
+        {
+          "file": "app/core/accessibility/accessibility-storage.ts",
+          "category": "service",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/accessibility/accessibility.model.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/accessibility/accessibility.service.ts",
+          "category": "service",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/config/api.config.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/accessibility-panel/accessibility-panel.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/accessibility-panel/accessibility-panel.html",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/core/layout/accessibility-panel/accessibility-panel.ts",
+          "category": "component",
+          "unchanged": false
+        },
+        {
+          "file": "app/core/layout/footer/footer.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/footer/footer.html",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/core/layout/footer/footer.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/navbar/navbar.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/navbar/navbar.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/core/layout/navbar/navbar.ts",
+          "category": "component",
+          "unchanged": false
+        },
+        {
+          "file": "app/features/about/about.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/about/about.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/discover/discover.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/discover/discover.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/discover/discover.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/explore/explore.html",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/features/home/components/explore/explore.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/hero/hero.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/hero/hero.html",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/features/home/components/hero/hero.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/highlights/highlights.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/components/highlights/highlights.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/home.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/home.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/home/home.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/components/map-canvas/map-canvas.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/components/map-canvas/map-canvas.ts",
+          "category": "component",
+          "unchanged": false
+        },
+        {
+          "file": "app/features/map/components/map-toolbar/map-toolbar.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/components/map-toolbar/map-toolbar.html",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/features/map/components/map-toolbar/map-toolbar.ts",
+          "category": "component",
+          "unchanged": false
+        },
+        {
+          "file": "app/features/map/components/poi-preview/poi-preview.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/components/poi-preview/poi-preview.html",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/features/map/components/poi-preview/poi-preview.ts",
+          "category": "component",
+          "unchanged": false
+        },
+        {
+          "file": "app/features/map/config/basemaps.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/config/colombia-label-area.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/config/map-config.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/data-access/poi.service.ts",
+          "category": "service",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/data-access/poi.types.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/map.html",
+          "category": "support",
+          "unchanged": false
+        },
+        {
+          "file": "app/features/map/map.ts",
+          "category": "component",
+          "unchanged": false
+        },
+        {
+          "file": "app/features/map/models/poi-detail-state.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/map/models/poi-selection.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/components/quality-history-chart/quality-history-chart.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/components/quality-history-chart/quality-history-chart.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/components/quality-history-chart/quality-history-chart.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/data-access/quality.service.ts",
+          "category": "service",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/data-access/quality.types.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/models/quality-summary-state.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/quality-controls.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/quality-select-keyboard.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/quality.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/quality.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/quality/quality.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/search/search.css",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/search/search.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/features/search/search.ts",
+          "category": "component",
+          "unchanged": true
+        },
+        {
+          "file": "app/shared/poi/category-options.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/shared/poi/category-query.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "app/shared/poi/feature-category.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "environments/environment.mobile-dev.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "environments/environment.mobile.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "environments/environment.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "index.html",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "main.ts",
+          "category": "support",
+          "unchanged": true
+        },
+        {
+          "file": "styles.css",
+          "category": "support",
+          "unchanged": false
+        }
+      ],
+      "lines": {
+        "source": 5401,
+        "target": 5734,
+        "added": 352,
+        "deleted": 19,
+        "shared": 5382,
+        "sourceRetainedPct": 99.648213,
+        "targetReusedPct": 93.861179,
+        "files": [
+          {
+            "file": "app/app.config.ts",
+            "source": 24,
+            "target": 24,
+            "added": 0,
+            "deleted": 0,
+            "shared": 24
+          },
+          {
+            "file": "app/app.css",
+            "source": 0,
+            "target": 32,
+            "added": 32,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "app/app.html",
+            "source": 19,
+            "target": 32,
+            "added": 15,
+            "deleted": 2,
+            "shared": 17
+          },
+          {
+            "file": "app/app.routes.ts",
+            "source": 37,
+            "target": 37,
+            "added": 1,
+            "deleted": 1,
+            "shared": 36
+          },
+          {
+            "file": "app/app.ts",
+            "source": 38,
+            "target": 50,
+            "added": 14,
+            "deleted": 2,
+            "shared": 36
+          },
+          {
+            "file": "app/core/accessibility/accessibility-storage.ts",
+            "source": 49,
+            "target": 49,
+            "added": 0,
+            "deleted": 0,
+            "shared": 49
+          },
+          {
+            "file": "app/core/accessibility/accessibility.model.ts",
+            "source": 23,
+            "target": 23,
+            "added": 0,
+            "deleted": 0,
+            "shared": 23
+          },
+          {
+            "file": "app/core/accessibility/accessibility.service.ts",
+            "source": 207,
+            "target": 207,
+            "added": 0,
+            "deleted": 0,
+            "shared": 207
+          },
+          {
+            "file": "app/core/config/api.config.ts",
+            "source": 7,
+            "target": 7,
+            "added": 0,
+            "deleted": 0,
+            "shared": 7
+          },
+          {
+            "file": "app/core/layout/accessibility-panel/accessibility-panel.css",
+            "source": 0,
+            "target": 0,
+            "added": 0,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "app/core/layout/accessibility-panel/accessibility-panel.html",
+            "source": 236,
+            "target": 236,
+            "added": 3,
+            "deleted": 3,
+            "shared": 233
+          },
+          {
+            "file": "app/core/layout/accessibility-panel/accessibility-panel.ts",
+            "source": 87,
+            "target": 89,
+            "added": 2,
+            "deleted": 0,
+            "shared": 87
+          },
+          {
+            "file": "app/core/layout/footer/footer.css",
+            "source": 13,
+            "target": 13,
+            "added": 0,
+            "deleted": 0,
+            "shared": 13
+          },
+          {
+            "file": "app/core/layout/footer/footer.html",
+            "source": 76,
+            "target": 76,
+            "added": 1,
+            "deleted": 1,
+            "shared": 75
+          },
+          {
+            "file": "app/core/layout/footer/footer.ts",
+            "source": 29,
+            "target": 29,
+            "added": 0,
+            "deleted": 0,
+            "shared": 29
+          },
+          {
+            "file": "app/core/layout/navbar/navbar.css",
+            "source": 36,
+            "target": 36,
+            "added": 0,
+            "deleted": 0,
+            "shared": 36
+          },
+          {
+            "file": "app/core/layout/navbar/navbar.html",
+            "source": 133,
+            "target": 133,
+            "added": 0,
+            "deleted": 0,
+            "shared": 133
+          },
+          {
+            "file": "app/core/layout/navbar/navbar.ts",
+            "source": 48,
+            "target": 44,
+            "added": 2,
+            "deleted": 6,
+            "shared": 42
+          },
+          {
+            "file": "app/features/about/about.html",
+            "source": 150,
+            "target": 150,
+            "added": 0,
+            "deleted": 0,
+            "shared": 150
+          },
+          {
+            "file": "app/features/about/about.ts",
+            "source": 11,
+            "target": 11,
+            "added": 0,
+            "deleted": 0,
+            "shared": 11
+          },
+          {
+            "file": "app/features/home/components/discover/discover.css",
+            "source": 38,
+            "target": 38,
+            "added": 0,
+            "deleted": 0,
+            "shared": 38
+          },
+          {
+            "file": "app/features/home/components/discover/discover.html",
+            "source": 71,
+            "target": 71,
+            "added": 0,
+            "deleted": 0,
+            "shared": 71
+          },
+          {
+            "file": "app/features/home/components/discover/discover.ts",
+            "source": 56,
+            "target": 56,
+            "added": 0,
+            "deleted": 0,
+            "shared": 56
+          },
+          {
+            "file": "app/features/home/components/explore/explore.html",
+            "source": 91,
+            "target": 91,
+            "added": 1,
+            "deleted": 1,
+            "shared": 90
+          },
+          {
+            "file": "app/features/home/components/explore/explore.ts",
+            "source": 11,
+            "target": 11,
+            "added": 0,
+            "deleted": 0,
+            "shared": 11
+          },
+          {
+            "file": "app/features/home/components/hero/hero.css",
+            "source": 6,
+            "target": 6,
+            "added": 0,
+            "deleted": 0,
+            "shared": 6
+          },
+          {
+            "file": "app/features/home/components/hero/hero.html",
+            "source": 66,
+            "target": 66,
+            "added": 1,
+            "deleted": 1,
+            "shared": 65
+          },
+          {
+            "file": "app/features/home/components/hero/hero.ts",
+            "source": 12,
+            "target": 12,
+            "added": 0,
+            "deleted": 0,
+            "shared": 12
+          },
+          {
+            "file": "app/features/home/components/highlights/highlights.html",
+            "source": 53,
+            "target": 53,
+            "added": 0,
+            "deleted": 0,
+            "shared": 53
+          },
+          {
+            "file": "app/features/home/components/highlights/highlights.ts",
+            "source": 30,
+            "target": 30,
+            "added": 0,
+            "deleted": 0,
+            "shared": 30
+          },
+          {
+            "file": "app/features/home/home.css",
+            "source": 0,
+            "target": 0,
+            "added": 0,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "app/features/home/home.html",
+            "source": 4,
+            "target": 4,
+            "added": 0,
+            "deleted": 0,
+            "shared": 4
+          },
+          {
+            "file": "app/features/home/home.ts",
+            "source": 14,
+            "target": 14,
+            "added": 0,
+            "deleted": 0,
+            "shared": 14
+          },
+          {
+            "file": "app/features/map/components/map-canvas/map-canvas.html",
+            "source": 20,
+            "target": 20,
+            "added": 0,
+            "deleted": 0,
+            "shared": 20
+          },
+          {
+            "file": "app/features/map/components/map-canvas/map-canvas.ts",
+            "source": 446,
+            "target": 464,
+            "added": 18,
+            "deleted": 0,
+            "shared": 446
+          },
+          {
+            "file": "app/features/map/components/map-toolbar/map-toolbar.css",
+            "source": 118,
+            "target": 118,
+            "added": 0,
+            "deleted": 0,
+            "shared": 118
+          },
+          {
+            "file": "app/features/map/components/map-toolbar/map-toolbar.html",
+            "source": 310,
+            "target": 320,
+            "added": 10,
+            "deleted": 0,
+            "shared": 310
+          },
+          {
+            "file": "app/features/map/components/map-toolbar/map-toolbar.ts",
+            "source": 164,
+            "target": 171,
+            "added": 7,
+            "deleted": 0,
+            "shared": 164
+          },
+          {
+            "file": "app/features/map/components/poi-preview/poi-preview.css",
+            "source": 11,
+            "target": 11,
+            "added": 0,
+            "deleted": 0,
+            "shared": 11
+          },
+          {
+            "file": "app/features/map/components/poi-preview/poi-preview.html",
+            "source": 221,
+            "target": 227,
+            "added": 6,
+            "deleted": 0,
+            "shared": 221
+          },
+          {
+            "file": "app/features/map/components/poi-preview/poi-preview.ts",
+            "source": 135,
+            "target": 143,
+            "added": 8,
+            "deleted": 0,
+            "shared": 135
+          },
+          {
+            "file": "app/features/map/config/basemaps.ts",
+            "source": 14,
+            "target": 14,
+            "added": 0,
+            "deleted": 0,
+            "shared": 14
+          },
+          {
+            "file": "app/features/map/config/colombia-label-area.ts",
+            "source": 4,
+            "target": 4,
+            "added": 0,
+            "deleted": 0,
+            "shared": 4
+          },
+          {
+            "file": "app/features/map/config/map-config.ts",
+            "source": 48,
+            "target": 48,
+            "added": 0,
+            "deleted": 0,
+            "shared": 48
+          },
+          {
+            "file": "app/features/map/data-access/poi.service.ts",
+            "source": 38,
+            "target": 38,
+            "added": 0,
+            "deleted": 0,
+            "shared": 38
+          },
+          {
+            "file": "app/features/map/data-access/poi.types.ts",
+            "source": 63,
+            "target": 63,
+            "added": 0,
+            "deleted": 0,
+            "shared": 63
+          },
+          {
+            "file": "app/features/map/map.html",
+            "source": 46,
+            "target": 49,
+            "added": 3,
+            "deleted": 0,
+            "shared": 46
+          },
+          {
+            "file": "app/features/map/map.ts",
+            "source": 127,
+            "target": 139,
+            "added": 14,
+            "deleted": 2,
+            "shared": 125
+          },
+          {
+            "file": "app/features/map/models/poi-detail-state.ts",
+            "source": 7,
+            "target": 7,
+            "added": 0,
+            "deleted": 0,
+            "shared": 7
+          },
+          {
+            "file": "app/features/map/models/poi-selection.ts",
+            "source": 5,
+            "target": 5,
+            "added": 0,
+            "deleted": 0,
+            "shared": 5
+          },
+          {
+            "file": "app/features/quality/components/quality-history-chart/quality-history-chart.css",
+            "source": 1,
+            "target": 1,
+            "added": 0,
+            "deleted": 0,
+            "shared": 1
+          },
+          {
+            "file": "app/features/quality/components/quality-history-chart/quality-history-chart.html",
+            "source": 89,
+            "target": 89,
+            "added": 0,
+            "deleted": 0,
+            "shared": 89
+          },
+          {
+            "file": "app/features/quality/components/quality-history-chart/quality-history-chart.ts",
+            "source": 165,
+            "target": 165,
+            "added": 0,
+            "deleted": 0,
+            "shared": 165
+          },
+          {
+            "file": "app/features/quality/data-access/quality.service.ts",
+            "source": 48,
+            "target": 48,
+            "added": 0,
+            "deleted": 0,
+            "shared": 48
+          },
+          {
+            "file": "app/features/quality/data-access/quality.types.ts",
+            "source": 76,
+            "target": 76,
+            "added": 0,
+            "deleted": 0,
+            "shared": 76
+          },
+          {
+            "file": "app/features/quality/models/quality-summary-state.ts",
+            "source": 3,
+            "target": 3,
+            "added": 0,
+            "deleted": 0,
+            "shared": 3
+          },
+          {
+            "file": "app/features/quality/quality-controls.css",
+            "source": 14,
+            "target": 14,
+            "added": 0,
+            "deleted": 0,
+            "shared": 14
+          },
+          {
+            "file": "app/features/quality/quality-select-keyboard.ts",
+            "source": 17,
+            "target": 17,
+            "added": 0,
+            "deleted": 0,
+            "shared": 17
+          },
+          {
+            "file": "app/features/quality/quality.css",
+            "source": 6,
+            "target": 6,
+            "added": 0,
+            "deleted": 0,
+            "shared": 6
+          },
+          {
+            "file": "app/features/quality/quality.html",
+            "source": 438,
+            "target": 438,
+            "added": 0,
+            "deleted": 0,
+            "shared": 438
+          },
+          {
+            "file": "app/features/quality/quality.ts",
+            "source": 133,
+            "target": 133,
+            "added": 0,
+            "deleted": 0,
+            "shared": 133
+          },
+          {
+            "file": "app/features/search/search.css",
+            "source": 0,
+            "target": 0,
+            "added": 0,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "app/features/search/search.html",
+            "source": 239,
+            "target": 239,
+            "added": 0,
+            "deleted": 0,
+            "shared": 239
+          },
+          {
+            "file": "app/features/search/search.ts",
+            "source": 40,
+            "target": 40,
+            "added": 0,
+            "deleted": 0,
+            "shared": 40
+          },
+          {
+            "file": "app/shared/poi/category-options.ts",
+            "source": 70,
+            "target": 70,
+            "added": 0,
+            "deleted": 0,
+            "shared": 70
+          },
+          {
+            "file": "app/shared/poi/category-query.ts",
+            "source": 16,
+            "target": 16,
+            "added": 0,
+            "deleted": 0,
+            "shared": 16
+          },
+          {
+            "file": "app/shared/poi/feature-category.ts",
+            "source": 16,
+            "target": 16,
+            "added": 0,
+            "deleted": 0,
+            "shared": 16
+          },
+          {
+            "file": "environments/environment.mobile-dev.ts",
+            "source": 6,
+            "target": 6,
+            "added": 0,
+            "deleted": 0,
+            "shared": 6
+          },
+          {
+            "file": "environments/environment.mobile.ts",
+            "source": 5,
+            "target": 5,
+            "added": 0,
+            "deleted": 0,
+            "shared": 5
+          },
+          {
+            "file": "environments/environment.ts",
+            "source": 5,
+            "target": 5,
+            "added": 0,
+            "deleted": 0,
+            "shared": 5
+          },
+          {
+            "file": "index.html",
+            "source": 13,
+            "target": 13,
+            "added": 0,
+            "deleted": 0,
+            "shared": 13
+          },
+          {
+            "file": "main.ts",
+            "source": 5,
+            "target": 5,
+            "added": 0,
+            "deleted": 0,
+            "shared": 5
+          },
+          {
+            "file": "styles.css",
+            "source": 544,
+            "target": 680,
+            "added": 136,
+            "deleted": 0,
+            "shared": 544
+          },
+          {
+            "file": "app/core/layout/native-navigation/native-navigation.css",
+            "source": 0,
+            "target": 39,
+            "added": 39,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "app/core/layout/native-navigation/native-navigation.ts",
+            "source": 0,
+            "target": 25,
+            "added": 25,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "app/core/layout/navigation.ts",
+            "source": 0,
+            "target": 6,
+            "added": 6,
+            "deleted": 0,
+            "shared": 0
+          },
+          {
+            "file": "app/core/platform/platform.service.ts",
+            "source": 0,
+            "target": 8,
+            "added": 8,
+            "deleted": 0,
+            "shared": 0
+          }
+        ]
+      }
+    }
+  }
 }
