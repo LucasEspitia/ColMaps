@@ -20,12 +20,14 @@ def verified_cohort():
     return {"record": path.relative_to(HERE).as_posix(), **fingerprint(path)}
 
 
-def compare_pois(databases):
+def compare_pois(databases, *, execute=None, private_socket=False):
     if any(not re.fullmatch(r"[a-z0-9_]+", name) for name in databases.values()):
         raise ValueError("Invalid PostgreSQL database name")
     query = (HERE / "sql/compare.sql").read_text(encoding="utf-8")
     query = query.replace("dbname=colmaps_rq2_filtered ", f"dbname={databases['filtered']} ", 1)
-    result = json.loads(psql(databases["raw"], query))
+    if private_socket:
+        query = query.replace(" user=rq2'", " user=rq2 host=/tmp'")
+    result = json.loads((execute or psql)(databases["raw"], query))
     result["equivalent"] = bool(result["matched_ids"]) and all(
         value == 0 for key, value in result.items() if key not in {"matched_ids", "difference_examples"}
     )

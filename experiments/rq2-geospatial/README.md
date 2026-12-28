@@ -1,5 +1,10 @@
 # RQ2 · Geospatial Performance of ColMaps
 
+For the offline import table, POI checks and isolated cache sensitivity protocol,
+see [Reproduction and cache checks](REPRODUCTION.md). The historical SQL
+baseline uses migrations 001 and 002 only. The current general import path
+also applies 003 and cannot recreate the unindexed detail baseline as-is.
+
 Run the commands from this folder in PowerShell, using Python 3.11+ and Docker Compose. Spin up PostGIS and verify the experimental dataset before measuring SQL, HTTP, or map performance.
 
 ```powershell
