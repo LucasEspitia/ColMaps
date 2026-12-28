@@ -1,152 +1,65 @@
+"""Filter the fixed Colombia extract using the versioned RQ2 rules."""
+
 import argparse
-import subprocess
+import csv
+import hashlib
 import shutil
+import subprocess
 from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from download_osm import OUTPUT_PATH as RAW, calculate_sha256, verify_dataset
+
+ROOT = Path(__file__).resolve().parents[1]
+SCOPE = ROOT / "filters/02_validated_feature_scope.csv"
+RULES = ROOT / "filters/03_preparation_rules.json"
+OUTPUT = ROOT / "processed/colombia-colmaps.osm.pbf"
 
 
-DATA_PIPELINE_DIR = Path(__file__).resolve().parent.parent
-NOTEBOOKS_DIR = DATA_PIPELINE_DIR / "notebooks"
-
-OUTPUT_PBF_PATH = (
-    DATA_PIPELINE_DIR
-    / "processed"
-    / "colombia-colmaps.osm.pbf"
-)
-
-NOTEBOOKS = [
-    NOTEBOOKS_DIR / "02_define_feature_scope.ipynb",
-    NOTEBOOKS_DIR / "03_validate_feature_scope.ipynb",
-    NOTEBOOKS_DIR / "04_prepare_osm_dataset.ipynb",
-]
-
-def publish_rules() -> None:
-    """Publish validated rules alongside the processed dataset."""
-    source_dir = DATA_PIPELINE_DIR / "filters"
-
-    for filename in (
-        "02_validated_feature_scope.csv",
-        "03_preparation_rules.json",
-    ):
-        shutil.copy2(
-            source_dir / filename,
-            OUTPUT_PBF_PATH.parent / filename,
-        )
-
-def print_progress(current: int, total: int, notebook_name: str) -> None:
-    """Display the current notebook pipeline progress."""
-    bar_length = 30
-    progress = current / total
-
-    filled = int(bar_length * progress)
-    bar = "#" * filled + "-" * (bar_length - filled)
-
-    print(
-        f"\n[{bar}] "
-        f"{current}/{total} "
-        f"({progress * 100:.0f}%) "
-        f"{notebook_name}"
-    )
-
-
-def validate_notebooks() -> None:
-    """Verify that all required notebooks exist."""
-    for notebook in NOTEBOOKS:
-        if not notebook.exists():
-            raise FileNotFoundError(
-                f"Required notebook not found: {notebook}"
-            )
-
-def run_notebook(notebook: Path) -> None:
-    """Execute a pipeline notebook in place."""
-    print(f"Running: {notebook.name}")
-
-    result = subprocess.run(
-        [
-            "jupyter",
-            "nbconvert",
-            "--to",
-            "notebook",
-            "--execute",
-            "--inplace",
-            str(notebook),
-        ],
-        cwd=NOTEBOOKS_DIR,
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-    )
-
-    if result.returncode != 0:
-        print(result.stdout)
-        print(result.stderr)
-
-        raise RuntimeError(
-            f"Notebook execution failed: {notebook.name}"
-        )
-
-    print(f"Completed: {notebook.name}")
+ARCHIVE = ROOT / "reference" / OUTPUT.name
+ARCHIVE_SHA = "5da216f4f94e2d99df1665ced3000315315280f7a523b153c59b3cbb76c9e312"
+SCOPE_SHA = "c030e2627b8f7890429a079eeb026adf3e2f54fb04c40c4dc7147367ee35c857"
 
 
 def run_pipeline(force: bool = False) -> None:
-    """Execute the reproducible ColMaps filtering pipeline."""
-    print("Starting ColMaps filtering pipeline...")
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=OUTPUT.parent) as directory:
+        temporary = Path(directory) / OUTPUT.name
+        if RAW.is_file():
+            if not verify_dataset(RAW):
+                raise ValueError("Unexpected Colombia extract")
+            with SCOPE.open(encoding="utf-8-sig", newline="") as stream:
+                expressions = [
+                    f"{row['osm_key']}={row['osm_value']}"
+                    for row in csv.DictReader(stream)
+                    if row["decision"] in {"RETAIN", "REFINE"}
+                ]
+            if not expressions:
+                raise ValueError("No validated OSM filters found")
+            print(f"Filtering with {len(expressions)} validated OSM expressions.")
+            subprocess.run(
+                ["osmium", "tags-filter", RAW, *expressions, "-o", temporary],
+                check=True,
+            )
+        else:
+            if force:
+                raise FileNotFoundError(f"Filtering from scratch requires {RAW}")
+            # Git checkouts may use CRLF on Windows. Compare canonical LF bytes.
+            scope = SCOPE.read_bytes().replace(b"\r\n", b"\n")
+            if hashlib.sha256(scope).hexdigest() != SCOPE_SHA:
+                raise ValueError("Changed filtering scope requires the original PBF")
+            print("Using the archived RQ2 filtered extract (no raw PBF present).")
+            shutil.copyfile(ARCHIVE, temporary)
+            if calculate_sha256(temporary) != ARCHIVE_SHA:
+                raise ValueError("Archived RQ2 PBF failed SHA-256 verification")
+        temporary.replace(OUTPUT)
 
-    validate_notebooks()
-
-    if OUTPUT_PBF_PATH.exists() and not force:
-        print(
-            f"Processed dataset already exists:\n"
-            f"{OUTPUT_PBF_PATH}"
-        )
-        print("Skipping filtering pipeline.")
-        print("Use --force to regenerate the dataset.")
-        return
-
-    if force and OUTPUT_PBF_PATH.exists():
-        print("Force mode enabled. Regenerating processed dataset.")
-
-    total = len(NOTEBOOKS)
-
-    for index, notebook in enumerate(NOTEBOOKS, start=1):
-        print_progress(index, total, notebook.name)
-        run_notebook(notebook)
-
-    if not OUTPUT_PBF_PATH.exists():
-        raise RuntimeError(
-            "Filtering pipeline completed, but the expected "
-            f"output was not created: {OUTPUT_PBF_PATH}"
-        )
-
-    print_progress(total, total, "Pipeline completed")
-    
-    publish_rules()
-
-    print(
-        f"\nFiltering pipeline completed successfully.\n"
-        f"Processed dataset: {OUTPUT_PBF_PATH}"
-    )
-
-
-def parse_arguments() -> argparse.Namespace:
-    """Parse command-line arguments."""
-    parser = argparse.ArgumentParser(
-        description="Run the ColMaps OSM filtering pipeline."
-    )
-
-    parser.add_argument(
-        "--force",
-        action="store_true",
-        help="Regenerate the processed dataset even if it already exists.",
-    )
-
-    return parser.parse_args()
-
-
-def main() -> None:
-    args = parse_arguments()
-    run_pipeline(force=args.force)
+    for source in (SCOPE, RULES):
+        shutil.copyfile(source, OUTPUT.parent / source.name)
+    print(f"Prepared {OUTPUT} and published POI rules.")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--force", action="store_true", help="Require the raw PBF")
+    run_pipeline(force=parser.parse_args().force)
