@@ -8,7 +8,40 @@ checkout may lack the scenario heads listed in
 browser, CI run or network connection is needed for the build.
 Keep private evidence, recovery indexes and security reports outside the release.
 
-## Generate and verify
+## Generate individual releases
+
+Run each command independently from the repository root.
+
+```powershell
+python -IB zenodo/scripts/sanitize-artifacts.py --rq1
+python -IB zenodo/scripts/sanitize-artifacts.py --rq2
+python -IB zenodo/scripts/sanitize-artifacts.py --rq3
+python -IB zenodo/scripts/sanitize-artifacts.py --rq3-heldout
+```
+
+Outputs under `zenodo/public/` are `ColMaps-RQ1.zip`, `ColMaps-RQ2.zip`,
+`ColMaps-RQ3.zip` (S0–S4) and `ColMaps-RQ3-Heldout.zip` (S5–S7).
+Each command verifies the ZIP and produces a matching `.zip.sha256`.
+Repeating a command checks an existing release and refuses to overwrite
+different bytes. RQ2 references the separate geographic deposit.
+
+Held-out regeneration requires the local freeze and clarification commits
+(`2819904` and `a25e897`), their checked-out protocol files and the private review tree under
+`experiments/rq3-ci/heldout/.local/review/`, including raw observations,
+preparation and `collection-20261230T043606036185`. The exporter pins
+its manifest digest and runs the bundled analysis after extraction.
+The public ZIP alone supports offline analysis with `python -IB analyze.py`.
+
+Scan each resulting ZIP before sharing.
+
+```powershell
+Get-ChildItem zenodo/public -Filter 'ColMaps-RQ*.zip' | ForEach-Object {
+    gitleaks dir $_.FullName --max-archive-depth 2 --redact=100
+    if ($LASTEXITCODE) { throw "Review the scan before release" }
+}
+```
+
+## Generate and verify the combined RQ1–RQ3 archive (excludes held-out)
 
 For an existing ZIP, skip generation and run the verification commands.
 The exporter refuses to overwrite an existing release. To rebuild, first
@@ -50,9 +83,12 @@ runner identifiers, screenshots, traces and exact timestamps.
 
 ### Limits and discrepancies
 
-- RQ1 W to B target reuse is 5,368 / 5,734 = 93.617021%, or 93.62% rounded.
-  Source retention is 5,368 / 5,388 = 99.628805%. The reported 93.61%
-  does not match ordinary rounding.
+- RQ1 primary W to B target reuse is 5,368 / 5,734 = 93.617021%, or 93.62%.
+  Source retention is 5,368 / 5,388 = 99.628805%. The pinned scripts include
+  the four unchanged lines generated in `colombia-label-area.ts`.
+  The supplementary `excludingGenerated` calculation removes that file
+  and yields 5,364 / 5,730 = 93.61%. The original rows and totals remain
+  available in `rq1/reuse.json` alongside the supplementary calculation.
 - The separate geographic deposit is referenced by filename, byte count and
   SHA-256 in `rq2/geography.json`. The DOI is null pending verification.
   The filtered benchmark input differs in bytes from the earlier PBF.
@@ -106,5 +142,5 @@ docker run @mounts $image dir /src/zenodo/public --max-archive-depth=5 --redact=
 ```
 
 Inspect the archive contents and scanner findings before release.
-Only `zenodo/public/ColMaps-statistics.zip` is a publication candidate.
+Select only the reviewed ZIPs and their corresponding checksums.
 Do not distribute the whole Zenodo directory or the private preservation ZIP.
