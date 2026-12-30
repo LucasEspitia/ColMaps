@@ -1,0 +1,11 @@
+# ColMaps RQ3 supplementary evidence
+
+S5 (HTTP cache policy), S6 (coordinate inversion) and S7 (missing mobile viewport) are held-out faults. Historical S0-S4 results are separate. Each fault has six paired repetitions with the same detectors. The six initial workflows in preparation/unscored.json are unscored and excluded throughout.
+
+Extract the ZIP and run `python -IB analyze.py` from its directory with Python 3.11 or later. No packages, network or credentials are required. The script verifies SHA-256, checks execution order, reconstructs durations and confirmed detection latencies, verifies canvas medians and compares calculated statistics with summary.json and official/attribution.json. Optionally run `sha256sum -c SHA256SUMS`.
+
+official/measurements.json follows execution order. Join by pair and pipeline. Job and step offsets are seconds from the first job start. Execution ends at the last job completion. Confirmed latency ends at the first attributed step completion. Skipped stages provide no positive evidence. Lighthouse and canvas timing fields ending in Ms use milliseconds. Empty audit arrays indicate no samples collected.
+
+Summary timings include median, minimum, maximum and inclusive IQR. Paired differences subtract baseline from advanced under fault conditions. Image sensitivity removes pairs differing in shared job images. Rates are fractions. Both S7 advanced canvas failures remain ambiguous in blocks 2 and 4. They contribute to duration and the denominator with null detection latency. The upper bound attributes both to S7. These bounds are sensitivity scenarios, not confidence intervals.
+
+protocol/ contains the original protocol and freeze metadata. Null checkout fields reflect the pre-execution freeze. provenance.json records source Git revisions and original document SHA-256 digests. The clarification after observation ten has its workflow ID removed. Git source hashes identify frozen code only. Private workflow and job IDs, URLs, absolute timestamps, user information, raw logs, reports and traces are omitted. Structured assessments summarize reviewed evidence. Analysis reproduces the reported statistics conditional on those judgments. Independent log review and CI replay require the private records.
