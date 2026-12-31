@@ -54,6 +54,8 @@ is versioned. Local image IDs alone cannot pin a registry pull.
 
 ## Technical documentation
 
+- [Licences and map attribution](LICENSES.md)
+
 - [Implemented architecture and decisions](docs/architecture/README.md)
 - [Database decisions](docs/architecture/database-decisions.md)
 - [Reproducibility workflow](docs/reproducibility/README.md)
