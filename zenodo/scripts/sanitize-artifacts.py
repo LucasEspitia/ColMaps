@@ -638,6 +638,38 @@ def package(path, files, inventory_required=True):
         write("SHA256SUMS", ("\n".join(checks) + "\n").encode())
 
 
+def reproduce(target, temp):
+    """Reanalyse recorded observations without building a publication ZIP."""
+    if target == "rq1":
+        rq1()
+        for pair, comparison in json.loads(FILES["rq1/reuse.json"])["comparisons"].items():
+            lines = comparison["lines"]
+            print(f"{pair} shared/target: {lines['Shared']}/{lines['Target']} "
+                  f"({lines['TargetReusedPct']:.2f}%)")
+    elif target == "rq2":
+        imports()
+        queries()
+        rendering()
+        cache()
+        data = json.loads(FILES["rq2/imports.json"])
+        timing = data["statistics"]["osm2pgsql_seconds"]
+        print(f"Import means (s): RAW {timing['raw']['mean']:.2f}, "
+              f"FILTERED {timing['filtered']['mean']:.2f}, "
+              f"reduction {timing['mean_reduction_percent']:.2f}%")
+        for check in data["equivalence"]:
+            require(check["equivalent"], "RQ2 POI mismatch")
+            print(f"Round {check['round']}: {check['matched_ids']} matched POIs")
+        for name in ("sql", "http", "rendering"):
+            print(name, len(json.loads(FILES[f"rq2/{name}.json"])["observations"]), "observations")
+    else:
+        rq3_stats(temp)
+        data = json.loads(FILES["rq3/statistics.json"])
+        for row in data["rows"]:
+            print(f"{row['scenario']} {row['pipeline']}: {row['detections']}/{row['n']} "
+                  f"median runtime {row['execution']['median']} s")
+        print("S0 median paired overhead (s):", data["cleanPairedOverheadSeconds"]["median"])
+
+
 def main():
     if sys.version_info < (3, 11):
         raise SystemExit("Python 3.11+ required")
@@ -647,15 +679,21 @@ def main():
     options = parser.add_mutually_exclusive_group()
     for target in ("rq1", "rq2", "rq3", "rq3-heldout"):
         options.add_argument("--" + target, dest="target", action="store_const", const=target)
-    target = parser.parse_args().target or "statistics"
+    options.add_argument("--reproduce", choices=("rq1", "rq2", "rq3"),
+                         help="Check existing evidence and print results without creating a ZIP")
+    args = parser.parse_args()
+    target = args.target or "statistics"
     heldout = target == "rq3-heldout"
     label = "RQ3-Heldout" if heldout else target.upper()
     out = OUT if target == "statistics" else OUT.with_name(f"ColMaps-{label}.zip")
     os.chdir(ROOT)
-    OUT.parent.mkdir(exist_ok=True)
     temp = Path(tempfile.gettempdir()) / ("colmaps-" + uuid.uuid4().hex)
     temp.mkdir()
     try:
+        if args.reproduce:
+            reproduce(args.reproduce, temp)
+            return
+        OUT.parent.mkdir(exist_ok=True)
         files = payload(temp, target)
         path = temp / out.name
         package(path, files, not heldout)

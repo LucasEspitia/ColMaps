@@ -8,6 +8,50 @@ The project uses Colombia as a case study, providing an interactive platform for
 
 Rather than developing new routing or geospatial algorithms, the project focuses on **software engineering practices for modern Web GIS systems**, including performance optimization, modular architecture, accessibility, automated testing, and continuous validation.
 
+## Reproduce the published measurements
+
+[![CI](https://github.com/LucasEspitia/ColMaps/actions/workflows/ci.yml/badge.svg)](https://github.com/LucasEspitia/ColMaps/actions/workflows/ci.yml)
+[![Advanced CI](https://github.com/LucasEspitia/ColMaps/actions/workflows/ci-advanced.yml/badge.svg)](https://github.com/LucasEspitia/ColMaps/actions/workflows/ci-advanced.yml)
+
+Use a full Git clone, Python 3.11+ and GNU Make. RQ1 also needs Git and
+PowerShell (`pwsh` or Windows PowerShell). RQ3 uses Node.js 24.
+Run from the repository root. On Windows with MinGW, replace `make` with
+`mingw32-make`. Set `PYTHON=python3` on the Make command line if needed.
+
+```sh
+make reproduce-rq1
+make reproduce-rq2
+make reproduce-rq3
+```
+
+The commands print results using existing evidence. They leave the recorded
+measurements and publication archives unchanged. They require no database,
+Docker, deployment credentials or new CI executions. Without Make, run
+`python -IB zenodo/scripts/sanitize-artifacts.py --reproduce rq1` and
+substitute `rq2` or `rq3` as appropriate. The separate `make data` target
+starts the Docker data import.
+
+| Check | Inputs and expected results |
+|---|---|
+| RQ1 | [Pinned Git revisions](experiments/rq1/scripts/line-reuse.ps1) checked against the [inventory](experiments/rq1/results/inventory.json). W to B shares 5,368 of 5,734 target lines (93.62%). |
+| RQ2 | [Four paired imports](experiments/rq2-geospatial/results/repetitions/20261130092345/measurements.json). Recalculated import means of 428.29 and 16.62 seconds, 187,787 matched POIs per round. Reads archived SQL, HTTP, rendering and cache evidence and checks rendering fixture hashes. |
+| RQ3 | Recomputes [S0–S4 statistics](experiments/rq3-ci/results/statistics.json) and checks four [tables](experiments/rq3-ci/results/tables) in a temporary directory. 30 valid pairs, 312 s median S0 paired overhead. Both pipelines detected S1, only advanced detected S2 and S4, neither detected S3. |
+
+The badges show current workflow status. For historical CI inputs see the
+[database fixture](experiments/rq3-ci/fixture.sql), [map audit data](experiments/rq3-ci/map-audit-fixture.sql)
+and [basemap fixture](experiments/rq3-ci/basemap-fixture.mjs).
+For S5–S7, extract `ColMaps-RQ3-Heldout.zip` from the
+[Zenodo deposit](https://doi.org/10.5281/zenodo.25731342) and run
+`python -IB analyze.py` inside it. This separate analysis covers 36 official
+observations and excludes six preparation runs. See the [archive guide](zenodo/README.md).
+
+Dependency records include [frontend](frontend/package-lock.json),
+[backend](backend/package-lock.json) and [RQ3](experiments/rq3-ci/package-lock.json)
+npm lockfiles. Consult the revisions recorded for each experiment.
+The RQ2 measurements record Docker image IDs from `docker image inspect`
+and the importer [build recipe](experiments/rq2-geospatial/Dockerfile.importer)
+is versioned. Local image IDs alone cannot pin a registry pull.
+
 ## Technical documentation
 
 - [Implemented architecture and decisions](docs/architecture/README.md)
